@@ -9,6 +9,7 @@ import {
     type ReactElement,
 } from 'react';
 import { Header } from './components/layout/Header';
+import { Footer } from './components/layout/Footer';
 import { Dropzone } from './components/Dropzone';
 import { FaqSection } from './components/shared/FaqSection';
 import { TermsSection } from './components/shared/TermsSection';
@@ -1269,12 +1270,7 @@ export default function App(): ReactElement {
 
                 <TermsSection />
 
-                <footer className='pt-4 pb-6 text-center text-xs text-zinc-600 dark:text-zinc-400'>
-                    <p>
-                        © {new Date().getFullYear()} Universal Convertor • 100%
-                        Free Client-Side Converter
-                    </p>
-                </footer>
+                <Footer currentPath='/' />
             </main>
 
             {previewItem && (

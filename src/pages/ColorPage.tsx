@@ -10,6 +10,7 @@ import Zap from 'lucide-react/icons/zap';
 import Eye from 'lucide-react/icons/eye';
 import FileCheck from 'lucide-react/icons/file-check';
 import { Header } from '../components/layout/Header';
+import { Footer } from '../components/layout/Footer';
 import { FaqSection } from '../components/shared/FaqSection';
 import { TermsSection } from '../components/shared/TermsSection';
 import {
@@ -244,15 +245,6 @@ export function ColorPage(): React.ReactElement {
             },
         ],
         [colorInfo],
-    );
-
-    const footerText = useMemo(
-        () =>
-            colorCopy.footer.copyright.replace(
-                '{year}',
-                String(new Date().getFullYear()),
-            ),
-        [],
     );
 
     return (
@@ -1208,9 +1200,7 @@ export function ColorPage(): React.ReactElement {
 
                 <TermsSection />
 
-                <footer className='pt-4 pb-6 text-center text-xs text-zinc-600 dark:text-zinc-400'>
-                    <p>{footerText}</p>
-                </footer>
+                <Footer currentPath='/color' />
             </main>
         </div>
     );

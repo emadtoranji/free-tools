@@ -12,6 +12,7 @@ import Zap from 'lucide-react/icons/zap';
 import Layers from 'lucide-react/icons/layers';
 import FileCheck from 'lucide-react/icons/file-check';
 import { Header } from '../components/layout/Header';
+import { Footer } from '../components/layout/Footer';
 import { FaqSection } from '../components/shared/FaqSection';
 import { TermsSection } from '../components/shared/TermsSection';
 import {
@@ -171,14 +172,6 @@ export function DatePage(): React.ReactElement {
                 count: hijriDaysCount,
             }),
         [hijriDaysCount],
-    );
-
-    const footerText = useMemo(
-        () =>
-            fillDate(dateCopy.footer.copyright, {
-                year: new Date().getFullYear(),
-            }),
-        [],
     );
 
     const richFormats = useMemo(
@@ -1279,9 +1272,7 @@ export function DatePage(): React.ReactElement {
 
                 <TermsSection />
 
-                <footer className='pt-4 pb-6 text-center text-xs text-zinc-600 dark:text-zinc-400'>
-                    <p>{footerText}</p>
-                </footer>
+                <Footer currentPath='/date' />
             </main>
         </div>
     );

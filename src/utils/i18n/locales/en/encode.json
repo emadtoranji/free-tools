@@ -57,7 +57,7 @@
         { "id": "jwt", "label": "JWT Token (Inspect)" }
     ],
     "hashes": [
-        { "id": "md5", "label": "MD5", "subtitle": "128-bit Checksum (Non-reversible)" },
+        { "id": "md5", "label": "MD5 (Message-Digest Algorithm 5)", "subtitle": "128-bit Checksum (Non-reversible)" },
         { "id": "sha1", "label": "SHA-1", "subtitle": "160-bit Digest (Non-reversible)" },
         { "id": "sha256", "label": "SHA-256", "subtitle": "256-bit Cryptographic Hash" },
         { "id": "sha384", "label": "SHA-384", "subtitle": "384-bit Cryptographic Hash" },

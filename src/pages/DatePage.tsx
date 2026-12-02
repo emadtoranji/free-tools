@@ -3,7 +3,6 @@ import Calendar from 'lucide-react/icons/calendar';
 import RotateCcw from 'lucide-react/icons/rotate-ccw';
 import Copy from 'lucide-react/icons/copy';
 import Check from 'lucide-react/icons/check';
-import Clock from 'lucide-react/icons/clock';
 import Sparkles from 'lucide-react/icons/sparkles';
 import ArrowRightLeft from 'lucide-react/icons/arrow-right-left';
 import ChevronUp from 'lucide-react/icons/chevron-up';
@@ -182,6 +181,120 @@ export function DatePage(): React.ReactElement {
         [],
     );
 
+    const richFormats = useMemo(
+        () => [
+            {
+                key: 'isoG',
+                label: dateCopy.metrics.isoGregorian,
+                value: calendarInfo.formatted.gregorianIso,
+                subtitle: dateCopy.metrics.isoGregorianSubtitle,
+                ariaLabel: 'Copy Gregorian ISO date',
+                isMono: true,
+                dir: 'ltr' as const,
+            },
+            {
+                key: 'isoJ',
+                label: dateCopy.metrics.isoJalali,
+                value: calendarInfo.formatted.jalaliIso,
+                subtitle: dateCopy.metrics.isoJalaliSubtitle,
+                ariaLabel: 'Copy Jalali ISO date',
+                isMono: true,
+                dir: 'ltr' as const,
+            },
+            {
+                key: 'isoH',
+                label: dateCopy.metrics.isoHijri,
+                value: calendarInfo.formatted.hijriIso,
+                subtitle: dateCopy.metrics.isoHijriSubtitle,
+                ariaLabel: 'Copy Hijri ISO date',
+                isMono: true,
+                dir: 'ltr' as const,
+            },
+            {
+                key: 'unix',
+                label: dateCopy.metrics.unixTimestamp,
+                value: String(calendarInfo.unixTimestamp),
+                subtitle: dateCopy.metrics.unixTimestampSubtitle,
+                ariaLabel: 'Copy Unix timestamp in seconds',
+                isMono: true,
+                dir: 'ltr' as const,
+            },
+            {
+                key: 'isoUtc',
+                label: dateCopy.metrics.isoUtc,
+                value: calendarInfo.formatted.isoUtc,
+                subtitle: dateCopy.metrics.isoUtcSubtitle,
+                ariaLabel: 'Copy ISO 8601 UTC datetime',
+                isMono: true,
+                dir: 'ltr' as const,
+            },
+            {
+                key: 'unixMs',
+                label: dateCopy.metrics.unixMs,
+                value: String(calendarInfo.unixMs),
+                subtitle: dateCopy.metrics.unixMsSubtitle,
+                ariaLabel: 'Copy Unix timestamp in milliseconds',
+                isMono: true,
+                dir: 'ltr' as const,
+            },
+            {
+                key: 'rfc2822',
+                label: dateCopy.metrics.rfc2822,
+                value: calendarInfo.formatted.rfc2822,
+                subtitle: dateCopy.metrics.rfc2822Subtitle,
+                ariaLabel: 'Copy RFC 2822 date',
+                isMono: true,
+                dir: 'ltr' as const,
+            },
+            {
+                key: 'jalaliSlash',
+                label: dateCopy.metrics.jalaliSlash,
+                value: calendarInfo.formatted.jalaliSlash,
+                subtitle: dateCopy.metrics.jalaliSlashSubtitle,
+                ariaLabel: 'Copy Jalali slash date',
+                isMono: true,
+                dir: 'ltr' as const,
+            },
+            {
+                key: 'persianLocalized',
+                label: dateCopy.metrics.persianLocalized,
+                value: calendarInfo.formatted.persianLocalized,
+                subtitle: dateCopy.metrics.persianLocalizedSubtitle,
+                ariaLabel: 'Copy Persian localized date',
+                isMono: false,
+                dir: 'rtl' as const,
+            },
+            {
+                key: 'arabicHijriLocalized',
+                label: dateCopy.metrics.arabicHijriLocalized,
+                value: calendarInfo.formatted.arabicHijriLocalized,
+                subtitle: dateCopy.metrics.arabicHijriLocalizedSubtitle,
+                ariaLabel: 'Copy Arabic Hijri localized date',
+                isMono: false,
+                dir: 'rtl' as const,
+            },
+            {
+                key: 'dayOfYearAndWeek',
+                label: dateCopy.metrics.dayOfYearAndWeek,
+                value: calendarInfo.formatted.dayOfYearAndWeek,
+                subtitle: dateCopy.metrics.dayOfYearAndWeekSubtitle,
+                ariaLabel: 'Copy day of year and ISO week',
+                isMono: true,
+                dir: 'ltr' as const,
+            },
+            {
+                key: 'jdn',
+                label: dateCopy.metrics.jdn,
+                value: String(calendarInfo.jdn),
+                subtitle: dateCopy.metrics.jdnSubtitle,
+                ariaLabel: 'Copy Julian Day Number',
+                isMono: true,
+                dir: 'ltr' as const,
+            },
+        ],
+        [calendarInfo],
+    );
+
     return (
         <div className='min-h-screen bg-zinc-50 font-sans text-zinc-900 transition-colors duration-200 dark:bg-zinc-950 dark:text-zinc-100'>
             <Header
@@ -210,7 +323,14 @@ export function DatePage(): React.ReactElement {
                             </p>
                         </div>
 
-                        <div className='flex items-center gap-2'>
+                        <div className='flex flex-wrap items-center gap-2'>
+                            <div
+                                className='inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-2 text-xs font-semibold text-zinc-800 dark:border-zinc-800 dark:bg-zinc-950/60 dark:text-zinc-200'
+                                aria-label={dateCopy.metrics.weekday}
+                            >
+                                <ArrowRightLeft className='h-3.5 w-3.5 text-cyan-600 dark:text-cyan-400' />
+                                <span>{calendarInfo.formatted.weekdayEn}</span>
+                            </div>
                             <button
                                 type='button'
                                 onClick={handleResetToday}
@@ -289,7 +409,7 @@ export function DatePage(): React.ReactElement {
                                                         dateCopy.calendars.jalali
                                                             .yearAria
                                                     }
-                                                    className='w-full bg-transparent py-2 pr-6 pl-2 text-center font-mono text-xs font-semibold text-zinc-900 focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:outline-none dark:text-zinc-100'
+                                                    className='w-full bg-transparent py-2 pr-6 pl-2 text-center font-mono text-xs font-semibold text-zinc-900 focus:outline-none focus-visible:outline-none dark:text-zinc-100'
                                                 />
                                                 <div className='absolute right-1 flex flex-col'>
                                                     <button
@@ -373,7 +493,7 @@ export function DatePage(): React.ReactElement {
                                                         dateCopy.calendars.jalali
                                                             .monthAria
                                                     }
-                                                    className='w-full appearance-none rounded-xl border border-zinc-200 bg-white py-2 pr-6 pl-2 text-center text-xs font-semibold text-zinc-900 shadow-xs transition-colors focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100'
+                                                    className='w-full appearance-none rounded-xl border border-zinc-200 bg-white py-2 pr-6 pl-2 text-center text-xs font-semibold text-zinc-900 shadow-xs transition-colors focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100'
                                                 >
                                                     {jalaliMonths.map(
                                                         (name, idx) => (
@@ -416,7 +536,7 @@ export function DatePage(): React.ReactElement {
                                                         dateCopy.calendars.jalali
                                                             .dayAria
                                                     }
-                                                    className='w-full appearance-none bg-transparent py-2 pr-6 pl-2 text-center font-mono text-xs font-semibold text-zinc-900 focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:outline-none dark:text-zinc-100'
+                                                    className='w-full appearance-none bg-transparent py-2 pr-6 pl-2 text-center font-mono text-xs font-semibold text-zinc-900 focus:outline-none focus-visible:outline-none dark:text-zinc-100'
                                                 >
                                                     {Array.from(
                                                         {
@@ -537,7 +657,7 @@ export function DatePage(): React.ReactElement {
                                                         dateCopy.calendars
                                                             .gregorian.yearAria
                                                     }
-                                                    className='w-full bg-transparent py-2 pr-6 pl-2 text-center font-mono text-xs font-semibold text-zinc-900 focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:outline-none dark:text-zinc-100'
+                                                    className='w-full bg-transparent py-2 pr-6 pl-2 text-center font-mono text-xs font-semibold text-zinc-900 focus:outline-none focus-visible:outline-none dark:text-zinc-100'
                                                 />
                                                 <div className='absolute right-1 flex flex-col'>
                                                     <button
@@ -623,7 +743,7 @@ export function DatePage(): React.ReactElement {
                                                         dateCopy.calendars
                                                             .gregorian.monthAria
                                                     }
-                                                    className='w-full appearance-none rounded-xl border border-zinc-200 bg-white py-2 pr-6 pl-2 text-center text-xs font-semibold text-zinc-900 shadow-xs transition-colors focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100'
+                                                    className='w-full appearance-none rounded-xl border border-zinc-200 bg-white py-2 pr-6 pl-2 text-center text-xs font-semibold text-zinc-900 shadow-xs transition-colors focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100'
                                                 >
                                                     {gregorianMonths.map(
                                                         (name, idx) => (
@@ -668,7 +788,7 @@ export function DatePage(): React.ReactElement {
                                                         dateCopy.calendars
                                                             .gregorian.dayAria
                                                     }
-                                                    className='w-full appearance-none bg-transparent py-2 pr-6 pl-2 text-center font-mono text-xs font-semibold text-zinc-900 focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:outline-none dark:text-zinc-100'
+                                                    className='w-full appearance-none bg-transparent py-2 pr-6 pl-2 text-center font-mono text-xs font-semibold text-zinc-900 focus:outline-none focus-visible:outline-none dark:text-zinc-100'
                                                 >
                                                     {Array.from(
                                                         {
@@ -788,7 +908,7 @@ export function DatePage(): React.ReactElement {
                                                         dateCopy.calendars.hijri
                                                             .yearAria
                                                     }
-                                                    className='w-full bg-transparent py-2 pr-6 pl-2 text-center font-mono text-xs font-semibold text-zinc-900 focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:outline-none dark:text-zinc-100'
+                                                    className='w-full bg-transparent py-2 pr-6 pl-2 text-center font-mono text-xs font-semibold text-zinc-900 focus:outline-none focus-visible:outline-none dark:text-zinc-100'
                                                 />
                                                 <div className='absolute right-1 flex flex-col'>
                                                     <button
@@ -871,7 +991,7 @@ export function DatePage(): React.ReactElement {
                                                         dateCopy.calendars.hijri
                                                             .monthAria
                                                     }
-                                                    className='w-full appearance-none rounded-xl border border-zinc-200 bg-white py-2 pr-6 pl-2 text-center text-xs font-semibold text-zinc-900 shadow-xs transition-colors focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100'
+                                                    className='w-full appearance-none rounded-xl border border-zinc-200 bg-white py-2 pr-6 pl-2 text-center text-xs font-semibold text-zinc-900 shadow-xs transition-colors focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100'
                                                 >
                                                     {hijriMonths.map(
                                                         (name, idx) => (
@@ -914,7 +1034,7 @@ export function DatePage(): React.ReactElement {
                                                         dateCopy.calendars.hijri
                                                             .dayAria
                                                     }
-                                                    className='w-full appearance-none bg-transparent py-2 pr-6 pl-2 text-center font-mono text-xs font-semibold text-zinc-900 focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:outline-none dark:text-zinc-100'
+                                                    className='w-full appearance-none bg-transparent py-2 pr-6 pl-2 text-center font-mono text-xs font-semibold text-zinc-900 focus:outline-none focus-visible:outline-none dark:text-zinc-100'
                                                 >
                                                     {Array.from(
                                                         {
@@ -975,118 +1095,44 @@ export function DatePage(): React.ReactElement {
                         </div>
 
                         <div className='grid grid-cols-1 gap-3 text-xs sm:grid-cols-2 lg:grid-cols-4'>
-                            <div className='space-y-1 rounded-xl border border-zinc-200/60 bg-white p-3 dark:border-zinc-800/60 dark:bg-zinc-900/60'>
-                                <div className='flex items-center justify-between text-zinc-500 dark:text-zinc-400'>
-                                    <span className='font-medium'>
-                                        {dateCopy.metrics.weekday}
-                                    </span>
-                                    <ArrowRightLeft className='h-3.5 w-3.5 text-cyan-500' />
-                                </div>
-                                <div className='font-bold text-zinc-900 dark:text-zinc-100'>
-                                    {calendarInfo.formatted.weekdayEn}
-                                </div>
-                                <div className='text-[11px] text-zinc-500 dark:text-zinc-400'>
-                                    {dateCopy.metrics.weekdaySubtitle}
-                                </div>
-                            </div>
-
-                            <div className='space-y-1 rounded-xl border border-zinc-200/60 bg-white p-3 dark:border-zinc-800/60 dark:bg-zinc-900/60'>
-                                <div className='flex items-center justify-between text-zinc-500 dark:text-zinc-400'>
-                                    <span className='font-medium'>
-                                        {dateCopy.metrics.isoGregorian}
-                                    </span>
-                                    <button
-                                        type='button'
-                                        onClick={() =>
-                                            handleCopy(
-                                                calendarInfo.formatted
-                                                    .gregorianIso,
-                                                'isoG',
-                                            )
-                                        }
-                                        className='cursor-pointer text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200'
-                                        aria-label='Copy Gregorian ISO date'
+                            {richFormats.map((item) => (
+                                <div
+                                    key={item.key}
+                                    className='space-y-1 rounded-xl border border-zinc-200/60 bg-white p-3 dark:border-zinc-800/60 dark:bg-zinc-900/60'
+                                >
+                                    <div className='flex items-center justify-between text-zinc-500 dark:text-zinc-400'>
+                                        <span className='font-medium'>
+                                            {item.label}
+                                        </span>
+                                        <button
+                                            type='button'
+                                            onClick={() =>
+                                                handleCopy(item.value, item.key)
+                                            }
+                                            className='cursor-pointer text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200'
+                                            aria-label={item.ariaLabel}
+                                        >
+                                            {copiedKey === item.key ? (
+                                                <Check className='h-3.5 w-3.5 text-emerald-600' />
+                                            ) : (
+                                                <Copy className='h-3.5 w-3.5' />
+                                            )}
+                                        </button>
+                                    </div>
+                                    <div
+                                        dir={item.dir}
+                                        className={`truncate font-bold text-zinc-900 dark:text-zinc-100 ${
+                                            item.isMono ? 'font-mono' : ''
+                                        }`}
+                                        title={item.value}
                                     >
-                                        {copiedKey === 'isoG' ? (
-                                            <Check className='h-3.5 w-3.5 text-emerald-600' />
-                                        ) : (
-                                            <Copy className='h-3.5 w-3.5' />
-                                        )}
-                                    </button>
+                                        {item.value}
+                                    </div>
+                                    <div className='text-[11px] text-zinc-500 dark:text-zinc-400'>
+                                        {item.subtitle}
+                                    </div>
                                 </div>
-                                <div className='font-mono font-bold text-zinc-900 dark:text-zinc-100'>
-                                    {calendarInfo.formatted.gregorianIso}
-                                </div>
-                                <div className='text-[11px] text-zinc-500 dark:text-zinc-400'>
-                                    {dateCopy.metrics.isoGregorianSubtitle}
-                                </div>
-                            </div>
-
-                            <div className='space-y-1 rounded-xl border border-zinc-200/60 bg-white p-3 dark:border-zinc-800/60 dark:bg-zinc-900/60'>
-                                <div className='flex items-center justify-between text-zinc-500 dark:text-zinc-400'>
-                                    <span className='font-medium'>
-                                        {dateCopy.metrics.isoJalali}
-                                    </span>
-                                    <button
-                                        type='button'
-                                        onClick={() =>
-                                            handleCopy(
-                                                calendarInfo.formatted
-                                                    .jalaliIso,
-                                                'isoJ',
-                                            )
-                                        }
-                                        className='cursor-pointer text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200'
-                                        aria-label='Copy Jalali ISO date'
-                                    >
-                                        {copiedKey === 'isoJ' ? (
-                                            <Check className='h-3.5 w-3.5 text-emerald-600' />
-                                        ) : (
-                                            <Copy className='h-3.5 w-3.5' />
-                                        )}
-                                    </button>
-                                </div>
-                                <div className='font-mono font-bold text-zinc-900 dark:text-zinc-100'>
-                                    {calendarInfo.formatted.jalaliIso}
-                                </div>
-                                <div className='text-[11px] text-zinc-500 dark:text-zinc-400'>
-                                    {dateCopy.metrics.isoJalaliSubtitle}
-                                </div>
-                            </div>
-
-                            <div className='space-y-1 rounded-xl border border-zinc-200/60 bg-white p-3 dark:border-zinc-800/60 dark:bg-zinc-900/60'>
-                                <div className='flex items-center justify-between text-zinc-500 dark:text-zinc-400'>
-                                    <span className='font-medium'>
-                                        {dateCopy.metrics.unixTimestamp}
-                                    </span>
-                                    <button
-                                        type='button'
-                                        onClick={() =>
-                                            handleCopy(
-                                                String(
-                                                    calendarInfo.unixTimestamp,
-                                                ),
-                                                'unix',
-                                            )
-                                        }
-                                        className='cursor-pointer text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200'
-                                        aria-label='Copy Unix timestamp'
-                                    >
-                                        {copiedKey === 'unix' ? (
-                                            <Check className='h-3.5 w-3.5 text-emerald-600' />
-                                        ) : (
-                                            <Copy className='h-3.5 w-3.5' />
-                                        )}
-                                    </button>
-                                </div>
-                                <div className='flex items-center gap-1 font-mono font-bold text-zinc-900 dark:text-zinc-100'>
-                                    <Clock className='h-3.5 w-3.5 text-cyan-600 dark:text-cyan-400' />
-                                    <span>{calendarInfo.unixTimestamp}</span>
-                                </div>
-                                <div className='text-[11px] text-zinc-500 dark:text-zinc-400'>
-                                    {dateCopy.metrics.unixTimestampSubtitle}
-                                </div>
-                            </div>
+                            ))}
                         </div>
                     </div>
                 </section>

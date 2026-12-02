@@ -85,4 +85,29 @@ describe('calendarConverter - Multi-Calendar Test Suite', () => {
         assert.deepEqual(j, { year: 1405, month: 8, day: 16 });
         assert.equal(jdn1, jdn2);
     });
+
+    it('accurately converts historical pre-475 Jalali and year 1000 Gregorian dates', () => {
+        const info = fromGregorian(1000, 1, 1);
+        assert.equal(info.jalali.year, 378);
+        assert.equal(info.jalali.month, 10);
+        assert.equal(info.jalali.day, 11);
+
+        const roundTrip = fromJalali(378, 10, 11);
+        assert.equal(roundTrip.gregorian.year, 1000);
+        assert.equal(roundTrip.gregorian.month, 1);
+        assert.equal(roundTrip.gregorian.day, 1);
+    });
+
+    it('provides rich formats without duplicate weekdays in calendar titles', () => {
+        const info = fromGregorian(2022, 12, 2);
+        assert.equal(info.formatted.weekdayEn, 'Friday');
+        assert.equal(info.formatted.jalaliFull, '11 Azar 1401');
+        assert.equal(info.formatted.gregorianFull, 'December 2, 2022');
+        assert.equal(info.formatted.hijriFull, '8 Jumada al-Awwal 1444');
+        assert.equal(info.formatted.isoUtc, '2022-12-02T00:00:00.000Z');
+        assert.equal(info.formatted.rfc2822, 'Fri, 02 Dec 2022 00:00:00 GMT');
+        assert.equal(info.formatted.jalaliSlash, '1401/09/11');
+        assert.equal(info.unixMs, info.unixTimestamp * 1000);
+        assert.equal(info.jdn, 2459916);
+    });
 });

@@ -8,8 +8,12 @@ export interface CalendarInfo {
     jalali: CalendarDate;
     gregorian: CalendarDate;
     hijri: CalendarDate;
+    jdn: number;
     dayOfWeek: number;
     unixTimestamp: number;
+    unixMs: number;
+    dayOfYearGregorian: number;
+    isoWeek: number;
     isJalaliLeap: boolean;
     isGregorianLeap: boolean;
     isHijriLeap: boolean;
@@ -18,11 +22,38 @@ export interface CalendarInfo {
         gregorianFull: string;
         hijriFull: string;
         jalaliIso: string;
+        jalaliSlash: string;
         gregorianIso: string;
+        gregorianSlashUs: string;
         hijriIso: string;
+        isoUtc: string;
+        rfc2822: string;
+        persianLocalized: string;
+        arabicHijriLocalized: string;
+        dayOfYearAndWeek: string;
         weekdayEn: string;
     };
 }
+
+const PERSIAN_LOCALE_FORMATTER = new Intl.DateTimeFormat(
+    'fa-IR-u-ca-persian',
+    {
+        timeZone: 'UTC',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+    },
+);
+
+const ARABIC_HIJRI_LOCALE_FORMATTER = new Intl.DateTimeFormat(
+    'ar-SA-u-ca-islamic-umalqura',
+    {
+        timeZone: 'UTC',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+    },
+);
 
 const HIJRI_INTL_FORMATTER = new Intl.DateTimeFormat(
     'en-u-ca-islamic-umalqura-nu-latn',
@@ -167,9 +198,13 @@ export function jdnToGregorian(jdn: number): CalendarDate {
     return { year, month, day };
 }
 
+function mod(a: number, b: number): number {
+    return ((a % b) + b) % b;
+}
+
 export function jalaliToJdn(year: number, month: number, day: number): number {
     const epbase = year - (year >= 0 ? 474 : 473);
-    const epyear = 474 + (epbase % 2820);
+    const epyear = 474 + mod(epbase, 2820);
     const mdays = month <= 7 ? (month - 1) * 31 : (month - 1) * 30 + 6;
     return (
         day +
@@ -184,11 +219,11 @@ export function jalaliToJdn(year: number, month: number, day: number): number {
 export function jdnToJalali(jdn: number): CalendarDate {
     const depoch = jdn - jalaliToJdn(475, 1, 1);
     const cycle = Math.floor(depoch / 1029983);
-    const cday = depoch % 1029983;
+    const cday = mod(depoch, 1029983);
     let ycycle = 2820;
     if (cday !== 1029982) {
         const a1 = Math.floor(cday / 366);
-        const a2 = cday % 366;
+        const a2 = mod(cday, 366);
         ycycle = Math.floor((2134 * a1 + 2816 * a2 + 2815) / 1028522) + a1 + 1;
     }
     let year = 2820 * cycle + ycycle + 474;
@@ -210,7 +245,9 @@ export function jdnToJalali(jdn: number): CalendarDate {
 
 export function jdnToUtcDate(jdn: number): Date {
     const g = jdnToGregorian(jdn);
-    return new Date(Date.UTC(g.year, g.month - 1, g.day, 12, 0, 0));
+    const d = new Date(Date.UTC(g.year, g.month - 1, g.day, 12, 0, 0));
+    d.setUTCFullYear(g.year);
+    return d;
 }
 
 export function utcDateToJdn(date: Date): number {
@@ -280,16 +317,42 @@ function padTwo(num: number): string {
     return num.toString().padStart(2, '0');
 }
 
+function padFour(num: number): string {
+    return num.toString().padStart(4, '0');
+}
+
+function getIsoWeekNumber(year: number, month: number, day: number): number {
+    const target = new Date(Date.UTC(year, month - 1, day));
+    target.setUTCFullYear(year);
+    const dayNum = target.getUTCDay() || 7;
+    target.setUTCDate(target.getUTCDate() + 4 - dayNum);
+    const yearStart = new Date(Date.UTC(target.getUTCFullYear(), 0, 1));
+    yearStart.setUTCFullYear(target.getUTCFullYear());
+    return Math.ceil(
+        ((target.getTime() - yearStart.getTime()) / 86400000 + 1) / 7,
+    );
+}
+
 export function calculateCalendarInfoFromJdn(jdn: number): CalendarInfo {
     const gregorian = jdnToGregorian(jdn);
     const jalali = jdnToJalali(jdn);
     const utcDate = jdnToUtcDate(jdn);
     const hijri = utcDateToHijri(utcDate);
 
-    const dayOfWeek = (jdn + 1) % 7;
-    const unixTimestamp = Math.floor(
-        Date.UTC(gregorian.year, gregorian.month - 1, gregorian.day, 0, 0, 0) /
-            1000,
+    const dayOfWeek = mod(jdn + 1, 7);
+    const epochDate = new Date(
+        Date.UTC(gregorian.year, gregorian.month - 1, gregorian.day, 0, 0, 0),
+    );
+    epochDate.setUTCFullYear(gregorian.year);
+    const unixTimestamp = Math.floor(epochDate.getTime() / 1000);
+    const unixMs = unixTimestamp * 1000;
+
+    const dayOfYearGregorian =
+        jdn - gregorianToJdn(gregorian.year, 1, 1) + 1;
+    const isoWeek = getIsoWeekNumber(
+        gregorian.year,
+        gregorian.month,
+        gregorian.day,
     );
 
     const isJalaliLeap = isJalaliLeapYear(jalali.year);
@@ -304,20 +367,44 @@ export function calculateCalendarInfoFromJdn(jdn: number): CalendarInfo {
 
     const weekdayEn = WEEKDAY_NAMES_EN[dayOfWeek] ?? '';
 
-    const jalaliFull = `${weekdayEn}, ${jalali.day} ${jalaliMonthNameEn} ${jalali.year}`;
-    const gregorianFull = `${weekdayEn}, ${gregorianMonthNameEn} ${gregorian.day}, ${gregorian.year}`;
-    const hijriFull = `${weekdayEn}, ${hijri.day} ${hijriMonthNameEn} ${hijri.year}`;
+    const jalaliFull = `${jalali.day} ${jalaliMonthNameEn} ${jalali.year}`;
+    const gregorianFull = `${gregorianMonthNameEn} ${gregorian.day}, ${gregorian.year}`;
+    const hijriFull = `${hijri.day} ${hijriMonthNameEn} ${hijri.year}`;
 
-    const jalaliIso = `${jalali.year}-${padTwo(jalali.month)}-${padTwo(jalali.day)}`;
-    const gregorianIso = `${gregorian.year}-${padTwo(gregorian.month)}-${padTwo(gregorian.day)}`;
-    const hijriIso = `${hijri.year}-${padTwo(hijri.month)}-${padTwo(hijri.day)}`;
+    const jalaliIso = `${padFour(jalali.year)}-${padTwo(jalali.month)}-${padTwo(jalali.day)}`;
+    const jalaliSlash = `${padFour(jalali.year)}/${padTwo(jalali.month)}/${padTwo(jalali.day)}`;
+    const gregorianIso = `${padFour(gregorian.year)}-${padTwo(gregorian.month)}-${padTwo(gregorian.day)}`;
+    const gregorianSlashUs = `${padTwo(gregorian.month)}/${padTwo(gregorian.day)}/${padFour(gregorian.year)}`;
+    const hijriIso = `${padFour(hijri.year)}-${padTwo(hijri.month)}-${padTwo(hijri.day)}`;
+    const isoUtc = `${gregorianIso}T00:00:00.000Z`;
+    const rfc2822 = `${weekdayEn.slice(0, 3)}, ${padTwo(gregorian.day)} ${gregorianMonthNameEn.slice(0, 3)} ${padFour(gregorian.year)} 00:00:00 GMT`;
+
+    let persianLocalized = jalaliFull;
+    try {
+        persianLocalized = PERSIAN_LOCALE_FORMATTER.format(utcDate);
+    } catch {
+        persianLocalized = jalaliFull;
+    }
+
+    let arabicHijriLocalized = hijriFull;
+    try {
+        arabicHijriLocalized = ARABIC_HIJRI_LOCALE_FORMATTER.format(utcDate);
+    } catch {
+        arabicHijriLocalized = hijriFull;
+    }
+
+    const dayOfYearAndWeek = `Day ${dayOfYearGregorian} · W${padTwo(isoWeek)}`;
 
     return {
         jalali,
         gregorian,
         hijri,
+        jdn,
         dayOfWeek,
         unixTimestamp,
+        unixMs,
+        dayOfYearGregorian,
+        isoWeek,
         isJalaliLeap,
         isGregorianLeap,
         isHijriLeap,
@@ -326,8 +413,15 @@ export function calculateCalendarInfoFromJdn(jdn: number): CalendarInfo {
             gregorianFull,
             hijriFull,
             jalaliIso,
+            jalaliSlash,
             gregorianIso,
+            gregorianSlashUs,
             hijriIso,
+            isoUtc,
+            rfc2822,
+            persianLocalized,
+            arabicHijriLocalized,
+            dayOfYearAndWeek,
             weekdayEn,
         },
     };

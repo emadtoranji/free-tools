@@ -37,9 +37,11 @@ export function RootRouter(): React.ReactElement {
             <Suspense
                 fallback={
                     <div
-                        className='min-h-screen bg-zinc-50 dark:bg-zinc-950'
+                        className='flex min-h-screen items-center justify-center bg-zinc-50 dark:bg-zinc-950'
                         aria-hidden='true'
-                    />
+                    >
+                        <div className='h-8 w-8 animate-spin rounded-full border-2 border-zinc-300 border-t-cyan-500 dark:border-zinc-800 dark:border-t-cyan-400' />
+                    </div>
                 }
             >
                 <DatePage />

@@ -19,9 +19,14 @@ const HeaderComponent: React.FC<HeaderProps> = ({
             <div className='mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-3 sm:h-16 sm:px-6 lg:px-8'>
                 <a
                     href='/'
-                    className='group flex min-w-0 items-center gap-2'
+                    className='group flex min-w-0 items-center gap-2.5'
                     aria-label={t.header.brand.homeAria}
                 >
+                    <img
+                        src='/images/logo/logo.webp'
+                        alt={t.header.brand.name}
+                        className='h-8 w-8 shrink-0 rounded-lg object-contain sm:h-9 sm:w-9'
+                    />
                     <div className='flex min-w-0 flex-col'>
                         <span className='truncate bg-gradient-to-r from-zinc-900 via-zinc-700 to-zinc-900 bg-clip-text text-sm font-bold tracking-tight text-transparent sm:text-lg dark:from-white dark:via-zinc-200 dark:to-zinc-400'>
                             {t.header.brand.name}

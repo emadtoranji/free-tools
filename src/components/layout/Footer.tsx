@@ -106,9 +106,14 @@ const FooterComponent: React.FC<FooterProps> = ({
                         <div className='flex flex-wrap items-center gap-2'>
                             <a
                                 href='/'
-                                className='bg-gradient-to-r from-cyan-600 to-indigo-600 bg-clip-text text-sm font-extrabold text-transparent dark:from-cyan-400 dark:to-indigo-400'
+                                className='inline-flex items-center gap-2 bg-gradient-to-r from-cyan-600 to-indigo-600 bg-clip-text text-sm font-extrabold text-transparent dark:from-cyan-400 dark:to-indigo-400'
                             >
-                                {t.header.brand.name}
+                                <img
+                                    src='/images/logo/logo.webp'
+                                    alt={t.header.brand.name}
+                                    className='h-5 w-5 rounded-md object-contain'
+                                />
+                                <span>{t.header.brand.name}</span>
                             </a>
                             <span className='text-zinc-300 dark:text-zinc-700'>
                                 •

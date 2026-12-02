@@ -2,34 +2,36 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath } from 'node:url';
 
-function rewriteDateRequest(
+function rewriteRouteRequest(
   req: { url?: string },
   _res: unknown,
   next: () => void,
 ): void {
   const url = req.url ?? '';
   const path = url.split('?')[0];
+  const query = url.includes('?') ? url.slice(url.indexOf('?')) : '';
   if (path === '/date' || path === '/date/') {
-    const query = url.includes('?') ? url.slice(url.indexOf('?')) : '';
     req.url = `/date.html${query}`;
+  } else if (path === '/color' || path === '/color/') {
+    req.url = `/color.html${query}`;
   }
   next();
 }
 
-function dateRoutePlugin(): Plugin {
+function multiPageRoutePlugin(): Plugin {
   return {
-    name: 'date-route',
+    name: 'multi-page-route',
     configureServer(server) {
-      server.middlewares.use(rewriteDateRequest);
+      server.middlewares.use(rewriteRouteRequest);
     },
     configurePreviewServer(server) {
-      server.middlewares.use(rewriteDateRequest);
+      server.middlewares.use(rewriteRouteRequest);
     },
   };
 }
 
 export default defineConfig({
-  plugins: [react(), dateRoutePlugin()],
+  plugins: [react(), multiPageRoutePlugin()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
@@ -48,6 +50,7 @@ export default defineConfig({
       input: {
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
         date: fileURLToPath(new URL('./date.html', import.meta.url)),
+        color: fileURLToPath(new URL('./color.html', import.meta.url)),
       },
     },
   },

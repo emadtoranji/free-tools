@@ -1,0 +1,167 @@
+{
+    "title": "Universal Color Converter",
+    "subtitle": "Instant bidirectional conversion across HEX, RGB, RGBA, HSL, and CMYK with live preview and WCAG contrast.",
+    "randomButton": "Random",
+    "resetButton": "Reset",
+    "smartInput": {
+        "label": "Quick Paste (HEX, RGB, RGBA, HSL, CMYK)",
+        "placeholder": "e.g. #06B6D4, rgba(6, 182, 212, 0.8), hsl(189, 94%, 43%), cmyk(97%, 14%, 0%, 17%)",
+        "invalid": "Unrecognized color format"
+    },
+    "preview": {
+        "title": "Live Color Preview",
+        "pickerLabel": "Color Picker",
+        "alphaLabel": "Opacity (Alpha)",
+        "contrastWhite": "White Text",
+        "contrastBlack": "Black Text",
+        "passAA": "AA Pass",
+        "failAA": "Low Contrast",
+        "presetsLabel": "Presets"
+    },
+    "labels": {
+        "copy": "Copy",
+        "copied": "Copied"
+    },
+    "models": {
+        "hex": {
+            "title": "HEX / HEX8",
+            "badge": "Web & CSS",
+            "hexInput": "6-Digit or 8-Digit HEX",
+            "alpha": "Alpha (%)"
+        },
+        "rgb": {
+            "title": "RGB / RGBA",
+            "badge": "Additive Screen",
+            "red": "Red (R)",
+            "green": "Green (G)",
+            "blue": "Blue (B)",
+            "alpha": "Alpha (0–1)"
+        },
+        "hsl": {
+            "title": "HSL / HSLA",
+            "badge": "Perceptual",
+            "hue": "Hue (0–360°)",
+            "saturation": "Saturation (%)",
+            "lightness": "Lightness (%)",
+            "alpha": "Alpha (0–1)"
+        },
+        "cmyk": {
+            "title": "CMYK",
+            "badge": "Print Process",
+            "cyan": "Cyan (%)",
+            "magenta": "Magenta (%)",
+            "yellow": "Yellow (%)",
+            "key": "Key / Black (%)"
+        }
+    },
+    "richFormats": {
+        "title": "Rich CSS & Developer Color Formats",
+        "hex": "HEX",
+        "hexSubtitle": "Standard 6-Digit Web Hex",
+        "hex8": "HEX8 (with Alpha)",
+        "hex8Subtitle": "8-Digit Hexadecimal + Opacity",
+        "cssRgb": "CSS RGB",
+        "cssRgbSubtitle": "Opaque Screen Color",
+        "cssRgba": "CSS RGBA",
+        "cssRgbaSubtitle": "Screen Color with Alpha",
+        "cssHsl": "CSS HSL",
+        "cssHslSubtitle": "Hue, Saturation, Lightness",
+        "cssHsla": "CSS HSLA",
+        "cssHslaSubtitle": "HSL with Alpha Transparency",
+        "cssCmyk": "CMYK Print",
+        "cssCmykSubtitle": "Cyan, Magenta, Yellow, Key",
+        "tailwindBg": "Tailwind Utility",
+        "tailwindBgSubtitle": "Arbitrary Background Class"
+    },
+    "overview": {
+        "badge": "100% Client-Side Color Engine",
+        "badgePhrases": [
+            "100% Client-Side Color Engine",
+            "Real-Time 5-Way Color Sync",
+            "WCAG 2.1 Contrast & Live Preview"
+        ],
+        "heroTitle": "Universal Color Converter",
+        "heroTitleAccent": "Free & Client-Side",
+        "heroSubtitle": "Convert colors instantaneously between HEX, RGB, RGBA, HSL, and CMYK with real-time visual preview, alpha transparency support, and WCAG contrast checking. Every calculation runs locally inside your browser with zero tracking."
+    },
+    "cards": [
+        {
+            "id": "privacy",
+            "title": "100% Private & Instant",
+            "description": "All color space transformations and contrast calculations execute locally in browser memory with zero server requests."
+        },
+        {
+            "id": "sync",
+            "title": "Bidirectional Real-Time Sync",
+            "description": "Edit any channel in HEX, RGB, RGBA, HSL, or CMYK, or paste any CSS string, and watch every color model update simultaneously."
+        },
+        {
+            "id": "accessibility",
+            "title": "Built-In WCAG Contrast",
+            "description": "Inspect relative luminance and live white/black text contrast ratios to verify AA readability before shipping UI tokens."
+        }
+    ],
+    "specifications": {
+        "title": "Supported Color Models & Standards",
+        "items": [
+            {
+                "id": "hex",
+                "title": "HEX & HEX8",
+                "description": "Base-16 hexadecimal representation of sRGB channels (#RRGGBB and #RRGGBBAA) used across CSS, SVG, and design systems.",
+                "rangeLabel": "Range:",
+                "rangeValue": "#000000 – #FFFFFFFF"
+            },
+            {
+                "id": "rgb",
+                "title": "RGB & RGBA",
+                "description": "Additive red, green, and blue light intensities from 0 to 255 with optional 0–1 alpha opacity for digital displays.",
+                "rangeLabel": "Range:",
+                "rangeValue": "0–255 per channel, Alpha 0–1"
+            },
+            {
+                "id": "hsl",
+                "title": "HSL & HSLA",
+                "description": "Cylindrical color model separating hue angle, saturation percentage, and lightness percentage for intuitive theming.",
+                "rangeLabel": "Range:",
+                "rangeValue": "H 0–360°, S 0–100%, L 0–100%"
+            },
+            {
+                "id": "cmyk",
+                "title": "CMYK",
+                "description": "Subtractive Cyan, Magenta, Yellow, and Key (Black) ink percentages used in offset and digital print production.",
+                "rangeLabel": "Range:",
+                "rangeValue": "0–100% per ink channel"
+            }
+        ]
+    },
+    "faq": {
+        "title": "Color Converter FAQ",
+        "subtitle": "Direct answers about color space formulas, alpha transparency, and client-side privacy.",
+        "badge": "Instant Answers",
+        "items": [
+            {
+                "id": "color-privacy",
+                "question": "Does the color converter run completely in my browser?",
+                "answer": "Yes, 100%. Every HEX, RGB, RGBA, HSL, and CMYK conversion and WCAG contrast calculation runs locally in your browser without sending data to any server."
+            },
+            {
+                "id": "color-cmyk",
+                "question": "Why can CMYK to RGB conversion show slight rounding differences?",
+                "answer": "RGB is an additive screen space (sRGB) while CMYK is a subtractive print space; standard mathematical conversion maps between them cleanly, though physical print output also depends on paper and ICC profiles."
+            },
+            {
+                "id": "color-alpha",
+                "question": "How is transparency handled across formats?",
+                "answer": "Alpha opacity (0 to 1) is preserved across RGBA, HSLA, and 8-digit HEX8 (#RRGGBBAA) while keeping the 6-digit HEX and CMYK channels synchronized."
+            },
+            {
+                "id": "color-contrast",
+                "question": "How is the WCAG contrast ratio calculated?",
+                "answer": "Contrast is computed from the color's sRGB relative luminance against pure white (#FFFFFF) and pure black (#000000) using the official WCAG 2.1 formula, where 4.5:1 or higher meets AA normal text guidelines."
+            }
+        ]
+    },
+    "footer": {
+        "copyright": "© {year} Universal Convertor • 100% Free Client-Side Converter"
+    }
+}

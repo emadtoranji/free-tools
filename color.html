@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <style>#root > main { display: none; }</style>
+    <noscript><style>#root > main { display: block; }</style></noscript>
+    <script>
+      (function() {
+        try {
+          var match = document.cookie.match(/(?:^|;\s*)theme=([^;]*)/);
+          var theme = match ? decodeURIComponent(match[1]).trim().toLowerCase() : null;
+          if (theme !== 'dark' && theme !== 'light') {
+            var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            theme = prefersDark ? 'dark' : 'light';
+            document.cookie = 'theme=' + encodeURIComponent(theme) + '; path=/; max-age=31536000; SameSite=Lax';
+          }
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+    <title>Color Converter - HEX, RGB, RGBA, HSL, and CMYK</title>
+    <meta name="description" content="Convert HEX, RGB, RGBA, HSL, and CMYK colors in your browser with live preview and WCAG contrast. Free, private, and nothing is uploaded." />
+    <meta name="keywords" content="color converter, hex to rgb, rgb to hex, rgba converter, hsl converter, cmyk converter, wcag contrast checker, client-side color tool" />
+    <link rel="canonical" href="https://convertor.apidevelopers.ir/color" />
+    <meta name="robots" content="index, follow" />
+    <meta name="application-name" content="Universal Convertor" />
+    <meta name="apple-mobile-web-app-title" content="Universal Convertor" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#06b6d4" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="describedby" href="/llms.txt" />
+    <link rel="icon" type="image/webp" sizes="32x32" href="/images/logo/32x32.webp" />
+    <link rel="icon" type="image/webp" sizes="16x16" href="/images/logo/16x16.webp" />
+    <link rel="apple-touch-icon" sizes="128x128" href="/images/logo/128x128.webp" />
+    <meta property="og:title" content="Color Converter - HEX, RGB, RGBA, HSL, and CMYK" />
+    <meta property="og:description" content="Bidirectional HEX, RGB, RGBA, HSL, and CMYK color conversion with live preview and WCAG contrast in your browser." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://convertor.apidevelopers.ir/color" />
+    <meta property="og:site_name" content="Universal Convertor" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://convertor.apidevelopers.ir/images/logo/512x512.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Color Converter - HEX, RGB, RGBA, HSL, and CMYK" />
+    <meta name="twitter:description" content="Free private browser converter for HEX, RGB, RGBA, HSL, and CMYK colors with live preview." />
+    <meta name="twitter:image" content="https://convertor.apidevelopers.ir/images/logo/512x512.webp" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Universal Color Converter",
+            "url": "https://convertor.apidevelopers.ir/color",
+            "image": "https://convertor.apidevelopers.ir/images/logo/512x512.webp",
+            "inLanguage": "en",
+            "operatingSystem": "Any",
+            "applicationCategory": "UtilitiesApplication",
+            "isPartOf": { "@type": "WebApplication", "name": "Universal Convertor", "url": "https://convertor.apidevelopers.ir/" },
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "description": "Free client-side converter for HEX, RGB, RGBA, HSL, and CMYK colors with live preview and WCAG contrast."
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does the color converter run completely in my browser?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, 100%. Every HEX, RGB, RGBA, HSL, and CMYK conversion and WCAG contrast calculation runs locally in your browser without sending data to any server."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How is transparency handled across formats?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Alpha opacity (0 to 1) is preserved across RGBA, HSLA, and 8-digit HEX8 (#RRGGBBAA) while keeping the 6-digit HEX and CMYK channels synchronized."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased selection:bg-cyan-500/20 selection:text-cyan-600 dark:selection:text-cyan-300 min-h-screen transition-colors duration-200">
+    <div id="root">
+      <main>
+        <h1>HEX, RGB, RGBA, HSL, and CMYK color converter</h1>
+        <p>Universal Convertor converts colors bidirectionally between HEX, RGB, RGBA, HSL, and CMYK in your browser with live preview and WCAG contrast. Nothing is uploaded.</p>
+      </main>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

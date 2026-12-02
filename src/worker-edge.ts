@@ -32,6 +32,8 @@ const ALLOWED_EXACT_PATHS = new Set([
   '/index.html',
   '/date',
   '/date/',
+  '/color',
+  '/color/',
   '/robots.txt',
   '/sitemap.xml',
   '/llms.txt',
@@ -53,6 +55,10 @@ const workerEdgeHandler = {
     if (url.pathname === '/date' || url.pathname === '/date/') {
       const assetUrl = new URL(request.url);
       assetUrl.pathname = '/date.html';
+      assetRequest = new Request(assetUrl.toString(), request);
+    } else if (url.pathname === '/color' || url.pathname === '/color/') {
+      const assetUrl = new URL(request.url);
+      assetUrl.pathname = '/color.html';
       assetRequest = new Request(assetUrl.toString(), request);
     }
 

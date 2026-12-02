@@ -3,6 +3,7 @@ import Moon from 'lucide-react/icons/moon';
 import Sun from 'lucide-react/icons/sun';
 import Calendar from 'lucide-react/icons/calendar';
 import Files from 'lucide-react/icons/files';
+import Palette from 'lucide-react/icons/palette';
 import { t } from '../../utils/i18n';
 
 export interface HeaderProps {
@@ -17,7 +18,9 @@ const HeaderComponent: React.FC<HeaderProps> = ({
     currentPath = '/',
 }): React.ReactElement => {
     const isDateActive = currentPath === '/date' || currentPath === '/date/';
-    const isFilesActive = currentPath === '/' || (!isDateActive && currentPath === '');
+    const isColorActive = currentPath === '/color' || currentPath === '/color/';
+    const isFilesActive =
+        currentPath === '/' || (!isDateActive && !isColorActive && currentPath === '');
 
     return (
         <header className='sticky top-0 z-40 border-b border-zinc-200 bg-white/80 backdrop-blur-xl transition-colors duration-200 dark:border-zinc-800/80 dark:bg-zinc-950/80'>
@@ -64,6 +67,17 @@ const HeaderComponent: React.FC<HeaderProps> = ({
                             <Calendar className='h-3.5 w-3.5' />
                             <span>Date Converter</span>
                         </a>
+                        <a
+                            href='/color'
+                            className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition-colors ${
+                                isColorActive
+                                    ? 'bg-white text-cyan-600 shadow-xs dark:bg-zinc-800 dark:text-cyan-400'
+                                    : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
+                            }`}
+                        >
+                            <Palette className='h-3.5 w-3.5' />
+                            <span>Color Converter</span>
+                        </a>
                     </nav>
                 </div>
 
@@ -90,6 +104,17 @@ const HeaderComponent: React.FC<HeaderProps> = ({
                             }`}
                         >
                             <Calendar className='h-3.5 w-3.5' />
+                        </a>
+                        <a
+                            href='/color'
+                            aria-label='Color Converter'
+                            className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border text-xs transition-colors ${
+                                isColorActive
+                                    ? 'border-cyan-500 bg-cyan-50 text-cyan-700 dark:border-cyan-500/50 dark:bg-cyan-950/40 dark:text-cyan-400'
+                                    : 'border-zinc-200 bg-zinc-100 text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400'
+                            }`}
+                        >
+                            <Palette className='h-3.5 w-3.5' />
                         </a>
                     </div>
 

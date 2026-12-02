@@ -73,7 +73,7 @@ const FaqSectionComponent: React.FC<FaqSectionProps> = ({
                             {effectiveTitle}
                         </h2>
                         {effectiveSubtitle && (
-                            <p className='text-xs text-zinc-500 dark:text-zinc-400'>
+                            <p className='text-justify text-pretty text-xs text-zinc-500 dark:text-zinc-400'>
                                 {effectiveSubtitle}
                             </p>
                         )}
@@ -154,7 +154,7 @@ const FaqSectionComponent: React.FC<FaqSectionProps> = ({
                                         role='region'
                                         className='overflow-hidden'
                                     >
-                                        <div className='border-t border-zinc-200/50 px-4 pt-2 pb-3.5 text-xs leading-relaxed text-zinc-600 dark:border-zinc-800/50 dark:text-zinc-400'>
+                                        <div className='border-t border-zinc-200/50 px-4 pt-2 pb-3.5 text-justify text-pretty text-xs leading-relaxed text-zinc-600 dark:border-zinc-800/50 dark:text-zinc-400'>
                                             {faqItem.answer}
                                         </div>
                                     </div>

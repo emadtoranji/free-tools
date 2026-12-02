@@ -52,7 +52,7 @@ const TermsSectionComponent: React.FC<TermsSectionProps> = ({
             </div>
 
             {effectiveSubtitle && (
-                <p className='text-xs leading-relaxed text-zinc-500 dark:text-zinc-400'>
+                <p className='text-justify text-pretty text-xs leading-relaxed text-zinc-500 dark:text-zinc-400'>
                     {effectiveSubtitle}
                 </p>
             )}
@@ -74,7 +74,7 @@ const TermsSectionComponent: React.FC<TermsSectionProps> = ({
                             )}
                             <span>{item.title}</span>
                         </div>
-                        <p className='text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-400'>
+                        <p className='text-justify text-pretty text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-400'>
                             {item.description}
                         </p>
                     </div>

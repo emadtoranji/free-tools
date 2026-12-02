@@ -272,7 +272,7 @@ export function ColorPage(): React.ReactElement {
                                     {colorCopy.title}
                                 </h1>
                             </div>
-                            <p className='text-xs leading-relaxed text-zinc-600 sm:text-sm dark:text-zinc-400'>
+                            <p className='text-justify text-pretty text-xs leading-relaxed text-zinc-600 sm:text-sm dark:text-zinc-400'>
                                 {colorCopy.subtitle}
                             </p>
                         </div>
@@ -1108,7 +1108,7 @@ export function ColorPage(): React.ReactElement {
                         </span>
                     </h2>
 
-                    <p className='mx-auto max-w-3xl text-xs leading-relaxed text-zinc-600 sm:text-sm md:text-base dark:text-zinc-400'>
+                    <p className='mx-auto max-w-3xl text-justify text-pretty text-xs leading-relaxed text-zinc-600 sm:text-sm md:text-base dark:text-zinc-400'>
                         {colorCopy.overview.heroSubtitle}
                     </p>
                 </section>
@@ -1136,7 +1136,7 @@ export function ColorPage(): React.ReactElement {
                                 <h4 className='mb-1 text-sm font-bold text-zinc-900 dark:text-zinc-100'>
                                     {card.title}
                                 </h4>
-                                <p className='leading-relaxed'>
+                                <p className='text-justify text-pretty leading-relaxed'>
                                     {card.description}
                                 </p>
                             </div>
@@ -1177,7 +1177,7 @@ export function ColorPage(): React.ReactElement {
                                     />
                                     {spec.title}
                                 </h4>
-                                <p className='text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-400'>
+                                <p className='text-justify text-pretty text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-400'>
                                     {spec.description}
                                 </p>
                                 <div className='pt-1 text-[11px]'>

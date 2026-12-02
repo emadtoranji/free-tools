@@ -1178,7 +1178,7 @@ export default function App(): ReactElement {
                         </span>
                     </h1>
 
-                    <p className='mx-auto max-w-3xl text-xs leading-relaxed text-zinc-600 sm:text-sm md:text-base dark:text-zinc-400'>
+                    <p className='mx-auto max-w-3xl text-justify text-pretty text-xs leading-relaxed text-zinc-600 sm:text-sm md:text-base dark:text-zinc-400'>
                         {t.features.heroSubtitle}
                     </p>
                 </section>
@@ -1208,7 +1208,7 @@ export default function App(): ReactElement {
                                 <h3 className='mb-1 text-sm font-bold text-zinc-900 dark:text-zinc-100'>
                                     {card.title}
                                 </h3>
-                                <p className='leading-relaxed'>
+                                <p className='text-justify text-pretty leading-relaxed'>
                                     {card.description}
                                 </p>
                             </div>
@@ -1240,7 +1240,7 @@ export default function App(): ReactElement {
                                     <span className='h-2 w-2 rounded-full bg-cyan-500' />
                                     {cat.title}
                                 </h3>
-                                <p className='text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-400'>
+                                <p className='text-justify text-pretty text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-400'>
                                     {cat.description}
                                 </p>
                                 <div className='space-y-1 pt-1 text-[11px]'>

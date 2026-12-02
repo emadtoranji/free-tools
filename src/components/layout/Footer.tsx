@@ -88,7 +88,7 @@ const FooterComponent: React.FC<FooterProps> = ({
                                                 <ArrowUpRight className='h-3.5 w-3.5 shrink-0 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-cyan-600 dark:group-hover:text-cyan-400' />
                                             )}
                                         </div>
-                                        <p className='text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-400'>
+                                        <p className='text-justify text-pretty text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-400'>
                                             {service.description}
                                         </p>
                                     </div>

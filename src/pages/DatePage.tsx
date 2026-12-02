@@ -500,7 +500,7 @@ export function DatePage(): React.ReactElement {
                                                             <option
                                                                 key={name}
                                                                 value={idx + 1}
-                                                                className='bg-white text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100'
+                                                                className='bg-white text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100 text-start'
                                                             >
                                                                 {idx + 1} -{' '}
                                                                 {name}
@@ -750,7 +750,7 @@ export function DatePage(): React.ReactElement {
                                                             <option
                                                                 key={name}
                                                                 value={idx + 1}
-                                                                className='bg-white text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100'
+                                                                className='bg-white text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100 text-start'
                                                             >
                                                                 {idx + 1} -{' '}
                                                                 {name}
@@ -998,7 +998,7 @@ export function DatePage(): React.ReactElement {
                                                             <option
                                                                 key={name}
                                                                 value={idx + 1}
-                                                                className='bg-white text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100'
+                                                                className='bg-white text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100 text-start'
                                                             >
                                                                 {idx + 1} -{' '}
                                                                 {name}

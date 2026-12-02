@@ -1,20 +1,27 @@
 # Universal Convertor
 
-> Universal Convertor is a free, private browser converter for images, documents, PDF, and dates. Files and dates are processed locally and are never uploaded.
+> Universal Convertor is a 100% free, private, client-side suite of browser converters for files, images, PDFs, dates, colors, and cryptographic encodings. All processing runs locally in browser memory with zero server uploads.
 
-The image and document converter accepts PNG, JPEG, WebP, AVIF, HEIC, SVG, BMP, ICO, GIF, TIFF, PSD, JSON, CSV, TSV, Markdown, HTML, XML, and plain text. It can write WebP, AVIF, PNG, JPEG, ICO, BMP, TIFF, PDF, and ZIP. Image work uses browser codecs and Web Workers. Video and audio are not supported.
+## Services
 
-The date converter at /date synchronizes Solar Hijri (Jalali), Gregorian, and Lunar Hijri on the device.
+- **Files, Images & PDF Converter (`/`)**: Accepts PNG, JPEG, WebP, AVIF, HEIC, SVG, BMP, ICO, GIF, TIFF, PSD, JSON, CSV, TSV, Markdown, HTML, XML, and plain text. Outputs WebP, AVIF, PNG, JPEG, ICO, BMP, TIFF, PDF (including multi-page merge), ZIP archives, and structured document formats using Web Workers and OffscreenCanvas. Video and audio are not supported.
+- **Date & Calendar Converter (`/date`)**: Synchronizes Solar Hijri (Jalali 33-year leap cycle, including historical pre-475 dates), Gregorian, and Lunar Hijri (Umm al-Qura) calendars locally. Provides 12 copyable formats ordered by utility: ISO 8601, Jalali ISO, Hijri ISO, Unix Timestamp (seconds & milliseconds), ISO 8601 UTC, RFC 2822 / HTTP, Jalali Slash, localized Persian and Arabic strings, Day of Year & ISO Week, and Julian Day Number (JDN).
+- **Color Space Converter (`/color`)**: Bidirectional conversion between HEX, HEX8, RGB, RGBA, HSL, HSLA, and CMYK with live alpha checkerboard preview, smart CSS color string parsing, native color picker, presets, and WCAG 2.1 contrast ratio checking against white and black text.
+- **Encode, Decode & Hash (`/encode`)**: Live multi-format text encoding (Base64, Base64URL, URL percent-encoding, Hexadecimal, 8-bit Binary, Base32, HTML Entities, Unicode Escape, ROT13), filtered auto-detection decoding (including JWT inspection and Data URIs) with one-way hash recognition, offline file-to-Base64/Data URI, and cryptographic hashing (MD5 / Message-Digest Algorithm 5, SHA-1, SHA-256, SHA-384, SHA-512, CRC32). Also includes configurable-salt AES-256-GCM encryption/decryption (PBKDF2-SHA256) and Salted SHA-256 / HMAC-SHA256 via the native Web Crypto API.
 
 ## Direct answers
 
-- Is it free? Yes. There is no account, file-size cap, or subscription.
-- Are files uploaded? No. Conversion stays in browser memory.
-- Can the same file get larger? Lossless targets such as BMP and TIFF are larger by nature. Lossy JPEG, WebP, and AVIF encodings keep the smallest result that still respects the quality floor, and an unchanged file is returned as-is.
-- Does it work offline? Yes, after the page has loaded.
+- **Is it free?** Yes. There is no account, file-size cap, daily limit, or subscription.
+- **Are files or inputs uploaded?** No. All conversions, calendar math, color calculations, encodings, and cryptographic operations execute strictly in browser memory.
+- **Can the same file get larger?** Lossless targets such as BMP and TIFF are larger by nature. Lossy JPEG, WebP, and AVIF encodings keep the smallest result that still respects the quality floor, and an unchanged file is returned as-is.
+- **Can MD5 or SHA hashes be decoded?** No. MD5 (Message-Digest Algorithm 5), SHA-1, SHA-256, SHA-384, and SHA-512 are one-way cryptographic hash functions; the decoder automatically identifies them and explains that they cannot be reversed.
+- **Does it work offline?** Yes, once the page has loaded, all four tools operate completely offline.
 
 ## Resources
 
-- [Universal Convertor](https://convertor.apidevelopers.ir/): Convert images and documents in the browser.
-- [Date converter](https://convertor.apidevelopers.ir/date): Convert Solar Hijri, Gregorian, and Lunar Hijri dates.
-- [Source repository](https://github.com/emadtoranji/universal-convertor): Browse the source code.
+- [Files, Images & PDF Converter](https://convertor.apidevelopers.ir/): Batch convert images, documents, and PDFs in the browser.
+- [Date & Calendar Converter](https://convertor.apidevelopers.ir/date): Synchronize Solar Hijri (Jalali), Gregorian, and Lunar Hijri dates.
+- [Color Space Converter](https://convertor.apidevelopers.ir/color): Convert HEX, RGB, RGBA, HSL, and CMYK colors with live preview and WCAG contrast.
+- [Encode, Decode & Hash](https://convertor.apidevelopers.ir/encode): Live Base64, URL, Hex, JWT, MD5/SHA hashing, and salted AES-256-GCM crypto.
+- [XML Sitemap](https://convertor.apidevelopers.ir/sitemap.xml): Full list of indexed pages.
+- [Source repository](https://github.com/emadtoranji/universal-convertor): Browse the open-source codebase.

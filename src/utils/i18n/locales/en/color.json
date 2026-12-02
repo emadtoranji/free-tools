@@ -160,8 +160,5 @@
                 "answer": "Contrast is computed from the color's sRGB relative luminance against pure white (#FFFFFF) and pure black (#000000) using the official WCAG 2.1 formula, where 4.5:1 or higher meets AA normal text guidelines."
             }
         ]
-    },
-    "footer": {
-        "copyright": "© {year} Universal Convertor • 100% Free Client-Side Converter"
     }
 }

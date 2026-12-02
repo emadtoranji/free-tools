@@ -2,10 +2,12 @@
   "brand": {
     "name": "Universal Convertor",
     "tagline": "100% Free Client-Side Multi-Media & Document Converter",
-    "badge": "100% Free"
+    "badge": "100% Free",
+    "homeAria": "Universal Convertor Home"
   },
   "github": {
-    "ariaLabel": "GitHub Repository",
+    "label": "GitHub",
+    "ariaLabel": "Star emadtoranji/universal-convertor on GitHub",
     "title": "View source on GitHub (emadtoranji)"
   },
   "themeToggle": {

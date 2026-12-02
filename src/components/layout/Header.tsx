@@ -1,9 +1,6 @@
 import React from 'react';
 import Moon from 'lucide-react/icons/moon';
 import Sun from 'lucide-react/icons/sun';
-import Calendar from 'lucide-react/icons/calendar';
-import Files from 'lucide-react/icons/files';
-import Palette from 'lucide-react/icons/palette';
 import { t } from '../../utils/i18n';
 
 export interface HeaderProps {
@@ -15,114 +12,32 @@ export interface HeaderProps {
 const HeaderComponent: React.FC<HeaderProps> = ({
     isDark,
     onToggleTheme,
-    currentPath = '/',
 }): React.ReactElement => {
-    const isDateActive = currentPath === '/date' || currentPath === '/date/';
-    const isColorActive = currentPath === '/color' || currentPath === '/color/';
-    const isFilesActive =
-        currentPath === '/' || (!isDateActive && !isColorActive && currentPath === '');
-
     return (
-        <header className='sticky top-0 z-40 border-b border-zinc-200 bg-white/80 backdrop-blur-xl transition-colors duration-200 dark:border-zinc-800/80 dark:bg-zinc-950/80'>
+        <header className='sticky top-0 z-40 w-full border-b border-zinc-200 bg-white/80 backdrop-blur-xl transition-colors duration-200 dark:border-zinc-800/80 dark:bg-zinc-950/80'>
             <div className='mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-3 sm:h-16 sm:px-6 lg:px-8'>
-                <div className='flex min-w-0 items-center gap-2.5 sm:gap-4'>
-                    <a
-                        href='/'
-                        className='group flex min-w-0 items-center gap-2'
-                        aria-label='Universal Convertor Home'
-                    >
-                        <div className='flex flex-col min-w-0'>
-                            <span className='truncate bg-gradient-to-r from-zinc-900 via-zinc-700 to-zinc-900 bg-clip-text text-sm font-bold tracking-tight text-transparent sm:text-lg dark:from-white dark:via-zinc-200 dark:to-zinc-400'>
-                                {t.header.brand.name}
-                            </span>
-                            <span className='hidden truncate text-[10px] text-zinc-600 sm:block sm:text-xs dark:text-zinc-400'>
-                                {t.header.brand.tagline}
-                            </span>
-                        </div>
-                    </a>
-
-                    <nav
-                        aria-label='Main Navigation'
-                        className='hidden md:flex items-center gap-1 rounded-xl border border-zinc-200/80 bg-zinc-100/70 p-1 dark:border-zinc-800/80 dark:bg-zinc-900/60'
-                    >
-                        <a
-                            href='/'
-                            className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition-colors ${
-                                isFilesActive
-                                    ? 'bg-white text-zinc-900 shadow-xs dark:bg-zinc-800 dark:text-white'
-                                    : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
-                            }`}
-                        >
-                            <Files className='h-3.5 w-3.5' />
-                            <span>Files & Images</span>
-                        </a>
-                        <a
-                            href='/date'
-                            className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition-colors ${
-                                isDateActive
-                                    ? 'bg-white text-cyan-600 shadow-xs dark:bg-zinc-800 dark:text-cyan-400'
-                                    : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
-                            }`}
-                        >
-                            <Calendar className='h-3.5 w-3.5' />
-                            <span>Date Converter</span>
-                        </a>
-                        <a
-                            href='/color'
-                            className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition-colors ${
-                                isColorActive
-                                    ? 'bg-white text-cyan-600 shadow-xs dark:bg-zinc-800 dark:text-cyan-400'
-                                    : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
-                            }`}
-                        >
-                            <Palette className='h-3.5 w-3.5' />
-                            <span>Color Converter</span>
-                        </a>
-                    </nav>
-                </div>
+                <a
+                    href='/'
+                    className='group flex min-w-0 items-center gap-2'
+                    aria-label={t.header.brand.homeAria}
+                >
+                    <div className='flex min-w-0 flex-col'>
+                        <span className='truncate bg-gradient-to-r from-zinc-900 via-zinc-700 to-zinc-900 bg-clip-text text-sm font-bold tracking-tight text-transparent sm:text-lg dark:from-white dark:via-zinc-200 dark:to-zinc-400'>
+                            {t.header.brand.name}
+                        </span>
+                        <span className='hidden truncate text-[10px] text-zinc-600 sm:block sm:text-xs dark:text-zinc-400'>
+                            {t.header.brand.tagline}
+                        </span>
+                    </div>
+                </a>
 
                 <div className='flex h-9 w-fit flex-shrink-0 items-center gap-2 sm:gap-3'>
-                    <div className='flex md:hidden items-center gap-1'>
-                        <a
-                            href='/'
-                            aria-label='Files & Images Converter'
-                            className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border text-xs transition-colors ${
-                                isFilesActive
-                                    ? 'border-cyan-500 bg-cyan-50 text-cyan-700 dark:border-cyan-500/50 dark:bg-cyan-950/40 dark:text-cyan-400'
-                                    : 'border-zinc-200 bg-zinc-100 text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400'
-                            }`}
-                        >
-                            <Files className='h-3.5 w-3.5' />
-                        </a>
-                        <a
-                            href='/date'
-                            aria-label='Date Converter'
-                            className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border text-xs transition-colors ${
-                                isDateActive
-                                    ? 'border-cyan-500 bg-cyan-50 text-cyan-700 dark:border-cyan-500/50 dark:bg-cyan-950/40 dark:text-cyan-400'
-                                    : 'border-zinc-200 bg-zinc-100 text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400'
-                            }`}
-                        >
-                            <Calendar className='h-3.5 w-3.5' />
-                        </a>
-                        <a
-                            href='/color'
-                            aria-label='Color Converter'
-                            className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border text-xs transition-colors ${
-                                isColorActive
-                                    ? 'border-cyan-500 bg-cyan-50 text-cyan-700 dark:border-cyan-500/50 dark:bg-cyan-950/40 dark:text-cyan-400'
-                                    : 'border-zinc-200 bg-zinc-100 text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400'
-                            }`}
-                        >
-                            <Palette className='h-3.5 w-3.5' />
-                        </a>
-                    </div>
-
                     <a
                         href='https://github.com/emadtoranji/universal-convertor'
                         target='_blank'
                         rel='noopener noreferrer'
-                        aria-label='Star emadtoranji/universal-convertor on GitHub'
+                        aria-label={t.header.github.ariaLabel}
+                        title={t.header.github.title}
                         className='group inline-flex h-9 items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-100 px-3 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-200 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-800'
                     >
                         <svg
@@ -137,7 +52,7 @@ const HeaderComponent: React.FC<HeaderProps> = ({
                             />
                         </svg>
                         <span className='hidden font-medium sm:inline'>
-                            GitHub
+                            {t.header.github.label}
                         </span>
                     </a>
 
@@ -165,4 +80,3 @@ const HeaderComponent: React.FC<HeaderProps> = ({
 };
 
 export const Header = React.memo(HeaderComponent);
-

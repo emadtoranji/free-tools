@@ -31,13 +31,15 @@ import {
     applyThemeToDocument,
     ThemeMode,
 } from '../utils/theme';
-import dateCopy from '../utils/i18n/locales/en/date.json';
+import { t } from '../utils/i18n';
 
 function fillDate(template: string, params: Record<string, string | number>): string {
     return template.replace(/\{(\w+)\}/g, (_, token: string) =>
         token in params ? String(params[token]) : `{${token}}`,
     );
 }
+
+const dateCopy = t.date;
 
 export function DatePage(): React.ReactElement {
     const [isDark, setIsDark] = useState<boolean>(
@@ -289,14 +291,14 @@ export function DatePage(): React.ReactElement {
     );
 
     return (
-        <div className='min-h-screen bg-zinc-50 font-sans text-zinc-900 transition-colors duration-200 dark:bg-zinc-950 dark:text-zinc-100'>
+        <div className='flex min-h-screen flex-col bg-zinc-50 font-sans text-zinc-900 transition-colors duration-200 dark:bg-zinc-950 dark:text-zinc-100'>
             <Header
                 isDark={isDark}
                 onToggleTheme={handleToggleTheme}
                 currentPath='/date'
             />
 
-            <main className='mx-auto max-w-7xl space-y-6 px-3 py-6 sm:space-y-8 sm:px-6 sm:py-8 lg:px-8'>
+            <main className='mx-auto w-full max-w-7xl flex-1 space-y-6 px-3 py-6 sm:space-y-8 sm:px-6 sm:py-8 lg:px-8'>
                 <section
                     aria-label='Date Conversion Workspace'
                     className='space-y-6 rounded-2xl border border-zinc-200 bg-white p-4 shadow-xs sm:rounded-3xl sm:p-7 dark:border-zinc-800/90 dark:bg-zinc-900/40'
@@ -1271,9 +1273,9 @@ export function DatePage(): React.ReactElement {
                 />
 
                 <TermsSection />
-
-                <Footer currentPath='/date' />
             </main>
+
+            <Footer currentPath='/date' />
         </div>
     );
 }

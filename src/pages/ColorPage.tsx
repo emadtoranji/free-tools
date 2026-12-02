@@ -28,7 +28,9 @@ import {
     applyThemeToDocument,
     ThemeMode,
 } from '../utils/theme';
-import colorCopy from '../utils/i18n/locales/en/color.json';
+import { t } from '../utils/i18n';
+
+const colorCopy = t.color;
 
 const DEFAULT_COLOR_HEX = '#06B6D4';
 
@@ -248,14 +250,14 @@ export function ColorPage(): React.ReactElement {
     );
 
     return (
-        <div className='min-h-screen bg-zinc-50 font-sans text-zinc-900 transition-colors duration-200 dark:bg-zinc-950 dark:text-zinc-100'>
+        <div className='flex min-h-screen flex-col bg-zinc-50 font-sans text-zinc-900 transition-colors duration-200 dark:bg-zinc-950 dark:text-zinc-100'>
             <Header
                 isDark={isDark}
                 onToggleTheme={handleToggleTheme}
                 currentPath='/color'
             />
 
-            <main className='mx-auto max-w-7xl space-y-6 px-3 py-6 sm:space-y-8 sm:px-6 sm:py-8 lg:px-8'>
+            <main className='mx-auto w-full max-w-7xl flex-1 space-y-6 px-3 py-6 sm:space-y-8 sm:px-6 sm:py-8 lg:px-8'>
                 <section
                     aria-label='Color Conversion Workspace'
                     className='space-y-6 rounded-2xl border border-zinc-200 bg-white p-4 shadow-xs sm:rounded-3xl sm:p-7 dark:border-zinc-800/90 dark:bg-zinc-900/40'
@@ -1199,9 +1201,9 @@ export function ColorPage(): React.ReactElement {
                 />
 
                 <TermsSection />
-
-                <Footer currentPath='/color' />
             </main>
+
+            <Footer currentPath='/color' />
         </div>
     );
 }

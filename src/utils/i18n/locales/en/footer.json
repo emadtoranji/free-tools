@@ -1,0 +1,35 @@
+{
+  "privacyBadge": "100% Client-Side & Private",
+  "taglineSuffix": "All conversions run locally in your browser memory with zero server uploads.",
+  "servicesTitle": "All Converter Services",
+  "activeBadge": "Active",
+  "openLabel": "Open",
+  "services": [
+    {
+      "id": "files",
+      "href": "/",
+      "title": "Files, Images & PDF Converter",
+      "description": "Batch convert PNG, JPG, WebP, AVIF, SVG, HEIC, JSON, CSV, Markdown, and merge PDFs."
+    },
+    {
+      "id": "date",
+      "href": "/date",
+      "title": "Date & Calendar Converter",
+      "description": "Instant 3-way sync between Solar Hijri (Jalali), Gregorian, and Lunar Hijri calendars."
+    },
+    {
+      "id": "color",
+      "href": "/color",
+      "title": "Color Space Converter",
+      "description": "Bidirectional HEX, RGB, RGBA, HSL, and CMYK conversion with live preview and WCAG contrast."
+    }
+  ],
+  "resourcesTitle": "Resources",
+  "resources": {
+    "github": "Open Source on GitHub",
+    "llms": "LLM Documentation (/llms.txt)",
+    "sitemap": "XML Sitemap"
+  },
+  "copyright": "© {year} Universal Convertor • 100% Free Client-Side Converter",
+  "privacyNote": "Zero Server Uploads • Browser-Native Processing"
+}

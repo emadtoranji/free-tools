@@ -3,6 +3,7 @@ import Files from 'lucide-react/icons/files';
 import Calendar from 'lucide-react/icons/calendar';
 import Palette from 'lucide-react/icons/palette';
 import ShieldCheck from 'lucide-react/icons/shield-check';
+import ArrowUpRight from 'lucide-react/icons/arrow-up-right';
 import ExternalLink from 'lucide-react/icons/external-link';
 import { t } from '../../utils/i18n';
 
@@ -14,164 +15,127 @@ const FooterComponent: React.FC<FooterProps> = ({
     currentPath = '/',
 }): React.ReactElement => {
     const year = useMemo(() => new Date().getFullYear(), []);
-    const isDateActive = currentPath === '/date' || currentPath === '/date/';
-    const isColorActive = currentPath === '/color' || currentPath === '/color/';
-    const isFilesActive =
-        currentPath === '/' || (!isDateActive && !isColorActive && currentPath === '');
+    const normalizedPath =
+        currentPath.length > 1 && currentPath.endsWith('/')
+            ? currentPath.slice(0, -1)
+            : currentPath || '/';
+
+    const copyrightText = useMemo(
+        () => t('footer.copyright', { year }),
+        [year],
+    );
 
     return (
-        <footer className='mt-8 border-t border-zinc-200/80 pt-8 pb-8 text-xs text-zinc-600 dark:border-zinc-800/80 dark:text-zinc-400'>
-            <div className='grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4'>
+        <footer className='mt-auto w-full border-t border-zinc-200 bg-white/80 text-xs text-zinc-600 backdrop-blur-xl transition-colors duration-200 dark:border-zinc-800/80 dark:bg-zinc-950/80 dark:text-zinc-400'>
+            <div className='mx-auto max-w-7xl space-y-8 px-3 py-8 sm:px-6 sm:py-10 lg:px-8'>
                 <div className='space-y-3'>
-                    <a
-                        href='/'
-                        className='inline-flex items-center gap-2 font-bold text-zinc-900 dark:text-zinc-100'
-                    >
-                        <span className='bg-gradient-to-r from-cyan-600 to-indigo-600 bg-clip-text text-sm font-extrabold text-transparent dark:from-cyan-400 dark:to-indigo-400'>
-                            {t.header.brand.name}
+                    <div className='flex items-center justify-between'>
+                        <h2 className='text-xs font-bold tracking-wider text-zinc-900 uppercase dark:text-zinc-100'>
+                            {t.footer.servicesTitle}
+                        </h2>
+                        <span className='inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50/70 px-2.5 py-0.5 text-[11px] font-medium text-emerald-800 dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-300'>
+                            <ShieldCheck className='h-3 w-3 shrink-0' />
+                            <span>{t.footer.privacyBadge}</span>
                         </span>
-                    </a>
-                    <p className='leading-relaxed text-zinc-600 dark:text-zinc-400'>
-                        {t.header.brand.tagline}. All conversions run locally in
-                        your browser memory with zero server uploads.
-                    </p>
-                    <div className='inline-flex items-center gap-1.5 rounded-lg border border-emerald-200/80 bg-emerald-50/70 px-2.5 py-1 text-[11px] font-medium text-emerald-800 dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-300'>
-                        <ShieldCheck className='h-3.5 w-3.5 shrink-0' />
-                        <span>100% Client-Side & Private</span>
+                    </div>
+
+                    <div className='grid grid-cols-1 gap-3 md:grid-cols-3'>
+                        {t.footer.services.map((service) => {
+                            const isActive = normalizedPath === service.href;
+                            const Icon =
+                                service.id === 'files'
+                                    ? Files
+                                    : service.id === 'date'
+                                      ? Calendar
+                                      : Palette;
+                            const accentClasses =
+                                service.id === 'files'
+                                    ? 'bg-cyan-100 text-cyan-700 dark:bg-cyan-950/70 dark:text-cyan-400'
+                                    : service.id === 'date'
+                                      ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-400'
+                                      : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-400';
+
+                            return (
+                                <a
+                                    key={service.id}
+                                    href={service.href}
+                                    className={`group flex items-start gap-3 rounded-2xl border p-4 transition-all ${
+                                        isActive
+                                            ? 'border-cyan-500/70 bg-cyan-50/60 shadow-xs dark:border-cyan-500/50 dark:bg-cyan-950/20'
+                                            : 'border-zinc-200 bg-zinc-50/70 hover:border-zinc-300 hover:bg-white dark:border-zinc-800/80 dark:bg-zinc-900/50 dark:hover:border-zinc-700 dark:hover:bg-zinc-900'
+                                    }`}
+                                >
+                                    <div
+                                        className={`flex-shrink-0 rounded-xl p-2.5 ${accentClasses}`}
+                                    >
+                                        <Icon className='h-4 w-4' />
+                                    </div>
+                                    <div className='min-w-0 flex-1 space-y-1'>
+                                        <div className='flex items-center justify-between gap-2'>
+                                            <span className='truncate text-sm font-bold text-zinc-900 dark:text-zinc-100'>
+                                                {service.title}
+                                            </span>
+                                            {isActive ? (
+                                                <span className='shrink-0 rounded-full bg-cyan-600 px-2 py-0.5 text-[10px] font-semibold text-white dark:bg-cyan-500 dark:text-zinc-950'>
+                                                    {t.footer.activeBadge}
+                                                </span>
+                                            ) : (
+                                                <ArrowUpRight className='h-3.5 w-3.5 shrink-0 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-cyan-600 dark:group-hover:text-cyan-400' />
+                                            )}
+                                        </div>
+                                        <p className='text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-400'>
+                                            {service.description}
+                                        </p>
+                                    </div>
+                                </a>
+                            );
+                        })}
                     </div>
                 </div>
 
-                <div className='space-y-3'>
-                    <h3 className='text-xs font-bold tracking-wider text-zinc-900 uppercase dark:text-zinc-100'>
-                        Converter Services
-                    </h3>
-                    <ul className='space-y-2'>
-                        <li>
+                <div className='flex flex-col justify-between gap-4 border-t border-zinc-200/70 pt-6 sm:flex-row sm:items-center dark:border-zinc-800/70'>
+                    <div className='space-y-1'>
+                        <div className='flex flex-wrap items-center gap-2'>
                             <a
                                 href='/'
-                                className={`inline-flex items-center gap-2 transition-colors ${
-                                    isFilesActive
-                                        ? 'font-semibold text-cyan-700 dark:text-cyan-400'
-                                        : 'hover:text-zinc-900 dark:hover:text-zinc-100'
-                                }`}
+                                className='bg-gradient-to-r from-cyan-600 to-indigo-600 bg-clip-text text-sm font-extrabold text-transparent dark:from-cyan-400 dark:to-indigo-400'
                             >
-                                <Files className='h-3.5 w-3.5 shrink-0' />
-                                <span>Files, Images & PDF Converter</span>
+                                {t.header.brand.name}
                             </a>
-                        </li>
-                        <li>
-                            <a
-                                href='/date'
-                                className={`inline-flex items-center gap-2 transition-colors ${
-                                    isDateActive
-                                        ? 'font-semibold text-cyan-700 dark:text-cyan-400'
-                                        : 'hover:text-zinc-900 dark:hover:text-zinc-100'
-                                }`}
-                            >
-                                <Calendar className='h-3.5 w-3.5 shrink-0' />
-                                <span>Date & Calendar Converter</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href='/color'
-                                className={`inline-flex items-center gap-2 transition-colors ${
-                                    isColorActive
-                                        ? 'font-semibold text-cyan-700 dark:text-cyan-400'
-                                        : 'hover:text-zinc-900 dark:hover:text-zinc-100'
-                                }`}
-                            >
-                                <Palette className='h-3.5 w-3.5 shrink-0' />
-                                <span>HEX, RGB, HSL & CMYK Color</span>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
+                            <span className='text-zinc-300 dark:text-zinc-700'>
+                                •
+                            </span>
+                            <span>{copyrightText}</span>
+                        </div>
+                        <p className='text-[11px] text-zinc-500 dark:text-zinc-400'>
+                            {t.header.brand.tagline}. {t.footer.taglineSuffix}
+                        </p>
+                    </div>
 
-                <div className='space-y-3'>
-                    <h3 className='text-xs font-bold tracking-wider text-zinc-900 uppercase dark:text-zinc-100'>
-                        Popular Tools
-                    </h3>
-                    <ul className='space-y-2'>
-                        <li>
-                            <a
-                                href='/'
-                                className='transition-colors hover:text-zinc-900 dark:hover:text-zinc-100'
-                            >
-                                PNG, WebP, AVIF, SVG & HEIC
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href='/'
-                                className='transition-colors hover:text-zinc-900 dark:hover:text-zinc-100'
-                            >
-                                JSON, CSV, XML & PDF Merge
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href='/date'
-                                className='transition-colors hover:text-zinc-900 dark:hover:text-zinc-100'
-                            >
-                                Solar Hijri (Jalali) & Umm al-Qura
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href='/color'
-                                className='transition-colors hover:text-zinc-900 dark:hover:text-zinc-100'
-                            >
-                                Color Picker & WCAG Contrast
-                            </a>
-                        </li>
-                    </ul>
+                    <div className='flex flex-wrap items-center gap-4 text-[11px] font-medium'>
+                        <a
+                            href='https://github.com/emadtoranji/universal-convertor'
+                            target='_blank'
+                            rel='noopener noreferrer'
+                            className='inline-flex items-center gap-1 transition-colors hover:text-zinc-900 dark:hover:text-zinc-100'
+                        >
+                            <span>{t.footer.resources.github}</span>
+                            <ExternalLink className='h-3 w-3' />
+                        </a>
+                        <a
+                            href='/llms.txt'
+                            className='transition-colors hover:text-zinc-900 dark:hover:text-zinc-100'
+                        >
+                            {t.footer.resources.llms}
+                        </a>
+                        <a
+                            href='/sitemap.xml'
+                            className='transition-colors hover:text-zinc-900 dark:hover:text-zinc-100'
+                        >
+                            {t.footer.resources.sitemap}
+                        </a>
+                    </div>
                 </div>
-
-                <div className='space-y-3'>
-                    <h3 className='text-xs font-bold tracking-wider text-zinc-900 uppercase dark:text-zinc-100'>
-                        Resources
-                    </h3>
-                    <ul className='space-y-2'>
-                        <li>
-                            <a
-                                href='https://github.com/emadtoranji/universal-convertor'
-                                target='_blank'
-                                rel='noopener noreferrer'
-                                className='inline-flex items-center gap-1.5 transition-colors hover:text-zinc-900 dark:hover:text-zinc-100'
-                            >
-                                <span>Open Source on GitHub</span>
-                                <ExternalLink className='h-3 w-3' />
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href='/llms.txt'
-                                className='transition-colors hover:text-zinc-900 dark:hover:text-zinc-100'
-                            >
-                                LLM Documentation (/llms.txt)
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href='/sitemap.xml'
-                                className='transition-colors hover:text-zinc-900 dark:hover:text-zinc-100'
-                            >
-                                XML Sitemap
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-
-            <div className='mt-8 flex flex-col items-center justify-between gap-2 border-t border-zinc-200/70 pt-6 text-center sm:flex-row dark:border-zinc-800/70'>
-                <p>
-                    © {year} {t.header.brand.name} • 100% Free Client-Side
-                    Converter
-                </p>
-                <p className='text-[11px] text-zinc-500 dark:text-zinc-500'>
-                    Zero Server Uploads • Browser-Native Processing
-                </p>
             </div>
         </footer>
     );

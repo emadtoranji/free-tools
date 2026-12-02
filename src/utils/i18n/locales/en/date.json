@@ -208,8 +208,5 @@
         "Thursday",
         "Friday",
         "Saturday"
-    ],
-    "footer": {
-        "copyright": "© {year} Universal Convertor • 100% Free Client-Side Converter"
-    }
+    ]
 }

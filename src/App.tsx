@@ -1269,9 +1269,9 @@ export default function App(): ReactElement {
                 <FaqSection />
 
                 <TermsSection />
-
-                <Footer currentPath='/' />
             </main>
+
+            <Footer currentPath='/' />
 
             {previewItem && (
                 <Suspense fallback={null}>

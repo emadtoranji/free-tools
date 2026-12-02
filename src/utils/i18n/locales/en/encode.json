@@ -2,12 +2,16 @@
     "title": "Universal Encoder, Decoder & Hash Generator",
     "subtitle": "Encode, auto-detect & decode Base64, URL, Hex, Binary, Base32, HTML, Unicode, JWT, and generate MD5/SHA hashes offline.",
     "sourceTabs": {
-        "text": "Text",
+        "encode": "Encode",
+        "decode": "Decode",
+        "crypto": "Crypto (Salt)",
         "file": "File"
     },
     "modeTabs": {
         "encode": "Encode",
-        "decode": "Decode"
+        "decode": "Decode",
+        "encrypt": "Encrypt (AES-256-GCM)",
+        "decrypt": "Decrypt (AES-256-GCM)"
     },
     "labels": {
         "format": "Format",
@@ -22,14 +26,27 @@
         "fileDropTitle": "Drop any file here or click to browse",
         "fileDropSubtitle": "Processed 100% locally in your browser memory — nothing is ever uploaded.",
         "fileClear": "Remove File",
+        "encodingsTitle": "Live Encoded Formats",
+        "decodedTitle": "Matched Decoded Outputs",
+        "noDecodedMatches": "No reversible encoding matched this input.",
         "hashesTitle": "Cryptographic Hashes & Checksums",
         "fileOutputsTitle": "File Encodings & Data URI",
         "detectedPrefix": "Detected:",
-        "oneWayWarning": "One-way hash"
+        "oneWayWarning": "One-way hash",
+        "saltLabel": "Salt / Secret Key",
+        "saltPlaceholder": "Enter custom salt or generate a random one...",
+        "randomSalt": "Random Salt",
+        "cryptoTitle": "Salted Encryption & Keyed Hashes",
+        "saltedSha256": "Salted SHA-256",
+        "saltedSha256Subtitle": "SHA-256(salt + input)",
+        "hmacSha256": "HMAC-SHA256",
+        "hmacSha256Subtitle": "Keyed-Hash Message Authentication"
     },
     "placeholders": {
-        "encodeInput": "Type or paste text to encode and hash...",
-        "decodeInput": "Paste Base64, URL, Hex, Binary, JWT, or an MD5/SHA hash to auto-detect...",
+        "encodeInput": "Type or paste text to encode and hash live...",
+        "decodeInput": "Paste Base64, URL, Hex, Binary, JWT, or an MD5/SHA hash to auto-decode...",
+        "cryptoEncryptInput": "Type text to encrypt with AES-256-GCM using your salt...",
+        "cryptoDecryptInput": "Paste uc-aes-v1:... ciphertext to decrypt with your salt...",
         "output": "Result will appear here..."
     },
     "encodeFormats": [

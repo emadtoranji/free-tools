@@ -22,6 +22,11 @@ import {
     computeCrc32,
     computeAllHashesFromText,
     detectAndDecode,
+    decodeAllPossible,
+    computeSaltedHashes,
+    encryptAesGcmWithSalt,
+    decryptAesGcmWithSalt,
+    generateRandomSalt,
 } from '../../src/utils/encodeConverter.ts';
 
 describe('encodeConverter - Encoding, Decoding & Hashing Test Suite', () => {
@@ -97,5 +102,32 @@ describe('encodeConverter - Encoding, Decoding & Hashing Test Suite', () => {
         assert.throws(() => decodeHex('xyz'));
         assert.throws(() => decodeBinary('101'));
         assert.throws(() => decodeBase32('1111!'));
+    });
+
+    it('returns only valid decoded candidates in decodeAllPossible and flags one-way hashes', () => {
+        const res = decodeAllPossible('SGVsbG8gV29ybGQh');
+        assert.equal(res.oneWayHash, null);
+        assert.ok(res.candidates.some((c) => c.id === 'base64' && c.output === 'Hello World!'));
+
+        const md5Res = decodeAllPossible('5d41402abc4b2a76b9719d911017c592');
+        assert.equal(md5Res.candidates.length, 0);
+        assert.ok(md5Res.oneWayHash);
+        assert.equal(md5Res.oneWayHash.id, 'md5');
+    });
+
+    it('encrypts, decrypts, and computes salted hashes with configurable salt', async () => {
+        const salt = generateRandomSalt(12);
+        assert.equal(salt.length, 24);
+
+        const salted = await computeSaltedHashes('secret-data', salt);
+        assert.equal(salted.saltedSha256.length, 64);
+        assert.equal(salted.hmacSha256.length, 64);
+
+        const cipher = await encryptAesGcmWithSalt('Hello Salt!', salt);
+        assert.ok(cipher.startsWith('uc-aes-v1:'));
+        const plain = await decryptAesGcmWithSalt(cipher, salt);
+        assert.equal(plain, 'Hello Salt!');
+
+        await assert.rejects(() => decryptAesGcmWithSalt(cipher, 'wrong-salt'));
     });
 });

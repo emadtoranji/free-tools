@@ -715,3 +715,334 @@ export async function computeAllHashes(bytes: Uint8Array): Promise<HashBundle> {
 export async function computeAllHashesFromText(text: string): Promise<HashBundle> {
     return computeAllHashes(textEncoder.encode(text));
 }
+
+export interface DecodeCandidate {
+    id: string;
+    label: string;
+    output: string;
+}
+
+export interface DecodeAllResult {
+    candidates: DecodeCandidate[];
+    oneWayHash: { id: HashAlgorithmId; label: string; message: string } | null;
+}
+
+export function decodeAllPossible(input: string): DecodeAllResult {
+    const trimmed = input.trim();
+    if (!trimmed) {
+        return { candidates: [], oneWayHash: null };
+    }
+
+    if (/^[0-9a-fA-F]+$/.test(trimmed)) {
+        const hashLengths: Record<
+            number,
+            { label: string; id: HashAlgorithmId }
+        > = {
+            32: { label: 'MD5 (Message-Digest Algorithm 5)', id: 'md5' },
+            40: { label: 'SHA-1 (160-bit)', id: 'sha1' },
+            64: { label: 'SHA-256 (256-bit)', id: 'sha256' },
+            96: { label: 'SHA-384 (384-bit)', id: 'sha384' },
+            128: { label: 'SHA-512 (512-bit)', id: 'sha512' },
+        };
+        const hashMatch = hashLengths[trimmed.length];
+        if (hashMatch) {
+            return {
+                candidates: [],
+                oneWayHash: {
+                    id: hashMatch.id,
+                    label: hashMatch.label,
+                    message: `${hashMatch.label} detected. Cryptographic hashes are one-way and cannot be decoded.`,
+                },
+            };
+        }
+    }
+
+    const candidates: DecodeCandidate[] = [];
+
+    if (/^data:[^;]+;base64,[A-Za-z0-9+/=]+$/i.test(trimmed)) {
+        const payload = trimmed.slice(trimmed.indexOf(',') + 1);
+        try {
+            const decoded = decodeBase64(payload);
+            if (isPrintableUtf8(decoded)) {
+                candidates.push({
+                    id: 'data-uri',
+                    label: 'Data URI (Base64)',
+                    output: decoded,
+                });
+            }
+        } catch {
+        }
+    }
+
+    if (/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*$/.test(trimmed)) {
+        try {
+            candidates.push({
+                id: 'jwt',
+                label: 'JWT Token (Header & Payload)',
+                output: decodeJwt(trimmed),
+            });
+        } catch {
+        }
+    }
+
+    if (/^(?:[01]{8}\s*)+$/.test(trimmed)) {
+        try {
+            const decoded = decodeBinary(trimmed);
+            if (isPrintableUtf8(decoded)) {
+                candidates.push({
+                    id: 'binary',
+                    label: 'Binary (8-bit)',
+                    output: decoded,
+                });
+            }
+        } catch {
+        }
+    }
+
+    if (/%[0-9a-fA-F]{2}/.test(trimmed)) {
+        try {
+            const decoded = decodeUrl(trimmed);
+            if (decoded !== trimmed) {
+                candidates.push({
+                    id: 'url',
+                    label: 'URL Decode',
+                    output: decoded,
+                });
+            }
+        } catch {
+        }
+    }
+
+    if (/\\u(?:\{[0-9a-fA-F]+\}|[0-9a-fA-F]{4})/.test(trimmed)) {
+        const decoded = decodeUnicodeEscape(trimmed);
+        if (decoded !== trimmed) {
+            candidates.push({
+                id: 'unicode',
+                label: 'Unicode Escape',
+                output: decoded,
+            });
+        }
+    }
+
+    if (/&(?:#x[0-9a-fA-F]+|#\d+|amp|lt|gt|quot|apos|nbsp);/i.test(trimmed)) {
+        const decoded = decodeHtmlEntities(trimmed);
+        if (decoded !== trimmed) {
+            candidates.push({
+                id: 'html',
+                label: 'HTML Entities',
+                output: decoded,
+            });
+        }
+    }
+
+    if (
+        trimmed.length >= 2 &&
+        trimmed.length % 2 === 0 &&
+        /^(?:0x)?[0-9a-fA-F\s]+$/.test(trimmed)
+    ) {
+        try {
+            const decoded = decodeHex(trimmed);
+            if (isPrintableUtf8(decoded)) {
+                candidates.push({
+                    id: 'hex',
+                    label: 'Hexadecimal (Hex)',
+                    output: decoded,
+                });
+            }
+        } catch {
+        }
+    }
+
+    if (
+        trimmed.length >= 8 &&
+        trimmed.length % 8 === 0 &&
+        /^[A-Za-z2-7]+=*$/.test(trimmed)
+    ) {
+        try {
+            const decoded = decodeBase32(trimmed);
+            if (isPrintableUtf8(decoded)) {
+                candidates.push({
+                    id: 'base32',
+                    label: 'Base32 (RFC 4648)',
+                    output: decoded,
+                });
+            }
+        } catch {
+        }
+    }
+
+    if (/^[A-Za-z0-9+/\s]+={0,2}$/.test(trimmed)) {
+        const compact = trimmed.replace(/\s+/g, '');
+        if (compact.length >= 4 && compact.length % 4 === 0) {
+            try {
+                const decoded = decodeBase64(compact);
+                if (isPrintableUtf8(decoded)) {
+                    candidates.push({
+                        id: 'base64',
+                        label: 'Base64',
+                        output: decoded,
+                    });
+                }
+            } catch {
+            }
+        }
+    }
+
+    if (/^[A-Za-z0-9_-]+$/.test(trimmed) && trimmed.length >= 2) {
+        try {
+            const decoded = decodeBase64Url(trimmed);
+            if (
+                isPrintableUtf8(decoded) &&
+                !candidates.some(
+                    (c) => c.id === 'base64' && c.output === decoded,
+                )
+            ) {
+                candidates.push({
+                    id: 'base64url',
+                    label: 'Base64URL',
+                    output: decoded,
+                });
+            }
+        } catch {
+        }
+    }
+
+    if (/[a-zA-Z]/.test(trimmed)) {
+        const rot = encodeRot13(trimmed);
+        if (rot !== trimmed) {
+            candidates.push({
+                id: 'rot13',
+                label: 'ROT13 Cipher',
+                output: rot,
+            });
+        }
+    }
+
+    return { candidates, oneWayHash: null };
+}
+
+export interface SaltedCryptoBundle {
+    saltedSha256: string;
+    hmacSha256: string;
+}
+
+export async function computeSaltedHashes(
+    text: string,
+    salt: string,
+): Promise<SaltedCryptoBundle> {
+    const saltedBytes = textEncoder.encode(`${salt}:${text}`);
+    const saltedSha256 = await digestWebCrypto('SHA-256', saltedBytes);
+
+    const keyBytes = textEncoder.encode(salt || 'default-salt');
+    const keyCopy = new Uint8Array(keyBytes.byteLength);
+    keyCopy.set(keyBytes);
+
+    const cryptoKey = await crypto.subtle.importKey(
+        'raw',
+        keyCopy.buffer,
+        { name: 'HMAC', hash: 'SHA-256' },
+        false,
+        ['sign'],
+    );
+    const msgBytes = textEncoder.encode(text);
+    const msgCopy = new Uint8Array(msgBytes.byteLength);
+    msgCopy.set(msgBytes);
+    const sig = await crypto.subtle.sign('HMAC', cryptoKey, msgCopy.buffer);
+
+    return {
+        saltedSha256,
+        hmacSha256: bytesToHex(new Uint8Array(sig)),
+    };
+}
+
+async function deriveAesKey(salt: string): Promise<CryptoKey> {
+    const rawPass = textEncoder.encode(salt || 'universal-convertor-default');
+    const passCopy = new Uint8Array(rawPass.byteLength);
+    passCopy.set(rawPass);
+
+    const baseKey = await crypto.subtle.importKey(
+        'raw',
+        passCopy.buffer,
+        'PBKDF2',
+        false,
+        ['deriveKey'],
+    );
+
+    const saltBytes = textEncoder.encode(`uc-salt:${salt}`);
+    const saltCopy = new Uint8Array(saltBytes.byteLength);
+    saltCopy.set(saltBytes);
+
+    return crypto.subtle.deriveKey(
+        {
+            name: 'PBKDF2',
+            salt: saltCopy.buffer,
+            iterations: 100000,
+            hash: 'SHA-256',
+        },
+        baseKey,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt'],
+    );
+}
+
+export async function encryptAesGcmWithSalt(
+    plaintext: string,
+    salt: string,
+): Promise<string> {
+    if (!salt) {
+        throw new Error('Salt is required for AES-256-GCM encryption');
+    }
+    const key = await deriveAesKey(salt);
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const data = textEncoder.encode(plaintext);
+    const dataCopy = new Uint8Array(data.byteLength);
+    dataCopy.set(data);
+
+    const encrypted = await crypto.subtle.encrypt(
+        { name: 'AES-GCM', iv },
+        key,
+        dataCopy.buffer,
+    );
+
+    return `uc-aes-v1:${bytesToBase64Url(iv)}:${bytesToBase64Url(new Uint8Array(encrypted))}`;
+}
+
+export async function decryptAesGcmWithSalt(
+    token: string,
+    salt: string,
+): Promise<string> {
+    if (!salt) {
+        throw new Error('Salt is required for AES-256-GCM decryption');
+    }
+    const parts = token.trim().split(':');
+    if (parts.length !== 3 || parts[0] !== 'uc-aes-v1') {
+        throw new Error('Invalid AES-256-GCM ciphertext format');
+    }
+    const iv = base64ToBytes(
+        parts[1].replace(/-/g, '+').replace(/_/g, '/') +
+            '='.repeat((4 - (parts[1].length % 4)) % 4),
+    );
+    const cipherBytes = base64ToBytes(
+        parts[2].replace(/-/g, '+').replace(/_/g, '/') +
+            '='.repeat((4 - (parts[2].length % 4)) % 4),
+    );
+
+    const ivCopy = new Uint8Array(iv.byteLength);
+    ivCopy.set(iv);
+    const cipherCopy = new Uint8Array(cipherBytes.byteLength);
+    cipherCopy.set(cipherBytes);
+
+    const key = await deriveAesKey(salt);
+    const decrypted = await crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv: ivCopy },
+        key,
+        cipherCopy.buffer,
+    );
+    return textDecoder.decode(new Uint8Array(decrypted));
+}
+
+export function generateRandomSalt(byteLength: number = 16): string {
+    const bytes = crypto.getRandomValues(new Uint8Array(byteLength));
+    return bytesToHex(bytes);
+}

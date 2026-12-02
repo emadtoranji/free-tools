@@ -13,21 +13,26 @@ import HardDrive from 'lucide-react/icons/hard-drive';
 import FileCheck from 'lucide-react/icons/file-check';
 import AlertTriangle from 'lucide-react/icons/triangle-alert';
 import Download from 'lucide-react/icons/download';
+import KeyRound from 'lucide-react/icons/key-round';
+import Shuffle from 'lucide-react/icons/shuffle';
 import { Header } from '../components/layout/Header';
 import { Footer } from '../components/layout/Footer';
 import { FaqSection } from '../components/shared/FaqSection';
 import { TermsSection } from '../components/shared/TermsSection';
 import {
     encodeText,
-    decodeText,
-    detectAndDecode,
+    decodeAllPossible,
     computeAllHashesFromText,
     computeAllHashes,
+    computeSaltedHashes,
+    encryptAesGcmWithSalt,
+    decryptAesGcmWithSalt,
+    generateRandomSalt,
     bytesToBase64,
     bytesToBase64Url,
     type EncodeFormatId,
-    type DecodeFormatId,
     type HashBundle,
+    type SaltedCryptoBundle,
 } from '../utils/encodeConverter';
 import {
     getOrInitEffectiveTheme,
@@ -39,8 +44,8 @@ import { t } from '../utils/i18n';
 
 const encodeCopy = t.encode;
 
-type SourceMode = 'text' | 'file';
-type TransformMode = 'encode' | 'decode';
+type WorkspaceTab = 'encode' | 'decode' | 'crypto' | 'file';
+type CryptoMode = 'encrypt' | 'decrypt';
 
 const EMPTY_HASHES: HashBundle = {
     md5: '',
@@ -49,6 +54,11 @@ const EMPTY_HASHES: HashBundle = {
     sha384: '',
     sha512: '',
     crc32: '',
+};
+
+const EMPTY_SALTED: SaltedCryptoBundle = {
+    saltedSha256: '',
+    hmacSha256: '',
 };
 
 interface FileEncodeResult {
@@ -71,12 +81,22 @@ export function EncodePage(): React.ReactElement {
     const [isDark, setIsDark] = useState<boolean>(
         () => getOrInitEffectiveTheme() === 'dark',
     );
-    const [sourceMode, setSourceMode] = useState<SourceMode>('text');
-    const [transformMode, setTransformMode] = useState<TransformMode>('encode');
-    const [encodeFormat, setEncodeFormat] = useState<EncodeFormatId>('base64');
-    const [decodeFormat, setDecodeFormat] = useState<DecodeFormatId>('auto');
+    const [activeTab, setActiveTab] = useState<WorkspaceTab>('encode');
     const [textInput, setTextInput] = useState<string>('Universal Convertor');
     const [textHashes, setTextHashes] = useState<HashBundle>(EMPTY_HASHES);
+
+    const [saltInput, setSaltInput] = useState<string>(
+        'universal-convertor-salt',
+    );
+    const [cryptoMode, setCryptoMode] = useState<CryptoMode>('encrypt');
+    const [cryptoInput, setCryptoInput] = useState<string>(
+        'Secret message for AES-256-GCM',
+    );
+    const [cryptoOutput, setCryptoOutput] = useState<string>('');
+    const [cryptoError, setCryptoError] = useState<string | null>(null);
+    const [saltedHashes, setSaltedHashes] =
+        useState<SaltedCryptoBundle>(EMPTY_SALTED);
+
     const [fileResult, setFileResult] = useState<FileEncodeResult | null>(null);
     const [isDraggingFile, setIsDraggingFile] = useState<boolean>(false);
     const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -87,7 +107,7 @@ export function EncodePage(): React.ReactElement {
 
     useEffect(() => {
         let active = true;
-        if (sourceMode !== 'text') {
+        if (activeTab !== 'encode') {
             return;
         }
         computeAllHashesFromText(textInput).then((bundle) => {
@@ -98,7 +118,52 @@ export function EncodePage(): React.ReactElement {
         return () => {
             active = false;
         };
-    }, [textInput, sourceMode]);
+    }, [textInput, activeTab]);
+
+    useEffect(() => {
+        let active = true;
+        if (activeTab !== 'crypto') {
+            return;
+        }
+        computeSaltedHashes(cryptoInput, saltInput).then((bundle) => {
+            if (active) {
+                setSaltedHashes(bundle);
+            }
+        });
+
+        if (!cryptoInput) {
+            setCryptoOutput('');
+            setCryptoError(null);
+            return;
+        }
+
+        const runCrypto =
+            cryptoMode === 'encrypt'
+                ? encryptAesGcmWithSalt(cryptoInput, saltInput)
+                : decryptAesGcmWithSalt(cryptoInput, saltInput);
+
+        runCrypto
+            .then((result) => {
+                if (active) {
+                    setCryptoOutput(result);
+                    setCryptoError(null);
+                }
+            })
+            .catch((err: unknown) => {
+                if (active) {
+                    setCryptoOutput('');
+                    setCryptoError(
+                        err instanceof Error
+                            ? err.message
+                            : 'Cryptographic operation failed',
+                    );
+                }
+            });
+
+        return () => {
+            active = false;
+        };
+    }, [activeTab, cryptoMode, cryptoInput, saltInput]);
 
     const handleToggleTheme = useCallback(() => {
         setIsDark((prev) => {
@@ -121,90 +186,56 @@ export function EncodePage(): React.ReactElement {
         });
     }, []);
 
-    const decodedState = useMemo(() => {
-        if (transformMode === 'encode') {
-            if (!textInput) {
-                return {
-                    output: '',
-                    error: null as string | null,
-                    detectedLabel: null as string | null,
-                    isOneWayHash: false,
-                };
-            }
+    const liveEncodedFormats = useMemo(() => {
+        if (!textInput) {
+            return encodeCopy.encodeFormats.map((fmt) => ({
+                id: fmt.id,
+                label: fmt.label,
+                value: '',
+            }));
+        }
+        return encodeCopy.encodeFormats.map((fmt) => {
+            let value = '';
             try {
-                return {
-                    output: encodeText(textInput, encodeFormat),
-                    error: null,
-                    detectedLabel: null,
-                    isOneWayHash: false,
-                };
-            } catch (err) {
-                return {
-                    output: '',
-                    error: err instanceof Error ? err.message : 'Encoding failed',
-                    detectedLabel: null,
-                    isOneWayHash: false,
-                };
+                value = encodeText(textInput, fmt.id as EncodeFormatId);
+            } catch {
+                value = '';
             }
-        }
-
-        if (!textInput.trim()) {
             return {
-                output: '',
-                error: null,
-                detectedLabel: null,
-                isOneWayHash: false,
+                id: fmt.id,
+                label: fmt.label,
+                value,
             };
-        }
+        });
+    }, [textInput]);
 
-        if (decodeFormat === 'auto') {
-            const res = detectAndDecode(textInput);
-            return {
-                output: res.output,
-                error: res.ok ? null : (res.message ?? 'Could not decode'),
-                detectedLabel: res.detectedFormat,
-                isOneWayHash: res.isOneWayHash,
-            };
-        }
-
-        try {
-            return {
-                output: decodeText(textInput, decodeFormat),
-                error: null,
-                detectedLabel: null,
-                isOneWayHash: false,
-            };
-        } catch (err) {
-            return {
-                output: '',
-                error: err instanceof Error ? err.message : 'Invalid encoded input',
-                detectedLabel: null,
-                isOneWayHash: false,
-            };
-        }
-    }, [textInput, transformMode, encodeFormat, decodeFormat]);
-
-    const handleSwap = useCallback(() => {
-        if (!decodedState.output) {
-            return;
-        }
-        setTextInput(decodedState.output);
-        setTransformMode((prev) => (prev === 'encode' ? 'decode' : 'encode'));
-    }, [decodedState.output]);
+    const decodeAllResult = useMemo(
+        () => decodeAllPossible(textInput),
+        [textInput],
+    );
 
     const handleSample = useCallback(() => {
-        if (transformMode === 'encode') {
+        if (activeTab === 'encode') {
             setTextInput('Hello Universal Convertor! 100% Offline.');
-        } else {
-            setDecodeFormat('auto');
-            setTextInput('SGVsbG8gVW5pdmVyc2FsIENvbnZlcnRvciEgMTAwJSBPZmZsaW5lLg==');
+        } else if (activeTab === 'decode') {
+            setTextInput(
+                'SGVsbG8gVW5pdmVyc2FsIENvbnZlcnRvciEgMTAwJSBPZmZsaW5lLg==',
+            );
         }
-    }, [transformMode]);
+    }, [activeTab]);
+
+    const handleCryptoSwap = useCallback(() => {
+        if (!cryptoOutput) {
+            return;
+        }
+        setCryptoInput(cryptoOutput);
+        setCryptoMode((prev) => (prev === 'encrypt' ? 'decrypt' : 'encrypt'));
+    }, [cryptoOutput]);
 
     const processLocalFile = useCallback(async (file: File) => {
         const buffer = await file.arrayBuffer();
         const bytes = new Uint8Array(buffer);
-        const [hashes] = await Promise.all([computeAllHashes(bytes)]);
+        const hashes = await computeAllHashes(bytes);
         const base64 = bytesToBase64(bytes);
         const base64Url = bytesToBase64Url(bytes);
         const mime = file.type || 'application/octet-stream';
@@ -257,8 +288,9 @@ export function EncodePage(): React.ReactElement {
     }, [fileResult]);
 
     const activeHashes = useMemo(
-        () => (sourceMode === 'file' && fileResult ? fileResult.hashes : textHashes),
-        [sourceMode, fileResult, textHashes],
+        () =>
+            activeTab === 'file' && fileResult ? fileResult.hashes : textHashes,
+        [activeTab, fileResult, textHashes],
     );
 
     const featureBadgePhrases = useMemo(
@@ -295,7 +327,7 @@ export function EncodePage(): React.ReactElement {
                     aria-label='Encoding and Hashing Workspace'
                     className='space-y-6 rounded-2xl border border-zinc-200 bg-white p-4 shadow-xs sm:rounded-3xl sm:p-7 dark:border-zinc-800/90 dark:bg-zinc-900/40'
                 >
-                    <div className='flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between'>
+                    <div className='flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between'>
                         <div className='space-y-1'>
                             <div className='flex items-center gap-2.5'>
                                 <div className='rounded-xl bg-cyan-100 p-2 text-cyan-700 dark:bg-cyan-950/70 dark:text-cyan-400'>
@@ -310,25 +342,49 @@ export function EncodePage(): React.ReactElement {
                             </p>
                         </div>
 
-                        <div className='w-full sm:w-auto'>
-                            <div className='grid w-full grid-cols-2 rounded-xl border border-zinc-200 bg-zinc-100 p-1 sm:inline-flex sm:w-auto dark:border-zinc-800 dark:bg-zinc-900'>
+                        <div className='w-full lg:w-auto'>
+                            <div className='grid w-full grid-cols-2 gap-1 rounded-xl border border-zinc-200 bg-zinc-100 p-1 sm:inline-flex sm:w-auto dark:border-zinc-800 dark:bg-zinc-900'>
                                 <button
                                     type='button'
-                                    onClick={() => setSourceMode('text')}
+                                    onClick={() => setActiveTab('encode')}
                                     className={`inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
-                                        sourceMode === 'text'
-                                            ? 'bg-white text-zinc-900 shadow-xs dark:bg-zinc-800 dark:text-white'
+                                        activeTab === 'encode'
+                                            ? 'bg-white text-cyan-700 shadow-xs dark:bg-zinc-800 dark:text-cyan-400'
                                             : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
                                     }`}
                                 >
                                     <FileText className='h-3.5 w-3.5' />
-                                    <span>{encodeCopy.sourceTabs.text}</span>
+                                    <span>{encodeCopy.sourceTabs.encode}</span>
                                 </button>
                                 <button
                                     type='button'
-                                    onClick={() => setSourceMode('file')}
+                                    onClick={() => setActiveTab('decode')}
                                     className={`inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
-                                        sourceMode === 'file'
+                                        activeTab === 'decode'
+                                            ? 'bg-white text-indigo-700 shadow-xs dark:bg-zinc-800 dark:text-indigo-400'
+                                            : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
+                                    }`}
+                                >
+                                    <Wand2 className='h-3.5 w-3.5' />
+                                    <span>{encodeCopy.sourceTabs.decode}</span>
+                                </button>
+                                <button
+                                    type='button'
+                                    onClick={() => setActiveTab('crypto')}
+                                    className={`inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+                                        activeTab === 'crypto'
+                                            ? 'bg-white text-emerald-700 shadow-xs dark:bg-zinc-800 dark:text-emerald-400'
+                                            : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
+                                    }`}
+                                >
+                                    <KeyRound className='h-3.5 w-3.5' />
+                                    <span>{encodeCopy.sourceTabs.crypto}</span>
+                                </button>
+                                <button
+                                    type='button'
+                                    onClick={() => setActiveTab('file')}
+                                    className={`inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+                                        activeTab === 'file'
                                             ? 'bg-white text-zinc-900 shadow-xs dark:bg-zinc-800 dark:text-white'
                                             : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
                                     }`}
@@ -340,130 +396,11 @@ export function EncodePage(): React.ReactElement {
                         </div>
                     </div>
 
-                    {sourceMode === 'text' ? (
-                        <div className='space-y-4'>
-                            <div className='flex flex-col gap-3 rounded-2xl border border-zinc-200/80 bg-zinc-50/70 p-3 lg:flex-row lg:items-center lg:justify-between dark:border-zinc-800/80 dark:bg-zinc-950/40'>
-                                <div className='flex flex-col gap-2.5 sm:flex-row sm:items-center'>
-                                    <div className='grid w-full grid-cols-2 rounded-xl border border-zinc-200 bg-white p-1 sm:inline-flex sm:w-auto dark:border-zinc-800 dark:bg-zinc-900'>
-                                        <button
-                                            type='button'
-                                            onClick={() =>
-                                                setTransformMode('encode')
-                                            }
-                                            className={`cursor-pointer rounded-lg px-3 py-1.5 text-center text-xs font-semibold transition-colors ${
-                                                transformMode === 'encode'
-                                                    ? 'bg-cyan-600 text-white dark:bg-cyan-500 dark:text-zinc-950'
-                                                    : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
-                                            }`}
-                                        >
-                                            {encodeCopy.modeTabs.encode}
-                                        </button>
-                                        <button
-                                            type='button'
-                                            onClick={() =>
-                                                setTransformMode('decode')
-                                            }
-                                            className={`cursor-pointer rounded-lg px-3 py-1.5 text-center text-xs font-semibold transition-colors ${
-                                                transformMode === 'decode'
-                                                    ? 'bg-indigo-600 text-white dark:bg-indigo-500 dark:text-white'
-                                                    : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
-                                            }`}
-                                        >
-                                            {encodeCopy.modeTabs.decode}
-                                        </button>
-                                    </div>
-
-                                    <div className='flex w-full items-center gap-2 sm:w-auto'>
-                                        <label
-                                            htmlFor='encode-format-select'
-                                            className='shrink-0 text-xs font-medium text-zinc-600 dark:text-zinc-400'
-                                        >
-                                            {encodeCopy.labels.format}:
-                                        </label>
-                                        {transformMode === 'encode' ? (
-                                            <select
-                                                id='encode-format-select'
-                                                value={encodeFormat}
-                                                onChange={(e) =>
-                                                    setEncodeFormat(
-                                                        e.target
-                                                            .value as EncodeFormatId,
-                                                    )
-                                                }
-                                                className='min-w-0 flex-1 rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-900 shadow-xs transition-colors focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 focus:outline-none sm:w-52 sm:flex-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100'
-                                            >
-                                                {encodeCopy.encodeFormats.map(
-                                                    (fmt) => (
-                                                        <option
-                                                            key={fmt.id}
-                                                            value={fmt.id}
-                                                            className='bg-white text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100'
-                                                        >
-                                                            {fmt.label}
-                                                        </option>
-                                                    ),
-                                                )}
-                                            </select>
-                                        ) : (
-                                            <select
-                                                id='encode-format-select'
-                                                value={decodeFormat}
-                                                onChange={(e) =>
-                                                    setDecodeFormat(
-                                                        e.target
-                                                            .value as DecodeFormatId,
-                                                    )
-                                                }
-                                                className='min-w-0 flex-1 rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-900 shadow-xs transition-colors focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-none sm:w-52 sm:flex-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100'
-                                            >
-                                                {encodeCopy.decodeFormats.map(
-                                                    (fmt) => (
-                                                        <option
-                                                            key={fmt.id}
-                                                            value={fmt.id}
-                                                            className='bg-white text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100'
-                                                        >
-                                                            {fmt.label}
-                                                        </option>
-                                                    ),
-                                                )}
-                                            </select>
-                                        )}
-                                    </div>
-                                </div>
-
-                                <div className='grid w-full grid-cols-3 gap-2 sm:flex sm:w-auto sm:items-center'>
-                                    <button
-                                        type='button'
-                                        onClick={handleSample}
-                                        className='inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-2.5 py-2 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 sm:rounded-lg sm:py-1.5 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800'
-                                    >
-                                        <Wand2 className='h-3.5 w-3.5 text-cyan-600 dark:text-cyan-400' />
-                                        <span>{encodeCopy.labels.sample}</span>
-                                    </button>
-                                    <button
-                                        type='button'
-                                        onClick={handleSwap}
-                                        disabled={!decodedState.output}
-                                        className='inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-2.5 py-2 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-40 sm:rounded-lg sm:py-1.5 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800'
-                                    >
-                                        <ArrowLeftRight className='h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400' />
-                                        <span>{encodeCopy.labels.swap}</span>
-                                    </button>
-                                    <button
-                                        type='button'
-                                        onClick={() => setTextInput('')}
-                                        className='inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-2.5 py-2 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 sm:rounded-lg sm:py-1.5 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800'
-                                    >
-                                        <Trash2 className='h-3.5 w-3.5 text-rose-500' />
-                                        <span>{encodeCopy.labels.clear}</span>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div className='grid grid-cols-1 gap-4 lg:grid-cols-2'>
-                                <div className='space-y-2'>
-                                    <div className='flex items-center justify-between text-xs'>
+                    {activeTab === 'encode' || activeTab === 'decode' ? (
+                        <div className='space-y-5'>
+                            <div className='space-y-2'>
+                                <div className='flex flex-wrap items-center justify-between gap-2 text-xs'>
+                                    <div className='flex items-center gap-2'>
                                         <label
                                             htmlFor='encode-input-area'
                                             className='font-bold text-zinc-900 dark:text-zinc-100'
@@ -474,65 +411,384 @@ export function EncodePage(): React.ReactElement {
                                             {textInput.length} chars
                                         </span>
                                     </div>
+                                    <div className='flex items-center gap-2'>
+                                        <button
+                                            type='button'
+                                            onClick={handleSample}
+                                            className='inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-[11px] font-medium text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800'
+                                        >
+                                            <Wand2 className='h-3 w-3 text-cyan-600 dark:text-cyan-400' />
+                                            <span>
+                                                {encodeCopy.labels.sample}
+                                            </span>
+                                        </button>
+                                        <button
+                                            type='button'
+                                            onClick={() => setTextInput('')}
+                                            className='inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-[11px] font-medium text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800'
+                                        >
+                                            <Trash2 className='h-3 w-3 text-rose-500' />
+                                            <span>
+                                                {encodeCopy.labels.clear}
+                                            </span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <textarea
+                                    id='encode-input-area'
+                                    rows={4}
+                                    value={textInput}
+                                    onChange={(e) =>
+                                        setTextInput(e.target.value)
+                                    }
+                                    placeholder={
+                                        activeTab === 'encode'
+                                            ? encodeCopy.placeholders
+                                                  .encodeInput
+                                            : encodeCopy.placeholders
+                                                  .decodeInput
+                                    }
+                                    className='w-full resize-y rounded-2xl border border-zinc-200 bg-zinc-50/70 p-3.5 font-mono text-xs leading-relaxed text-zinc-900 shadow-xs transition-colors placeholder:text-zinc-400 focus:border-cyan-500 focus:bg-white focus:ring-1 focus:ring-cyan-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-950/60 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:bg-zinc-900'
+                                />
+                            </div>
+
+                            {activeTab === 'encode' ? (
+                                <div className='rounded-2xl border border-zinc-200/80 bg-zinc-50/70 p-4 sm:p-5 dark:border-zinc-800/80 dark:bg-zinc-950/40'>
+                                    <div className='mb-3 flex items-center gap-2 text-xs font-bold text-zinc-900 dark:text-zinc-200'>
+                                        <Sparkles className='h-4 w-4 text-cyan-500' />
+                                        <span>
+                                            {encodeCopy.labels.encodingsTitle}
+                                        </span>
+                                    </div>
+
+                                    <div className='grid grid-cols-1 gap-3 text-xs sm:grid-cols-2 lg:grid-cols-3'>
+                                        {liveEncodedFormats.map((item) => {
+                                            const copyId = `enc-${item.id}`;
+                                            return (
+                                                <div
+                                                    key={item.id}
+                                                    className='space-y-1.5 rounded-xl border border-zinc-200/60 bg-white p-3 dark:border-zinc-800/60 dark:bg-zinc-900/60'
+                                                >
+                                                    <div className='flex items-center justify-between text-zinc-500 dark:text-zinc-400'>
+                                                        <span className='font-semibold text-zinc-800 dark:text-zinc-200'>
+                                                            {item.label}
+                                                        </span>
+                                                        <button
+                                                            type='button'
+                                                            disabled={
+                                                                !item.value
+                                                            }
+                                                            onClick={() =>
+                                                                handleCopy(
+                                                                    item.value,
+                                                                    copyId,
+                                                                )
+                                                            }
+                                                            className='cursor-pointer text-zinc-400 hover:text-zinc-600 disabled:cursor-not-allowed disabled:opacity-40 dark:hover:text-zinc-200'
+                                                            aria-label={`Copy ${item.label}`}
+                                                        >
+                                                            {copiedKey ===
+                                                            copyId ? (
+                                                                <Check className='h-3.5 w-3.5 text-emerald-600' />
+                                                            ) : (
+                                                                <Copy className='h-3.5 w-3.5' />
+                                                            )}
+                                                        </button>
+                                                    </div>
+                                                    <div
+                                                        className='max-h-20 overflow-y-auto font-mono text-[11px] break-all text-zinc-900 dark:text-zinc-100'
+                                                        title={item.value}
+                                                    >
+                                                        {item.value || '—'}
+                                                    </div>
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+                                </div>
+                            ) : (
+                                <div className='rounded-2xl border border-zinc-200/80 bg-zinc-50/70 p-4 sm:p-5 dark:border-zinc-800/80 dark:bg-zinc-950/40'>
+                                    <div className='mb-3 flex items-center gap-2 text-xs font-bold text-zinc-900 dark:text-zinc-200'>
+                                        <Wand2 className='h-4 w-4 text-indigo-500' />
+                                        <span>
+                                            {encodeCopy.labels.decodedTitle}
+                                        </span>
+                                    </div>
+
+                                    {decodeAllResult.oneWayHash ? (
+                                        <div className='flex items-start gap-3 rounded-xl border border-amber-200/80 bg-amber-50/60 p-4 text-xs text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/20 dark:text-amber-200'>
+                                            <AlertTriangle className='mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400' />
+                                            <div className='space-y-1'>
+                                                <div className='font-bold'>
+                                                    {
+                                                        decodeAllResult
+                                                            .oneWayHash.label
+                                                    }
+                                                </div>
+                                                <p className='text-justify text-pretty leading-relaxed'>
+                                                    {
+                                                        decodeAllResult
+                                                            .oneWayHash.message
+                                                    }
+                                                </p>
+                                            </div>
+                                        </div>
+                                    ) : decodeAllResult.candidates.length ===
+                                      0 ? (
+                                        <div className='rounded-xl border border-dashed border-zinc-300 p-6 text-center text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-400'>
+                                            {encodeCopy.labels.noDecodedMatches}
+                                        </div>
+                                    ) : (
+                                        <div className='grid grid-cols-1 gap-3 text-xs md:grid-cols-2'>
+                                            {decodeAllResult.candidates.map(
+                                                (item) => {
+                                                    const copyId = `dec-${item.id}`;
+                                                    return (
+                                                        <div
+                                                            key={item.id}
+                                                            className='space-y-2 rounded-xl border border-zinc-200/70 bg-white p-3.5 dark:border-zinc-800/70 dark:bg-zinc-900/70'
+                                                        >
+                                                            <div className='flex items-center justify-between gap-2'>
+                                                                <span className='inline-flex items-center rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300'>
+                                                                    {item.label}
+                                                                </span>
+                                                                <button
+                                                                    type='button'
+                                                                    onClick={() =>
+                                                                        handleCopy(
+                                                                            item.output,
+                                                                            copyId,
+                                                                        )
+                                                                    }
+                                                                    className='inline-flex cursor-pointer items-center gap-1 rounded-lg border border-zinc-200 bg-zinc-50 px-2 py-1 text-[11px] font-medium text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-900'
+                                                                    aria-label={`Copy decoded ${item.label}`}
+                                                                >
+                                                                    {copiedKey ===
+                                                                    copyId ? (
+                                                                        <>
+                                                                            <Check className='h-3 w-3 text-emerald-600' />
+                                                                            <span>
+                                                                                {
+                                                                                    encodeCopy
+                                                                                        .labels
+                                                                                        .copied
+                                                                                }
+                                                                            </span>
+                                                                        </>
+                                                                    ) : (
+                                                                        <>
+                                                                            <Copy className='h-3 w-3' />
+                                                                            <span>
+                                                                                {
+                                                                                    encodeCopy
+                                                                                        .labels
+                                                                                        .copy
+                                                                                }
+                                                                            </span>
+                                                                        </>
+                                                                    )}
+                                                                </button>
+                                                            </div>
+                                                            <pre className='max-h-36 overflow-auto font-mono text-[11px] break-all whitespace-pre-wrap text-zinc-900 dark:text-zinc-100'>
+                                                                {item.output}
+                                                            </pre>
+                                                        </div>
+                                                    );
+                                                },
+                                            )}
+                                        </div>
+                                    )}
+                                </div>
+                            )}
+                        </div>
+                    ) : activeTab === 'crypto' ? (
+                        <div className='space-y-5'>
+                            <div className='flex flex-col gap-3 rounded-2xl border border-zinc-200/80 bg-zinc-50/70 p-3.5 sm:p-4 dark:border-zinc-800/80 dark:bg-zinc-950/40'>
+                                <div className='flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'>
+                                    <div className='grid w-full grid-cols-2 rounded-xl border border-zinc-200 bg-white p-1 sm:inline-flex sm:w-auto dark:border-zinc-800 dark:bg-zinc-900'>
+                                        <button
+                                            type='button'
+                                            onClick={() =>
+                                                setCryptoMode('encrypt')
+                                            }
+                                            className={`cursor-pointer rounded-lg px-3 py-1.5 text-center text-xs font-semibold transition-colors ${
+                                                cryptoMode === 'encrypt'
+                                                    ? 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-zinc-950'
+                                                    : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
+                                            }`}
+                                        >
+                                            {encodeCopy.modeTabs.encrypt}
+                                        </button>
+                                        <button
+                                            type='button'
+                                            onClick={() =>
+                                                setCryptoMode('decrypt')
+                                            }
+                                            className={`cursor-pointer rounded-lg px-3 py-1.5 text-center text-xs font-semibold transition-colors ${
+                                                cryptoMode === 'decrypt'
+                                                    ? 'bg-indigo-600 text-white dark:bg-indigo-500 dark:text-white'
+                                                    : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
+                                            }`}
+                                        >
+                                            {encodeCopy.modeTabs.decrypt}
+                                        </button>
+                                    </div>
+
+                                    <button
+                                        type='button'
+                                        disabled={!cryptoOutput}
+                                        onClick={handleCryptoSwap}
+                                        className='inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800'
+                                    >
+                                        <ArrowLeftRight className='h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400' />
+                                        <span>{encodeCopy.labels.swap}</span>
+                                    </button>
+                                </div>
+
+                                <div className='space-y-1.5'>
+                                    <label
+                                        htmlFor='crypto-salt-input'
+                                        className='block text-xs font-bold text-zinc-900 dark:text-zinc-100'
+                                    >
+                                        {encodeCopy.labels.saltLabel}
+                                    </label>
+                                    <div className='flex flex-col gap-2 sm:flex-row'>
+                                        <input
+                                            id='crypto-salt-input'
+                                            type='text'
+                                            value={saltInput}
+                                            onChange={(e) =>
+                                                setSaltInput(e.target.value)
+                                            }
+                                            placeholder={
+                                                encodeCopy.labels
+                                                    .saltPlaceholder
+                                            }
+                                            className='min-w-0 flex-1 rounded-xl border border-zinc-200 bg-white px-3.5 py-2 font-mono text-xs text-zinc-900 shadow-xs transition-colors focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100'
+                                        />
+                                        <div className='grid grid-cols-2 gap-2 sm:flex'>
+                                            <button
+                                                type='button'
+                                                onClick={() =>
+                                                    setSaltInput(
+                                                        generateRandomSalt(16),
+                                                    )
+                                                }
+                                                className='inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-800 transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800'
+                                            >
+                                                <Shuffle className='h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400' />
+                                                <span>
+                                                    {
+                                                        encodeCopy.labels
+                                                            .randomSalt
+                                                    }
+                                                </span>
+                                            </button>
+                                            <button
+                                                type='button'
+                                                disabled={!saltInput}
+                                                onClick={() =>
+                                                    handleCopy(
+                                                        saltInput,
+                                                        'crypto-salt',
+                                                    )
+                                                }
+                                                className='inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-800 transition-colors hover:bg-zinc-100 disabled:opacity-40 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800'
+                                            >
+                                                {copiedKey === 'crypto-salt' ? (
+                                                    <>
+                                                        <Check className='h-3.5 w-3.5 text-emerald-600' />
+                                                        <span>
+                                                            {
+                                                                encodeCopy
+                                                                    .labels
+                                                                    .copied
+                                                            }
+                                                        </span>
+                                                    </>
+                                                ) : (
+                                                    <>
+                                                        <Copy className='h-3.5 w-3.5' />
+                                                        <span>
+                                                            {
+                                                                encodeCopy
+                                                                    .labels.copy
+                                                            }
+                                                        </span>
+                                                    </>
+                                                )}
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className='grid grid-cols-1 gap-4 lg:grid-cols-2'>
+                                <div className='space-y-2'>
+                                    <div className='flex items-center justify-between text-xs'>
+                                        <label
+                                            htmlFor='crypto-input-area'
+                                            className='font-bold text-zinc-900 dark:text-zinc-100'
+                                        >
+                                            {encodeCopy.labels.input}
+                                        </label>
+                                        <button
+                                            type='button'
+                                            onClick={() => setCryptoInput('')}
+                                            className='inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200'
+                                        >
+                                            <Trash2 className='h-3 w-3 text-rose-500' />
+                                            <span>
+                                                {encodeCopy.labels.clear}
+                                            </span>
+                                        </button>
+                                    </div>
                                     <textarea
-                                        id='encode-input-area'
-                                        rows={6}
-                                        value={textInput}
+                                        id='crypto-input-area'
+                                        rows={5}
+                                        value={cryptoInput}
                                         onChange={(e) =>
-                                            setTextInput(e.target.value)
+                                            setCryptoInput(e.target.value)
                                         }
                                         placeholder={
-                                            transformMode === 'encode'
+                                            cryptoMode === 'encrypt'
                                                 ? encodeCopy.placeholders
-                                                      .encodeInput
+                                                      .cryptoEncryptInput
                                                 : encodeCopy.placeholders
-                                                      .decodeInput
+                                                      .cryptoDecryptInput
                                         }
-                                        className='w-full resize-y rounded-2xl border border-zinc-200 bg-zinc-50/70 p-3.5 font-mono text-xs leading-relaxed text-zinc-900 shadow-xs transition-colors placeholder:text-zinc-400 focus:border-cyan-500 focus:bg-white focus:ring-1 focus:ring-cyan-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-950/60 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:bg-zinc-900'
+                                        className='w-full resize-y rounded-2xl border border-zinc-200 bg-zinc-50/70 p-3.5 font-mono text-xs leading-relaxed text-zinc-900 shadow-xs transition-colors placeholder:text-zinc-400 focus:border-emerald-500 focus:bg-white focus:ring-1 focus:ring-emerald-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-950/60 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:bg-zinc-900'
                                     />
                                 </div>
 
                                 <div className='space-y-2'>
-                                    <div className='flex flex-wrap items-center justify-between gap-2 text-xs'>
-                                        <div className='flex items-center gap-2'>
-                                            <label
-                                                htmlFor='encode-output-area'
-                                                className='font-bold text-zinc-900 dark:text-zinc-100'
-                                            >
-                                                {encodeCopy.labels.output}
-                                            </label>
-                                            {decodedState.detectedLabel ? (
-                                                <span
-                                                    className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
-                                                        decodedState.isOneWayHash
-                                                            ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
-                                                            : decodedState.error
-                                                              ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300'
-                                                              : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
-                                                    }`}
-                                                >
-                                                    {encodeCopy.labels.detectedPrefix}{' '}
-                                                    {decodedState.detectedLabel}
-                                                </span>
-                                            ) : null}
-                                        </div>
-
+                                    <div className='flex items-center justify-between text-xs'>
+                                        <label
+                                            htmlFor='crypto-output-area'
+                                            className='font-bold text-zinc-900 dark:text-zinc-100'
+                                        >
+                                            {encodeCopy.labels.output}
+                                        </label>
                                         <button
                                             type='button'
-                                            disabled={!decodedState.output}
+                                            disabled={!cryptoOutput}
                                             onClick={() =>
                                                 handleCopy(
-                                                    decodedState.output,
-                                                    'main-output',
+                                                    cryptoOutput,
+                                                    'crypto-output',
                                                 )
                                             }
-                                            className='inline-flex cursor-pointer items-center gap-1 rounded-lg border border-zinc-200 bg-white px-2.5 py-1 text-[11px] font-medium text-zinc-700 transition-colors hover:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-900'
+                                            className='inline-flex cursor-pointer items-center gap-1 rounded-lg border border-zinc-200 bg-white px-2.5 py-1 text-[11px] font-medium text-zinc-700 hover:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-900'
                                         >
-                                            {copiedKey === 'main-output' ? (
+                                            {copiedKey === 'crypto-output' ? (
                                                 <>
                                                     <Check className='h-3 w-3 text-emerald-600' />
                                                     <span>
-                                                        {encodeCopy.labels.copied}
+                                                        {
+                                                            encodeCopy.labels
+                                                                .copied
+                                                        }
                                                     </span>
                                                 </>
                                             ) : (
@@ -546,25 +802,88 @@ export function EncodePage(): React.ReactElement {
                                         </button>
                                     </div>
 
-                                    {decodedState.error ? (
-                                        <div className='flex min-h-[146px] flex-col items-center justify-center gap-2 rounded-2xl border border-amber-200/80 bg-amber-50/50 p-4 text-center text-xs text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/20 dark:text-amber-200'>
+                                    {cryptoError ? (
+                                        <div className='flex min-h-[124px] flex-col items-center justify-center gap-2 rounded-2xl border border-amber-200/80 bg-amber-50/50 p-4 text-center text-xs text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/20 dark:text-amber-200'>
                                             <AlertTriangle className='h-5 w-5 text-amber-600 dark:text-amber-400' />
-                                            <p className='max-w-md leading-relaxed font-medium'>
-                                                {decodedState.error}
+                                            <p className='max-w-md text-justify text-pretty leading-relaxed font-medium'>
+                                                {cryptoError}
                                             </p>
                                         </div>
                                     ) : (
                                         <textarea
-                                            id='encode-output-area'
-                                            rows={6}
+                                            id='crypto-output-area'
+                                            rows={5}
                                             readOnly
-                                            value={decodedState.output}
+                                            value={cryptoOutput}
                                             placeholder={
                                                 encodeCopy.placeholders.output
                                             }
-                                            className='w-full resize-y rounded-2xl border border-zinc-200 bg-zinc-50/70 p-3.5 font-mono text-xs leading-relaxed text-zinc-900 shadow-xs focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-950/60 dark:text-zinc-100'
+                                            className='w-full resize-y rounded-2xl border border-zinc-200 bg-zinc-50/70 p-3.5 font-mono text-xs leading-relaxed text-zinc-900 shadow-xs focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-950/60 dark:text-zinc-100'
                                         />
                                     )}
+                                </div>
+                            </div>
+
+                            <div className='rounded-2xl border border-zinc-200/80 bg-zinc-50/70 p-4 dark:border-zinc-800/80 dark:bg-zinc-950/40'>
+                                <div className='mb-3 flex items-center gap-2 text-xs font-bold text-zinc-900 dark:text-zinc-200'>
+                                    <KeyRound className='h-4 w-4 text-emerald-500' />
+                                    <span>{encodeCopy.labels.cryptoTitle}</span>
+                                </div>
+                                <div className='grid grid-cols-1 gap-3 text-xs md:grid-cols-2'>
+                                    {[
+                                        {
+                                            key: 'salted-sha256',
+                                            label: encodeCopy.labels
+                                                .saltedSha256,
+                                            subtitle:
+                                                encodeCopy.labels
+                                                    .saltedSha256Subtitle,
+                                            value: saltedHashes.saltedSha256,
+                                        },
+                                        {
+                                            key: 'hmac-sha256',
+                                            label: encodeCopy.labels.hmacSha256,
+                                            subtitle:
+                                                encodeCopy.labels
+                                                    .hmacSha256Subtitle,
+                                            value: saltedHashes.hmacSha256,
+                                        },
+                                    ].map((item) => (
+                                        <div
+                                            key={item.key}
+                                            className='space-y-1 rounded-xl border border-zinc-200/60 bg-white p-3 dark:border-zinc-800/60 dark:bg-zinc-900/60'
+                                        >
+                                            <div className='flex items-center justify-between text-zinc-500 dark:text-zinc-400'>
+                                                <span className='font-semibold text-zinc-800 dark:text-zinc-200'>
+                                                    {item.label}
+                                                </span>
+                                                <button
+                                                    type='button'
+                                                    disabled={!item.value}
+                                                    onClick={() =>
+                                                        handleCopy(
+                                                            item.value,
+                                                            item.key,
+                                                        )
+                                                    }
+                                                    className='cursor-pointer text-zinc-400 hover:text-zinc-600 disabled:opacity-40 dark:hover:text-zinc-200'
+                                                    aria-label={`Copy ${item.label}`}
+                                                >
+                                                    {copiedKey === item.key ? (
+                                                        <Check className='h-3.5 w-3.5 text-emerald-600' />
+                                                    ) : (
+                                                        <Copy className='h-3.5 w-3.5' />
+                                                    )}
+                                                </button>
+                                            </div>
+                                            <div className='truncate font-mono text-[11px] font-bold text-emerald-700 dark:text-emerald-400'>
+                                                {item.value || '—'}
+                                            </div>
+                                            <div className='text-[11px] text-zinc-500 dark:text-zinc-400'>
+                                                {item.subtitle}
+                                            </div>
+                                        </div>
+                                    ))}
                                 </div>
                             </div>
                         </div>
@@ -590,7 +909,7 @@ export function EncodePage(): React.ReactElement {
                                     <p className='text-sm font-bold text-zinc-900 dark:text-zinc-100'>
                                         {encodeCopy.labels.fileDropTitle}
                                     </p>
-                                    <p className='text-xs text-zinc-600 dark:text-zinc-400'>
+                                    <p className='text-justify text-pretty text-xs text-zinc-600 dark:text-zinc-400'>
                                         {encodeCopy.labels.fileDropSubtitle}
                                     </p>
                                 </div>
@@ -611,7 +930,9 @@ export function EncodePage(): React.ReactElement {
                                                 {fileResult.name}
                                             </span>
                                             <span className='rounded-full bg-zinc-200/80 px-2 py-0.5 font-mono text-[10px] font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300'>
-                                                {formatByteSize(fileResult.size)}
+                                                {formatByteSize(
+                                                    fileResult.size,
+                                                )}
                                             </span>
                                         </div>
                                         <div className='flex items-center gap-2'>
@@ -701,61 +1022,63 @@ export function EncodePage(): React.ReactElement {
                         </div>
                     )}
 
-                    <div className='rounded-2xl border border-zinc-200/80 bg-zinc-50/70 p-4 sm:p-5 dark:border-zinc-800/80 dark:bg-zinc-950/40'>
-                        <div className='mb-3 flex items-center gap-2 text-xs font-bold text-zinc-900 dark:text-zinc-200'>
-                            <Sparkles className='h-4 w-4 text-cyan-500' />
-                            <span>{encodeCopy.labels.hashesTitle}</span>
-                        </div>
+                    {activeTab === 'encode' || activeTab === 'file' ? (
+                        <div className='rounded-2xl border border-zinc-200/80 bg-zinc-50/70 p-4 sm:p-5 dark:border-zinc-800/80 dark:bg-zinc-950/40'>
+                            <div className='mb-3 flex items-center gap-2 text-xs font-bold text-zinc-900 dark:text-zinc-200'>
+                                <Sparkles className='h-4 w-4 text-cyan-500' />
+                                <span>{encodeCopy.labels.hashesTitle}</span>
+                            </div>
 
-                        <div className='grid grid-cols-1 gap-3 text-xs sm:grid-cols-2 lg:grid-cols-3'>
-                            {encodeCopy.hashes.map((hashMeta) => {
-                                const hashValue =
-                                    activeHashes[
-                                        hashMeta.id as keyof HashBundle
-                                    ] || '—';
-                                const copyId = `hash-${hashMeta.id}`;
-                                return (
-                                    <div
-                                        key={hashMeta.id}
-                                        className='space-y-1 rounded-xl border border-zinc-200/60 bg-white p-3 dark:border-zinc-800/60 dark:bg-zinc-900/60'
-                                    >
-                                        <div className='flex items-center justify-between text-zinc-500 dark:text-zinc-400'>
-                                            <span className='font-semibold text-zinc-800 dark:text-zinc-200'>
-                                                {hashMeta.label}
-                                            </span>
-                                            <button
-                                                type='button'
-                                                disabled={hashValue === '—'}
-                                                onClick={() =>
-                                                    handleCopy(
-                                                        hashValue,
-                                                        copyId,
-                                                    )
-                                                }
-                                                className='cursor-pointer text-zinc-400 hover:text-zinc-600 disabled:cursor-not-allowed disabled:opacity-40 dark:hover:text-zinc-200'
-                                                aria-label={`Copy ${hashMeta.label}`}
-                                            >
-                                                {copiedKey === copyId ? (
-                                                    <Check className='h-3.5 w-3.5 text-emerald-600' />
-                                                ) : (
-                                                    <Copy className='h-3.5 w-3.5' />
-                                                )}
-                                            </button>
-                                        </div>
+                            <div className='grid grid-cols-1 gap-3 text-xs sm:grid-cols-2 lg:grid-cols-3'>
+                                {encodeCopy.hashes.map((hashMeta) => {
+                                    const hashValue =
+                                        activeHashes[
+                                            hashMeta.id as keyof HashBundle
+                                        ] || '—';
+                                    const copyId = `hash-${hashMeta.id}`;
+                                    return (
                                         <div
-                                            className='truncate font-mono text-[11px] font-bold text-cyan-700 dark:text-cyan-400'
-                                            title={hashValue}
+                                            key={hashMeta.id}
+                                            className='space-y-1 rounded-xl border border-zinc-200/60 bg-white p-3 dark:border-zinc-800/60 dark:bg-zinc-900/60'
                                         >
-                                            {hashValue}
+                                            <div className='flex items-center justify-between text-zinc-500 dark:text-zinc-400'>
+                                                <span className='font-semibold text-zinc-800 dark:text-zinc-200'>
+                                                    {hashMeta.label}
+                                                </span>
+                                                <button
+                                                    type='button'
+                                                    disabled={hashValue === '—'}
+                                                    onClick={() =>
+                                                        handleCopy(
+                                                            hashValue,
+                                                            copyId,
+                                                        )
+                                                    }
+                                                    className='cursor-pointer text-zinc-400 hover:text-zinc-600 disabled:cursor-not-allowed disabled:opacity-40 dark:hover:text-zinc-200'
+                                                    aria-label={`Copy ${hashMeta.label}`}
+                                                >
+                                                    {copiedKey === copyId ? (
+                                                        <Check className='h-3.5 w-3.5 text-emerald-600' />
+                                                    ) : (
+                                                        <Copy className='h-3.5 w-3.5' />
+                                                    )}
+                                                </button>
+                                            </div>
+                                            <div
+                                                className='truncate font-mono text-[11px] font-bold text-cyan-700 dark:text-cyan-400'
+                                                title={hashValue}
+                                            >
+                                                {hashValue}
+                                            </div>
+                                            <div className='text-[11px] text-zinc-500 dark:text-zinc-400'>
+                                                {hashMeta.subtitle}
+                                            </div>
                                         </div>
-                                        <div className='text-[11px] text-zinc-500 dark:text-zinc-400'>
-                                            {hashMeta.subtitle}
-                                        </div>
-                                    </div>
-                                );
-                            })}
+                                    );
+                                })}
+                            </div>
                         </div>
-                    </div>
+                    ) : null}
                 </section>
 
                 <section

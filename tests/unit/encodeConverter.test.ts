@@ -123,11 +123,12 @@ describe('encodeConverter - Encoding, Decoding & Hashing Test Suite', () => {
         assert.equal(salted.saltedSha256.length, 64);
         assert.equal(salted.hmacSha256.length, 64);
 
-        const cipher = await encryptAesGcmWithSalt('Hello Salt!', salt);
+        const cipher = await encryptAesGcmWithSalt('Hello Salt!', salt, 12);
         assert.ok(cipher.startsWith('uc-aes-v1:'));
-        const plain = await decryptAesGcmWithSalt(cipher, salt);
+        const plain = await decryptAesGcmWithSalt(cipher, salt, 12);
         assert.equal(plain, 'Hello Salt!');
 
-        await assert.rejects(() => decryptAesGcmWithSalt(cipher, 'wrong-salt'));
+        await assert.rejects(() => decryptAesGcmWithSalt(cipher, 'wrong-salt', 12));
+        await assert.rejects(() => decryptAesGcmWithSalt(cipher, salt, 10));
     });
 });

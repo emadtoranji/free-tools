@@ -955,7 +955,28 @@ export async function computeSaltedHashes(
     };
 }
 
-async function deriveAesKey(salt: string): Promise<CryptoKey> {
+export const DEFAULT_CRYPTO_ROUNDS = 12;
+export const MIN_CRYPTO_ROUNDS = 4;
+export const MAX_CRYPTO_ROUNDS = 18;
+
+export function clampCryptoRounds(rounds: number): number {
+    if (!Number.isFinite(rounds)) {
+        return DEFAULT_CRYPTO_ROUNDS;
+    }
+    return Math.min(
+        MAX_CRYPTO_ROUNDS,
+        Math.max(MIN_CRYPTO_ROUNDS, Math.round(rounds)),
+    );
+}
+
+export function roundsToIterations(rounds: number): number {
+    return Math.pow(2, clampCryptoRounds(rounds));
+}
+
+async function deriveAesKey(
+    salt: string,
+    rounds: number = DEFAULT_CRYPTO_ROUNDS,
+): Promise<CryptoKey> {
     const rawPass = textEncoder.encode(salt || 'universal-convertor-default');
     const passCopy = new Uint8Array(rawPass.byteLength);
     passCopy.set(rawPass);
@@ -976,7 +997,7 @@ async function deriveAesKey(salt: string): Promise<CryptoKey> {
         {
             name: 'PBKDF2',
             salt: saltCopy.buffer,
-            iterations: 100000,
+            iterations: roundsToIterations(rounds),
             hash: 'SHA-256',
         },
         baseKey,
@@ -989,11 +1010,12 @@ async function deriveAesKey(salt: string): Promise<CryptoKey> {
 export async function encryptAesGcmWithSalt(
     plaintext: string,
     salt: string,
+    rounds: number = DEFAULT_CRYPTO_ROUNDS,
 ): Promise<string> {
     if (!salt) {
         throw new Error('Salt is required for AES-256-GCM encryption');
     }
-    const key = await deriveAesKey(salt);
+    const key = await deriveAesKey(salt, rounds);
     const iv = crypto.getRandomValues(new Uint8Array(12));
     const data = textEncoder.encode(plaintext);
     const dataCopy = new Uint8Array(data.byteLength);
@@ -1011,6 +1033,7 @@ export async function encryptAesGcmWithSalt(
 export async function decryptAesGcmWithSalt(
     token: string,
     salt: string,
+    rounds: number = DEFAULT_CRYPTO_ROUNDS,
 ): Promise<string> {
     if (!salt) {
         throw new Error('Salt is required for AES-256-GCM decryption');
@@ -1033,7 +1056,7 @@ export async function decryptAesGcmWithSalt(
     const cipherCopy = new Uint8Array(cipherBytes.byteLength);
     cipherCopy.set(cipherBytes);
 
-    const key = await deriveAesKey(salt);
+    const key = await deriveAesKey(salt, rounds);
     const decrypted = await crypto.subtle.decrypt(
         { name: 'AES-GCM', iv: ivCopy },
         key,

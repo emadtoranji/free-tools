@@ -28,6 +28,11 @@ import {
     encryptAesGcmWithSalt,
     decryptAesGcmWithSalt,
     generateRandomSalt,
+    DEFAULT_CRYPTO_ROUNDS,
+    MIN_CRYPTO_ROUNDS,
+    MAX_CRYPTO_ROUNDS,
+    clampCryptoRounds,
+    roundsToIterations,
     bytesToBase64,
     bytesToBase64Url,
     type EncodeFormatId,
@@ -88,6 +93,9 @@ export function EncodePage(): React.ReactElement {
     const [saltInput, setSaltInput] = useState<string>(
         'universal-convertor-salt',
     );
+    const [roundsInput, setRoundsInput] = useState<number>(
+        DEFAULT_CRYPTO_ROUNDS,
+    );
     const [cryptoMode, setCryptoMode] = useState<CryptoMode>('encrypt');
     const [cryptoInput, setCryptoInput] = useState<string>(
         'Secret message for AES-256-GCM',
@@ -139,8 +147,8 @@ export function EncodePage(): React.ReactElement {
 
         const runCrypto =
             cryptoMode === 'encrypt'
-                ? encryptAesGcmWithSalt(cryptoInput, saltInput)
-                : decryptAesGcmWithSalt(cryptoInput, saltInput);
+                ? encryptAesGcmWithSalt(cryptoInput, saltInput, roundsInput)
+                : decryptAesGcmWithSalt(cryptoInput, saltInput, roundsInput);
 
         runCrypto
             .then((result) => {
@@ -163,7 +171,7 @@ export function EncodePage(): React.ReactElement {
         return () => {
             active = false;
         };
-    }, [activeTab, cryptoMode, cryptoInput, saltInput]);
+    }, [activeTab, cryptoMode, cryptoInput, saltInput, roundsInput]);
 
     const handleToggleTheme = useCallback(() => {
         setIsDark((prev) => {
@@ -646,80 +654,120 @@ export function EncodePage(): React.ReactElement {
                                     </button>
                                 </div>
 
-                                <div className='space-y-1.5'>
-                                    <label
-                                        htmlFor='crypto-salt-input'
-                                        className='block text-xs font-bold text-zinc-900 dark:text-zinc-100'
-                                    >
-                                        {encodeCopy.labels.saltLabel}
-                                    </label>
-                                    <div className='flex flex-col gap-2 sm:flex-row'>
-                                        <input
-                                            id='crypto-salt-input'
-                                            type='text'
-                                            value={saltInput}
-                                            onChange={(e) =>
-                                                setSaltInput(e.target.value)
-                                            }
-                                            placeholder={
-                                                encodeCopy.labels
-                                                    .saltPlaceholder
-                                            }
-                                            className='min-w-0 flex-1 rounded-xl border border-zinc-200 bg-white px-3.5 py-2 font-mono text-xs text-zinc-900 shadow-xs transition-colors focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100'
-                                        />
-                                        <div className='grid grid-cols-2 gap-2 sm:flex'>
-                                            <button
-                                                type='button'
-                                                onClick={() =>
-                                                    setSaltInput(
-                                                        generateRandomSalt(16),
-                                                    )
+                                <div className='grid grid-cols-1 gap-3 lg:grid-cols-12'>
+                                    <div className='space-y-1.5 lg:col-span-9'>
+                                        <label
+                                            htmlFor='crypto-salt-input'
+                                            className='block text-xs font-bold text-zinc-900 dark:text-zinc-100'
+                                        >
+                                            {encodeCopy.labels.saltLabel}
+                                        </label>
+                                        <div className='flex flex-col gap-2 sm:flex-row'>
+                                            <input
+                                                id='crypto-salt-input'
+                                                type='text'
+                                                value={saltInput}
+                                                onChange={(e) =>
+                                                    setSaltInput(e.target.value)
                                                 }
-                                                className='inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-800 transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800'
-                                            >
-                                                <Shuffle className='h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400' />
-                                                <span>
-                                                    {
-                                                        encodeCopy.labels
-                                                            .randomSalt
+                                                placeholder={
+                                                    encodeCopy.labels
+                                                        .saltPlaceholder
+                                                }
+                                                className='min-w-0 flex-1 rounded-xl border border-zinc-200 bg-white px-3.5 py-2 font-mono text-xs text-zinc-900 shadow-xs transition-colors focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100'
+                                            />
+                                            <div className='grid grid-cols-2 gap-2 sm:flex'>
+                                                <button
+                                                    type='button'
+                                                    onClick={() =>
+                                                        setSaltInput(
+                                                            generateRandomSalt(
+                                                                16,
+                                                            ),
+                                                        )
                                                     }
-                                                </span>
-                                            </button>
-                                            <button
-                                                type='button'
-                                                disabled={!saltInput}
-                                                onClick={() =>
-                                                    handleCopy(
-                                                        saltInput,
-                                                        'crypto-salt',
-                                                    )
-                                                }
-                                                className='inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-800 transition-colors hover:bg-zinc-100 disabled:opacity-40 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800'
-                                            >
-                                                {copiedKey === 'crypto-salt' ? (
-                                                    <>
-                                                        <Check className='h-3.5 w-3.5 text-emerald-600' />
-                                                        <span>
-                                                            {
-                                                                encodeCopy
-                                                                    .labels
-                                                                    .copied
-                                                            }
-                                                        </span>
-                                                    </>
-                                                ) : (
-                                                    <>
-                                                        <Copy className='h-3.5 w-3.5' />
-                                                        <span>
-                                                            {
-                                                                encodeCopy
-                                                                    .labels.copy
-                                                            }
-                                                        </span>
-                                                    </>
-                                                )}
-                                            </button>
+                                                    className='inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-800 transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800'
+                                                >
+                                                    <Shuffle className='h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400' />
+                                                    <span>
+                                                        {
+                                                            encodeCopy.labels
+                                                                .randomSalt
+                                                        }
+                                                    </span>
+                                                </button>
+                                                <button
+                                                    type='button'
+                                                    disabled={!saltInput}
+                                                    onClick={() =>
+                                                        handleCopy(
+                                                            saltInput,
+                                                            'crypto-salt',
+                                                        )
+                                                    }
+                                                    className='inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-800 transition-colors hover:bg-zinc-100 disabled:opacity-40 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800'
+                                                >
+                                                    {copiedKey ===
+                                                    'crypto-salt' ? (
+                                                        <>
+                                                            <Check className='h-3.5 w-3.5 text-emerald-600' />
+                                                            <span>
+                                                                {
+                                                                    encodeCopy
+                                                                        .labels
+                                                                        .copied
+                                                                }
+                                                            </span>
+                                                        </>
+                                                    ) : (
+                                                        <>
+                                                            <Copy className='h-3.5 w-3.5' />
+                                                            <span>
+                                                                {
+                                                                    encodeCopy
+                                                                        .labels
+                                                                        .copy
+                                                                }
+                                                            </span>
+                                                        </>
+                                                    )}
+                                                </button>
+                                            </div>
                                         </div>
+                                    </div>
+
+                                    <div className='space-y-1.5 lg:col-span-3'>
+                                        <div className='flex items-center justify-between text-xs'>
+                                            <label
+                                                htmlFor='crypto-rounds-input'
+                                                className='font-bold text-zinc-900 dark:text-zinc-100'
+                                            >
+                                                {encodeCopy.labels.roundsLabel}
+                                            </label>
+                                            <span className='font-mono text-[10px] text-zinc-500 dark:text-zinc-400'>
+                                                {encodeCopy.labels.roundsHint.replace(
+                                                    '{iterations}',
+                                                    roundsToIterations(
+                                                        roundsInput,
+                                                    ).toLocaleString(),
+                                                )}
+                                            </span>
+                                        </div>
+                                        <input
+                                            id='crypto-rounds-input'
+                                            type='number'
+                                            min={MIN_CRYPTO_ROUNDS}
+                                            max={MAX_CRYPTO_ROUNDS}
+                                            value={roundsInput}
+                                            onChange={(e) =>
+                                                setRoundsInput(
+                                                    clampCryptoRounds(
+                                                        Number(e.target.value),
+                                                    ),
+                                                )
+                                            }
+                                            className='w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2 text-center font-mono text-xs font-semibold text-zinc-900 shadow-xs transition-colors focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100'
+                                        />
                                     </div>
                                 </div>
                             </div>

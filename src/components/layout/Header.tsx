@@ -1,6 +1,7 @@
 import React from 'react';
 import Moon from 'lucide-react/icons/moon';
 import Sun from 'lucide-react/icons/sun';
+import LayoutGrid from 'lucide-react/icons/layout-grid';
 import { t } from '../../utils/i18n';
 
 export interface HeaderProps {
@@ -32,6 +33,18 @@ const HeaderComponent: React.FC<HeaderProps> = ({
                 </a>
 
                 <div className='flex h-9 w-fit flex-shrink-0 items-center gap-2 sm:gap-3'>
+                    <a
+                        href='#footer'
+                        aria-label={t.header.services.ariaLabel}
+                        title={t.header.services.title}
+                        className='inline-flex h-9 items-center gap-1.5 rounded-xl border border-zinc-200 bg-zinc-100 px-3 text-xs font-medium text-zinc-700 transition-colors hover:border-cyan-500/50 hover:bg-zinc-200 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-cyan-500/50 dark:hover:bg-zinc-800'
+                    >
+                        <LayoutGrid className='h-3.5 w-3.5 text-cyan-600 dark:text-cyan-400' />
+                        <span className='font-medium'>
+                            {t.header.services.label}
+                        </span>
+                    </a>
+
                     <a
                         href='https://github.com/emadtoranji/universal-convertor'
                         target='_blank'

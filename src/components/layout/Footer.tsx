@@ -27,7 +27,10 @@ const FooterComponent: React.FC<FooterProps> = ({
     );
 
     return (
-        <footer className='mt-auto w-full border-t-3 border-zinc-200 bg-white/80 text-xs text-zinc-600 backdrop-blur-xl transition-colors duration-200 dark:border-zinc-800/80 dark:bg-zinc-950/80 dark:text-zinc-400'>
+        <footer
+            id='footer'
+            className='mt-auto w-full border-t-3 border-zinc-200 bg-white/80 text-xs text-zinc-600 backdrop-blur-xl transition-colors duration-200 dark:border-zinc-800/80 dark:bg-zinc-950/80 dark:text-zinc-400'
+        >
             <div className='mx-auto max-w-7xl space-y-8 px-3 py-8 sm:px-6 sm:py-10 lg:px-8'>
                 <div className='space-y-3'>
                     <div className='flex items-center justify-between'>

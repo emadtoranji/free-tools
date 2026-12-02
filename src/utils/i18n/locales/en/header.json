@@ -10,6 +10,11 @@
     "ariaLabel": "Star emadtoranji/universal-convertor on GitHub",
     "title": "View source on GitHub (emadtoranji)"
   },
+  "services": {
+    "label": "Services",
+    "ariaLabel": "Jump to all converter services",
+    "title": "View all converter services"
+  },
   "themeToggle": {
     "ariaLabel": "Toggle color theme",
     "lightTitle": "Switch to Light theme",

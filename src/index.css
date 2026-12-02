@@ -147,6 +147,9 @@ input[type="number"] {
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
   * {
     border-color: rgba(161, 161, 170, 0.3);
   }

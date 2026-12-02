@@ -36,7 +36,7 @@
         "saltLabel": "Salt / Secret Key",
         "saltPlaceholder": "Enter custom salt or generate a random one...",
         "randomSalt": "Random Salt",
-        "roundsLabel": "Rounds (Cost)",
+        "roundsLabel": "Rounds (4–18)",
         "roundsHint": "{iterations} iterations",
         "cryptoTitle": "Salted Encryption & Keyed Hashes",
         "saltedSha256": "Salted SHA-256",

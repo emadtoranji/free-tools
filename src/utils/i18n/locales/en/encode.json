@@ -1,0 +1,148 @@
+{
+    "title": "Universal Encoder, Decoder & Hash Generator",
+    "subtitle": "Encode, auto-detect & decode Base64, URL, Hex, Binary, Base32, HTML, Unicode, JWT, and generate MD5/SHA hashes offline.",
+    "sourceTabs": {
+        "text": "Text",
+        "file": "File"
+    },
+    "modeTabs": {
+        "encode": "Encode",
+        "decode": "Decode"
+    },
+    "labels": {
+        "format": "Format",
+        "input": "Input",
+        "output": "Output",
+        "clear": "Clear",
+        "sample": "Sample",
+        "swap": "Swap",
+        "copy": "Copy",
+        "copied": "Copied",
+        "downloadTxt": "Download .txt",
+        "fileDropTitle": "Drop any file here or click to browse",
+        "fileDropSubtitle": "Processed 100% locally in your browser memory — nothing is ever uploaded.",
+        "fileClear": "Remove File",
+        "hashesTitle": "Cryptographic Hashes & Checksums",
+        "fileOutputsTitle": "File Encodings & Data URI",
+        "detectedPrefix": "Detected:",
+        "oneWayWarning": "One-way hash"
+    },
+    "placeholders": {
+        "encodeInput": "Type or paste text to encode and hash...",
+        "decodeInput": "Paste Base64, URL, Hex, Binary, JWT, or an MD5/SHA hash to auto-detect...",
+        "output": "Result will appear here..."
+    },
+    "encodeFormats": [
+        { "id": "base64", "label": "Base64" },
+        { "id": "base64url", "label": "Base64URL (URL-Safe)" },
+        { "id": "url", "label": "URL Encode (Percent)" },
+        { "id": "hex", "label": "Hexadecimal (Hex)" },
+        { "id": "binary", "label": "Binary (8-bit)" },
+        { "id": "base32", "label": "Base32 (RFC 4648)" },
+        { "id": "html", "label": "HTML Entities" },
+        { "id": "unicode", "label": "Unicode Escape (\\u)" },
+        { "id": "rot13", "label": "ROT13 Cipher" }
+    ],
+    "decodeFormats": [
+        { "id": "auto", "label": "Auto Detect (Recommended)" },
+        { "id": "base64", "label": "Base64" },
+        { "id": "base64url", "label": "Base64URL" },
+        { "id": "url", "label": "URL Decode" },
+        { "id": "hex", "label": "Hexadecimal (Hex)" },
+        { "id": "binary", "label": "Binary (8-bit)" },
+        { "id": "base32", "label": "Base32" },
+        { "id": "html", "label": "HTML Entities" },
+        { "id": "unicode", "label": "Unicode Escape" },
+        { "id": "rot13", "label": "ROT13 Cipher" },
+        { "id": "jwt", "label": "JWT Token (Inspect)" }
+    ],
+    "hashes": [
+        { "id": "md5", "label": "MD5", "subtitle": "128-bit Checksum (Non-reversible)" },
+        { "id": "sha1", "label": "SHA-1", "subtitle": "160-bit Digest (Non-reversible)" },
+        { "id": "sha256", "label": "SHA-256", "subtitle": "256-bit Cryptographic Hash" },
+        { "id": "sha384", "label": "SHA-384", "subtitle": "384-bit Cryptographic Hash" },
+        { "id": "sha512", "label": "SHA-512", "subtitle": "512-bit Cryptographic Hash" },
+        { "id": "crc32", "label": "CRC32", "subtitle": "32-bit Cyclic Checksum" }
+    ],
+    "overview": {
+        "badge": "100% Offline Crypto & Encoding Engine",
+        "badgePhrases": [
+            "100% Offline Crypto & Encoding Engine",
+            "Auto-Detect Decode & Hash Recognition",
+            "Zero-Upload File Hashing & Base64"
+        ],
+        "heroTitle": "Universal Encode, Decode & Hash",
+        "heroTitleAccent": "Free & Client-Side",
+        "heroSubtitle": "Encode, decode, and hash text or files directly inside your browser using native Web Crypto APIs and deterministic TypeScript engines. Auto-detect Base64, URL, Hex, Binary, JWT, or identify non-reversible MD5/SHA hashes with zero server uploads."
+    },
+    "cards": [
+        {
+            "id": "privacy",
+            "title": "Zero-Upload Security",
+            "description": "Sensitive tokens, JWTs, passwords, and files never leave your device. All encoding and hashing execute strictly in browser memory."
+        },
+        {
+            "id": "auto",
+            "title": "Smart Auto-Detect Decode",
+            "description": "Paste any encoded string or hash in Auto mode to automatically detect Base64, URL, Hex, Binary, JWT, or identify one-way MD5/SHA hashes."
+        },
+        {
+            "id": "files",
+            "title": "Offline File Hashing & Base64",
+            "description": "Drop any local file to compute its MD5, SHA-1, SHA-256, SHA-384, SHA-512, CRC32 checksums, Base64 string, and Data URI instantly."
+        }
+    ],
+    "specifications": {
+        "title": "Supported Offline Encodings & Hash Algorithms",
+        "items": [
+            {
+                "id": "text",
+                "title": "Reversible Text Encodings",
+                "description": "Base64, Base64URL, URL percent-encoding, Hex, 8-bit Binary, Base32, HTML Entities, Unicode escapes, ROT13, and JWT inspection.",
+                "metaLabel": "Direction:",
+                "metaValue": "Encode & Decode"
+            },
+            {
+                "id": "hashes",
+                "title": "One-Way Hash Digests",
+                "description": "MD5 (RFC 1321), SHA-1, SHA-256, SHA-384, SHA-512 via Web Crypto API, plus CRC32 checksums for integrity verification.",
+                "metaLabel": "Direction:",
+                "metaValue": "One-Way (Non-reversible)"
+            },
+            {
+                "id": "files",
+                "title": "File-to-Base64 & Checksums",
+                "description": "Convert local files to Base64, Base64URL, and Data URIs while verifying file integrity with multi-algorithm hashes.",
+                "metaLabel": "Processing:",
+                "metaValue": "100% In-Browser Memory"
+            }
+        ]
+    },
+    "faq": {
+        "title": "Encoding & Hashing FAQ",
+        "subtitle": "Direct answers about offline encoding, auto-detection, and cryptographic hashes.",
+        "badge": "Instant Answers",
+        "items": [
+            {
+                "id": "encode-privacy",
+                "question": "Is it safe to paste API keys, JWTs, or private files here?",
+                "answer": "Yes. Everything runs 100% locally in your browser memory using JavaScript and the native Web Crypto API. No text, token, hash, or file is ever sent to any server."
+            },
+            {
+                "id": "encode-hash-decode",
+                "question": "Why does Auto Detect say MD5 or SHA-256 cannot be decoded?",
+                "answer": "MD5, SHA-1, SHA-256, SHA-384, and SHA-512 are one-way cryptographic hash functions, not encodings. They compress data into a fixed-length fingerprint and cannot be mathematically reversed."
+            },
+            {
+                "id": "encode-auto",
+                "question": "How does Auto Detect work in Decode mode?",
+                "answer": "Auto Detect inspects the structure, character set, and length of your input to identify JWTs, Data URIs, one-way hashes, Binary, URL encoding, Unicode escapes, HTML entities, Hex, Base32, and Base64."
+            },
+            {
+                "id": "encode-offline",
+                "question": "Does file hashing and Base64 conversion work completely offline?",
+                "answer": "Yes. Once the page is loaded, all text encodings, MD5, CRC32, and Web Crypto SHA digests work completely offline without internet access."
+            }
+        ]
+    }
+}

@@ -11,6 +11,7 @@ import terms from './locales/en/terms.json' with { type: 'json' };
 import footer from './locales/en/footer.json' with { type: 'json' };
 import date from './locales/en/date.json' with { type: 'json' };
 import color from './locales/en/color.json' with { type: 'json' };
+import encode from './locales/en/encode.json' with { type: 'json' };
 
 export const enDictionary = {
   meta,
@@ -26,6 +27,7 @@ export const enDictionary = {
   footer,
   date,
   color,
+  encode,
 } as const;
 
 export const defaultLocale = 'en' as const;
@@ -106,6 +108,7 @@ export interface TypedTranslator {
   footer: typeof footer;
   date: typeof date;
   color: typeof color;
+  encode: typeof encode;
 }
 
 export const t: TypedTranslator = Object.assign(translate, enDictionary);

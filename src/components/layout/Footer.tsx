@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import Files from 'lucide-react/icons/files';
 import Calendar from 'lucide-react/icons/calendar';
 import Palette from 'lucide-react/icons/palette';
+import Lock from 'lucide-react/icons/lock';
 import ShieldCheck from 'lucide-react/icons/shield-check';
 import ArrowUpRight from 'lucide-react/icons/arrow-up-right';
 import ExternalLink from 'lucide-react/icons/external-link';
@@ -26,7 +27,7 @@ const FooterComponent: React.FC<FooterProps> = ({
     );
 
     return (
-        <footer className='mt-auto w-full border-t border-zinc-200 bg-white/80 text-xs text-zinc-600 backdrop-blur-xl transition-colors duration-200 dark:border-zinc-800/80 dark:bg-zinc-950/80 dark:text-zinc-400'>
+        <footer className='mt-auto w-full border-t-3 border-zinc-200 bg-white/80 text-xs text-zinc-600 backdrop-blur-xl transition-colors duration-200 dark:border-zinc-800/80 dark:bg-zinc-950/80 dark:text-zinc-400'>
             <div className='mx-auto max-w-7xl space-y-8 px-3 py-8 sm:px-6 sm:py-10 lg:px-8'>
                 <div className='space-y-3'>
                     <div className='flex items-center justify-between'>
@@ -39,7 +40,7 @@ const FooterComponent: React.FC<FooterProps> = ({
                         </span>
                     </div>
 
-                    <div className='grid grid-cols-1 gap-3 md:grid-cols-3'>
+                    <div className='grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4'>
                         {t.footer.services.map((service) => {
                             const isActive = normalizedPath === service.href;
                             const Icon =
@@ -47,13 +48,17 @@ const FooterComponent: React.FC<FooterProps> = ({
                                     ? Files
                                     : service.id === 'date'
                                       ? Calendar
-                                      : Palette;
+                                      : service.id === 'color'
+                                        ? Palette
+                                        : Lock;
                             const accentClasses =
                                 service.id === 'files'
                                     ? 'bg-cyan-100 text-cyan-700 dark:bg-cyan-950/70 dark:text-cyan-400'
                                     : service.id === 'date'
                                       ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-400'
-                                      : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-400';
+                                      : service.id === 'color'
+                                        ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-400'
+                                        : 'bg-amber-100 text-amber-700 dark:bg-amber-950/70 dark:text-amber-400';
 
                             return (
                                 <a

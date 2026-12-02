@@ -22,6 +22,12 @@
       "href": "/color",
       "title": "Color Space Converter",
       "description": "Bidirectional HEX, RGB, RGBA, HSL, and CMYK conversion with live preview and WCAG contrast."
+    },
+    {
+      "id": "encode",
+      "href": "/encode",
+      "title": "Encode, Decode & Hash",
+      "description": "Offline Base64, URL, Hex, Binary, JWT auto-decode, plus MD5 and SHA-256 hashing."
     }
   ],
   "resourcesTitle": "Resources",

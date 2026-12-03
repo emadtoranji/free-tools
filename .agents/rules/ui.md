@@ -9,13 +9,18 @@ This rule is ALWAYS ACTIVE for every task, every file, every code change — no 
 
 ---
 
-## 1. Top-Of-Page Operations Layout Mandate (NON-NEGOTIABLE)
+## 1. Top-Of-Page Operations & Unified Page Anatomy (NON-NEGOTIABLE)
 - **Dropzone & Operations Workspace at the VERY TOP:**
-  - The file dropzone, clipboard paste trigger, and sample test buttons MUST be positioned at the top of the main content area, immediately below the global header.
-  - When files are queued or converting, the conversion toolbar and file queue list MUST remain at the top.
-  - Users MUST be able to drop and convert files immediately upon landing without scrolling past promotional copy or hero sections.
-- **Informational & SEO Content Below:**
-  - Comprehensive headline, 100% Free SEO descriptions, feature cards, supported format matrix, and FAQ accordion MUST be positioned below the operational workspace.
+  - The primary interactive workspace (dropzone, converter, encoder, or text tool) MUST be positioned at the very top of `<main>` (`mx-auto w-full max-w-7xl flex-1 space-y-6 px-3 py-6 sm:space-y-8 sm:px-6 sm:py-8 lg:px-8`), immediately below `<Header />`.
+  - The workspace card (`rounded-2xl border border-zinc-200 bg-white p-4 shadow-xs sm:rounded-3xl sm:p-7 dark:border-zinc-800/90 dark:bg-zinc-900/40`) starts with a clean tool header (icon badge + `<h1>` + subtitle), followed by the tool-specific interactive controls.
+  - Users MUST be able to operate the tool immediately upon landing without scrolling past promotional copy or hero sections.
+- **Unified Lower-Page Section Order (Identical Across All Tool Pages):**
+  1. **Centered Overview (`<section className='space-y-4 text-center'>`)**: Animated rotating badge (`feature-badge__rotator` with 3 rotating phrases), large `<h2>` with gradient accent (`Free & Client-Side`), and centered `<p>` summary.
+  2. **3-Column Key Capabilities (`<section className='grid grid-cols-1 gap-4 text-xs ... sm:grid-cols-3 sm:gap-6'>`)**: 3 capability cards with left icon badge, `<h4>` title, and description.
+  3. **Supported Formats / Specifications Matrix (`<section>`)**: Rounded card with `<FileCheck />` header `<h3>` and specification cards (colored dot + `<h4>` + description + key/value metadata).
+  4. **FAQ Accordion**: Shared `<FaqSection />` component with page-specific direct-answer items.
+  5. **Terms & Disclaimer**: Shared `<TermsSection />` component.
+  6. **Global Footer**: Shared `<Footer currentPath='...' />` component.
 
 ---
 

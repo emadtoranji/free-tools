@@ -1,7 +1,7 @@
 {
   "hero": {
     "title": "Advanced Offline Text & Regex Replacer",
-    "subtitle": "Chain multiple find-and-replace rules, replace newlines (\\n), tabs (\\t), and Persian ZWNJ half-spaces (\\u200C), visualize hidden characters, and clean messy text 100% locally in your browser."
+    "subtitle": "Chain multiple find-and-replace rules, replace newlines (\\n), tabs (\\t), and ZWNJ half-spaces (\\u200C), visualize hidden characters, and clean messy text 100% locally in your browser."
   },
   "workspace": {
     "badge": "100% Client-Side • Zero Uploads",
@@ -71,28 +71,57 @@
     "zwnj": "ZWNJ",
     "replaced": "Total Replaced"
   },
-  "features": {
-    "title": "Why Use Free Tools Text Replacer?",
+  "overview": {
+    "badge": "100% Free Client-Side Text & Regex Replacer",
+    "badgePhrases": [
+      "100% Private & Zero Server Uploads",
+      "Live Multi-Rule Regex & Escape Pipeline",
+      "Invisible Character & ZWNJ Inspector"
+    ],
+    "heroTitle": "Free Text Replacer",
+    "heroTitleAccent": "Free & Client-Side",
+    "heroSubtitle": "Transform, clean, and normalize text instantaneously with chained find-and-replace rules, escape sequences (\\n, \\t, \\u200C), and JavaScript regular expressions. All processing executes locally inside your browser memory with zero tracking, zero server uploads, and complete offline capability."
+  },
+  "cards": [
+    {
+      "id": "privacy",
+      "title": "100% Private & Local",
+      "description": "Your source text, regex patterns, and local files remain 100% confined to your device browser memory. Zero strings or documents are ever transmitted to any cloud backend."
+    },
+    {
+      "id": "pipeline",
+      "title": "Live Multi-Rule Pipeline",
+      "description": "Chain multiple ordered find-and-replace rules alongside toggleable smart cleanup presets without ever mutating your original source text."
+    },
+    {
+      "id": "invisibles",
+      "title": "Special Tokens & Invisibles",
+      "description": "Insert newlines, tabs, CRLF, NBSP, and ZWNJ half-spaces in one click, and inspect hidden Unicode characters directly in the output."
+    }
+  ],
+  "specifications": {
+    "title": "Supported Modes, Tokens & Specifications",
     "items": [
       {
-        "id": "escape-tokens",
-        "title": "Escape-Aware & Special Tokens",
-        "description": "Replace \\n newlines, \\r\\n CRLF, \\t tabs, \\u200C Persian ZWNJ half-spaces, and non-breaking spaces without writing complex regex."
+        "id": "escape",
+        "title": "Escape & Plain Modes",
+        "description": "Type \\n, \\r\\n, \\t, \\u200C, or \\xXX directly in Escape mode, or switch to Plain Text for exact literal matching with Case-Sensitive and Whole-Word toggles.",
+        "rangeLabel": "Tokens:",
+        "rangeValue": "\\n, \\r\\n, \\t, \\u200C, \\u00A0, \\u200B"
       },
       {
-        "id": "multi-rule",
-        "title": "Chained Multi-Rule Pipeline",
-        "description": "Stack multiple find-and-replace rules in sequence, toggle individual steps, reorder them, and see exact match counts per rule."
+        "id": "regex",
+        "title": "Regex & Capture Groups",
+        "description": "Full JavaScript RegExp support with g, i, m, s, and u flags, $1/$2 backreferences, live match counters, and runaway-match protection.",
+        "rangeLabel": "Flags:",
+        "rangeValue": "g, i, m, s, u + $1..$n"
       },
       {
-        "id": "invisible-viz",
-        "title": "Invisible Character Inspector",
-        "description": "Reveal hidden spaces, tabs, line breaks, NBSP, and zero-width characters inline so nothing hides in your text."
-      },
-      {
-        "id": "offline-privacy",
-        "title": "100% Offline & Private",
-        "description": "Every regex, replacement, and local file read happens strictly inside browser memory with zero server uploads."
+        "id": "cleanup",
+        "title": "Smart Cleanup Presets",
+        "description": "Toggleable non-destructive presets for collapsing spaces, trimming/deduplicating/sorting lines, stripping zero-width chars, and normalizing Persian/Arabic text.",
+        "rangeLabel": "Presets:",
+        "rangeValue": "16 Live Toggleable Transforms"
       }
     ]
   },
@@ -103,7 +132,7 @@
     "items": [
       {
         "id": "newline-zwnj",
-        "question": "How do I replace newlines (\\n) or Persian half-space (ZWNJ)?",
+        "question": "How do I replace newlines (\\n) or half-space (ZWNJ)?",
         "answer": "Select Escape mode on any rule and type \\n for newlines, \\t for tabs, or \\u200C for ZWNJ. You can also click the 1-click chips above the inputs to insert them directly into the Find or Replace box."
       },
       {
@@ -113,8 +142,8 @@
       },
       {
         "id": "extra-spaces",
-        "question": "How can I remove extra spaces or blank lines in one click?",
-        "answer": "Use the 1-Click Smart Cleanup bar above the editor. Click Collapse Extra Spaces, Trim Each Line, or Remove Empty Lines to normalize your text immediately."
+        "question": "How can I remove extra spaces or blank lines without losing my source text?",
+        "answer": "Use the 1-Click Smart Cleanup toggles above the editor. Clicking Collapse Extra Spaces, Trim Each Line, or Remove Empty Lines activates the filter on the live output while leaving your Source Text untouched."
       },
       {
         "id": "privacy",

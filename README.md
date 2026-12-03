@@ -25,7 +25,7 @@ Everything executes locally in your browser memory — **zero server uploads, ze
 
 ---
 
-## Core Services
+## Core Tools
 
 ### 1. Files, Images & PDF Converter (`/`)
 - **Multi-Threaded Image Engine:** Convert and compress images in a concurrency-limited Web Worker pool (`OffscreenCanvas` + `createImageBitmap`) sized to `navigator.hardwareConcurrency`.

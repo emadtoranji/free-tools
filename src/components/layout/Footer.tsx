@@ -45,7 +45,7 @@ const FooterComponent: React.FC<FooterProps> = ({
                     </div>
 
                     <div className='grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3'>
-                        {t.footer.services.map((service) => {
+                        {t.footer.tools.map((service) => {
                             const isActive = normalizedPath === service.href;
                             const Icon =
                                 service.id === 'files'

@@ -1,10 +1,10 @@
 {
   "privacyBadge": "100% Client-Side & Private",
   "taglineSuffix": "All conversions run locally in your browser memory with zero server uploads.",
-  "servicesTitle": "All Services",
+  "servicesTitle": "All Tools",
   "activeBadge": "Active",
   "openLabel": "Open",
-  "services": [
+  "tools": [
     {
       "id": "files",
       "href": "/",

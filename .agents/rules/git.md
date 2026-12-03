@@ -52,14 +52,20 @@ accumulate large, bulk commits at the very end.**
 
 Whenever any workspace changes are made during a task:
 
-### Step 1: Pre-Commit Hygiene & Verification
+### Step 1: Pre-Commit Hygiene, Version Bump & Verification
 
-1. Ensure all temporary scratch files, debug scripts, or test logs have been
+1. **Mandatory SemVer Version Bump:** Before committing ANY workspace change,
+   increment `"version"` in `package.json` (and `package-lock.json` root/packages)
+   according to Semantic Versioning based on the change type:
+   - `major` (`X.0.0`): Breaking architectural or API changes.
+   - `minor` (`x.Y.0`): New features, new tool pages, or significant capabilities (`feat`).
+   - `patch` (`x.y.Z`): Bug fixes, UI refinements, refactors, copy/docs, tests, or chores (`fix`, `refactor`, `style`, `docs`, `test`, `chore`).
+2. Ensure all temporary scratch files, debug scripts, or test logs have been
    safely cleaned up.
-2. Run mandatory validation gates:
+3. Run mandatory validation gates:
     - `npm run typecheck` MUST pass with zero errors.
     - `npm run lint` MUST pass with zero warnings/errors.
-3. Inspect changes using `git status` to verify that only intended files are
+4. Inspect changes using `git status` to verify that only intended files are
    included.
 
 ### Step 2: Staging & Conventional Commit
@@ -96,6 +102,7 @@ Whenever any workspace changes are made during a task:
 
 Before finishing ANY task that modified workspace files:
 
+- [ ] `package.json` version bumped according to SemVer (`major` / `minor` / `patch`)
 - [ ] All code changes, fixes, or additions verified (`npm run typecheck`
       passes)
 - [ ] All temporary/scratch files cleaned up

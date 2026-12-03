@@ -2,7 +2,7 @@
 
 > Free Tools is a 100% free, private, client-side suite of browser utilities for files, images, PDFs, dates, colors, and cryptographic encodings. All processing runs locally in browser memory with zero server uploads.
 
-## Services
+## Tools
 
 - **Files, Images & PDF Converter (`/`)**: Accepts PNG, JPEG, WebP, AVIF, HEIC, SVG, BMP, ICO, GIF, TIFF, PSD, JSON, CSV, TSV, Markdown, HTML, XML, and plain text. Outputs WebP, AVIF, PNG, JPEG, ICO, BMP, TIFF, PDF (including multi-page merge), ZIP archives, and structured document formats using Web Workers and OffscreenCanvas. Video and audio are not supported.
 - **Date & Calendar Converter (`/date`)**: Synchronizes Solar Hijri (Jalali 33-year leap cycle, including historical pre-475 dates), Gregorian, and Lunar Hijri (Umm al-Qura) calendars locally. Provides 12 copyable formats ordered by utility: ISO 8601, Jalali ISO, Hijri ISO, Unix Timestamp (seconds & milliseconds), ISO 8601 UTC, RFC 2822 / HTTP, Jalali Slash, localized Persian and Arabic strings, Day of Year & ISO Week, and Julian Day Number (JDN).

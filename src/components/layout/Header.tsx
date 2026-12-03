@@ -40,13 +40,13 @@ const HeaderComponent: React.FC<HeaderProps> = ({
                 <div className='flex h-9 w-fit flex-shrink-0 items-center gap-2 sm:gap-3'>
                     <a
                         href='#footer'
-                        aria-label={t.header.services.ariaLabel}
-                        title={t.header.services.title}
+                        aria-label={t.header.tools.ariaLabel}
+                        title={t.header.tools.title}
                         className='inline-flex h-9 items-center gap-1.5 rounded-xl border border-zinc-200 bg-zinc-100 px-3 text-xs font-medium text-zinc-700 transition-colors hover:border-cyan-500/50 hover:bg-zinc-200 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-cyan-500/50 dark:hover:bg-zinc-800'
                     >
                         <LayoutGrid className='h-3.5 w-3.5 text-cyan-600 dark:text-cyan-400' />
                         <span className='font-medium'>
-                            {t.header.services.label}
+                            {t.header.tools.label}
                         </span>
                     </a>
 

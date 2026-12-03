@@ -10,10 +10,10 @@
     "ariaLabel": "Star emadtoranji/free-tools on GitHub",
     "title": "View source on GitHub (emadtoranji)"
   },
-  "services": {
-    "label": "Services",
-    "ariaLabel": "Jump to all services",
-    "title": "View all services"
+  "tools": {
+    "label": "Tools",
+    "ariaLabel": "Jump to all tools",
+    "title": "View all tools"
   },
   "themeToggle": {
     "ariaLabel": "Toggle color theme",

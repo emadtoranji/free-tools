@@ -224,7 +224,7 @@ export function EncodePage(): React.ReactElement {
 
     const handleSample = useCallback(() => {
         if (activeTab === 'encode') {
-            setTextInput('Hello Universal Convertor! 100% Offline.');
+            setTextInput('Hello! This is 100% Offline.');
         } else if (activeTab === 'decode') {
             setTextInput(
                 'SGVsbG8gVW5pdmVyc2FsIENvbnZlcnRvciEgMTAwJSBPZmZsaW5lLg==',

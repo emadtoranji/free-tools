@@ -13,6 +13,7 @@ import date from './locales/en/date.json' with { type: 'json' };
 import color from './locales/en/color.json' with { type: 'json' };
 import encode from './locales/en/encode.json' with { type: 'json' };
 import replace from './locales/en/replace.json' with { type: 'json' };
+import uuid from './locales/en/uuid.json' with { type: 'json' };
 
 export const enDictionary = {
   meta,
@@ -30,6 +31,7 @@ export const enDictionary = {
   color,
   encode,
   replace,
+  uuid,
 } as const;
 
 export const defaultLocale = 'en' as const;
@@ -112,6 +114,7 @@ export interface TypedTranslator {
   color: typeof color;
   encode: typeof encode;
   replace: typeof replace;
+  uuid: typeof uuid;
 }
 
 export const t: TypedTranslator = Object.assign(translate, enDictionary);

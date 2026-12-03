@@ -18,6 +18,8 @@ function rewriteRouteRequest(
     req.url = `/encode.html${query}`;
   } else if (path === '/replace' || path === '/replace/') {
     req.url = `/replace.html${query}`;
+  } else if (path === '/uuid' || path === '/uuid/') {
+    req.url = `/uuid.html${query}`;
   }
   next();
 }
@@ -57,6 +59,7 @@ export default defineConfig({
         color: fileURLToPath(new URL('./color.html', import.meta.url)),
         encode: fileURLToPath(new URL('./encode.html', import.meta.url)),
         replace: fileURLToPath(new URL('./replace.html', import.meta.url)),
+        uuid: fileURLToPath(new URL('./uuid.html', import.meta.url)),
       },
     },
   },

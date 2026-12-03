@@ -34,6 +34,12 @@
       "href": "/replace",
       "title": "Text & Regex Replacer",
       "description": "Multi-rule offline find & replace for newlines, ZWNJ half-space, regex, and text cleanup."
+    },
+    {
+      "id": "uuid",
+      "href": "/uuid",
+      "title": "UUID Generator & Inspector",
+      "description": "Generate RFC 9562 UUID v1, v3, v4, v5, v6, and v7 offline with bulk export and inspection."
     }
   ],
   "resourcesTitle": "Resources",

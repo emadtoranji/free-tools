@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <style>#root > main { display: none; }</style>
+    <noscript><style>#root > main { display: block; }</style></noscript>
+    <script>
+      (function() {
+        try {
+          var match = document.cookie.match(/(?:^|;\s*)theme=([^;]*)/);
+          var theme = match ? decodeURIComponent(match[1]).trim().toLowerCase() : null;
+          if (theme !== 'dark' && theme !== 'light') {
+            var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            theme = prefersDark ? 'dark' : 'light';
+            document.cookie = 'theme=' + encodeURIComponent(theme) + '; path=/; max-age=31536000; SameSite=Lax';
+          }
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+    <title>UUID Generator (v1, v3, v4, v5, v6, v7) & Inspector - Free Tools</title>
+    <meta name="description" content="Generate UUID v1, v3, v4, v5, v6, and v7 offline in your browser. Instant regenerate, bulk generation, formatting options (uppercase, URN, braces), and UUID inspector." />
+    <meta name="keywords" content="uuid generator, uuid v4, uuid v7, uuid v1, uuid v3, uuid v5, uuid v6, bulk uuid generator, uuid validator, offline uuid tool" />
+    <link rel="canonical" href="https://utils.apidevelopers.ir/uuid" />
+    <meta name="robots" content="index, follow" />
+    <meta name="application-name" content="Free Tools" />
+    <meta name="apple-mobile-web-app-title" content="Free Tools" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#06b6d4" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="describedby" href="/llms.txt" />
+    <link rel="icon" type="image/webp" href="/images/logo/logo.webp" />
+    <link rel="apple-touch-icon" href="/images/logo/logo.webp" />
+    <meta property="og:title" content="UUID Generator (v1, v3, v4, v5, v6, v7) & Inspector - Free Tools" />
+    <meta property="og:description" content="100% client-side RFC 9562 UUID generator for v1, v3, v4, v5, v6, and v7 with instant regenerate, bulk export, and timestamp inspector." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://utils.apidevelopers.ir/uuid" />
+    <meta property="og:site_name" content="Free Tools" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://utils.apidevelopers.ir/images/logo/logo.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="UUID Generator (v1, v3, v4, v5, v6, v7) & Inspector - Free Tools" />
+    <meta name="twitter:description" content="Free offline UUID v1, v3, v4, v5, v6, and v7 generator with bulk generation and UUID inspector." />
+    <meta name="twitter:image" content="https://utils.apidevelopers.ir/images/logo/logo.webp" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Free UUID Generator & Inspector",
+            "url": "https://utils.apidevelopers.ir/uuid",
+            "image": "https://utils.apidevelopers.ir/images/logo/logo.webp",
+            "inLanguage": "en",
+            "operatingSystem": "Any",
+            "applicationCategory": "DeveloperApplication",
+            "isPartOf": { "@type": "WebApplication", "name": "Free Tools", "url": "https://utils.apidevelopers.ir/" },
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "description": "Free offline RFC 9562 UUID generator for versions 1, 3, 4, 5, 6, and 7 with instant regenerate, bulk generation, formatting toggles, and timestamp inspection."
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Which UUID version should I use for database primary keys?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "UUID v7 is recommended for modern databases because its 48-bit Unix timestamp prefix makes IDs naturally time-ordered and index-friendly, while UUID v4 is ideal when pure unpredictability is required."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are generated UUIDs cryptographically random and private?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. All UUIDs are generated locally in your browser using the Web Crypto API (crypto.getRandomValues and crypto.subtle) with zero server communication."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased selection:bg-cyan-500/20 selection:text-cyan-600 dark:selection:text-cyan-300 min-h-screen transition-colors duration-200">
+    <div id="root">
+      <main>
+        <h1>UUID Generator (v1, v3, v4, v5, v6, v7) & Inspector</h1>
+        <p>Free Tools generates RFC 9562 / RFC 4122 UUID versions 1, 3, 4, 5, 6, and 7 offline in your browser with instant regenerate, bulk generation, formatting options, and embedded timestamp inspection.</p>
+      </main>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

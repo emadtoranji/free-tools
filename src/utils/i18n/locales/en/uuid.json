@@ -1,0 +1,147 @@
+{
+  "title": "UUID Generator & Inspector",
+  "subtitle": "Generate RFC 9562 & RFC 4122 UUIDs across versions v1, v3, v4, v5, v6, and v7 offline in your browser with instant regenerate, bulk generation, and embedded timestamp inspection.",
+  "workspace": {
+    "regenerateAll": "Regenerate All",
+    "regenerate": "Regenerate",
+    "copy": "Copy",
+    "copied": "Copied",
+    "formatLabel": "Format Options",
+    "uppercase": "Uppercase",
+    "hyphens": "Hyphens",
+    "braces": "{Braces}",
+    "urn": "urn:uuid:",
+    "namespaceLabel": "Namespace (v3 / v5)",
+    "nameLabel": "Name (v3 / v5)",
+    "namePlaceholder": "Enter name or click Regenerate for random...",
+    "randomName": "Random Name",
+    "bulkTitle": "Bulk UUID Generator",
+    "bulkVersion": "Version",
+    "bulkCount": "Count",
+    "bulkGenerate": "Generate Batch",
+    "bulkCopyAll": "Copy All",
+    "bulkDownload": "Download .txt",
+    "inspectorTitle": "UUID Validator & Timestamp Inspector",
+    "inspectorPlaceholder": "Paste any UUID (v1–v8, Nil, Max, URN, or braced) to inspect...",
+    "inspectorValid": "Valid UUID",
+    "inspectorInvalid": "Invalid UUID",
+    "inspectorVersion": "Version",
+    "inspectorVariant": "Variant",
+    "inspectorCanonical": "Canonical",
+    "inspectorTimestamp": "Embedded UTC Time"
+  },
+  "versions": [
+    {
+      "id": "v4",
+      "badge": "Most Common",
+      "title": "UUID v4 (Random)",
+      "description": "122 cryptographically random bits via Web Crypto API."
+    },
+    {
+      "id": "v7",
+      "badge": "Recommended DB Key",
+      "title": "UUID v7 (Unix Epoch Time)",
+      "description": "48-bit millisecond timestamp + 74 random bits, naturally sortable."
+    },
+    {
+      "id": "v1",
+      "badge": "Gregorian Time",
+      "title": "UUID v1 (Time-Based)",
+      "description": "60-bit 100ns Gregorian timestamp + random multicast node ID."
+    },
+    {
+      "id": "v6",
+      "badge": "Sortable v1",
+      "title": "UUID v6 (Reordered Time)",
+      "description": "RFC 9562 reordered Gregorian timestamp for B-tree index locality."
+    },
+    {
+      "id": "v3",
+      "badge": "Deterministic MD5",
+      "title": "UUID v3 (Name-Based MD5)",
+      "description": "Deterministic MD5 hash of a Namespace UUID and Name string."
+    },
+    {
+      "id": "v5",
+      "badge": "Deterministic SHA-1",
+      "title": "UUID v5 (Name-Based SHA-1)",
+      "description": "Deterministic SHA-1 hash of a Namespace UUID and Name string."
+    }
+  ],
+  "overview": {
+    "badge": "100% Free Client-Side UUID Generator",
+    "badgePhrases": [
+      "100% Private & Zero Server Uploads",
+      "RFC 9562 & RFC 4122 Compliant",
+      "Web Crypto API Hardware Randomness"
+    ],
+    "heroTitle": "Free UUID Generator",
+    "heroTitleAccent": "Free & Client-Side",
+    "heroSubtitle": "Generate cryptographically random, time-ordered, and deterministic UUIDs across all major versions (v1, v3, v4, v5, v6, and v7) instantaneously. All generation, formatting, bulk export, and timestamp inspection execute locally inside your browser memory with zero network calls."
+  },
+  "cards": [
+    {
+      "id": "privacy",
+      "title": "100% Private & Local",
+      "description": "Every UUID is generated inside your browser using native Web Crypto APIs (crypto.getRandomValues and crypto.subtle). Zero IDs or names are ever sent to any server."
+    },
+    {
+      "id": "versions",
+      "title": "All RFC 9562 Versions",
+      "description": "Switch effortlessly between random v4, Unix time-ordered v7, Gregorian v1/v6, and deterministic namespace-based v3 (MD5) and v5 (SHA-1)."
+    },
+    {
+      "id": "bulk",
+      "title": "Bulk Export & Inspector",
+      "description": "Generate up to 100 UUIDs in one click with custom casing, hyphens, braces, or URN prefixes, and decode embedded timestamps from v1, v6, and v7 UUIDs."
+    }
+  ],
+  "specifications": {
+    "title": "Supported UUID Versions & RFC 9562 Specifications",
+    "items": [
+      {
+        "id": "random",
+        "title": "UUID v4 & v7 (Modern)",
+        "description": "UUID v4 provides 122 bits of pure cryptographic randomness. UUID v7 combines a 48-bit Unix millisecond timestamp with 74 random bits for sortable database keys.",
+        "rangeLabel": "Standard:",
+        "rangeValue": "RFC 9562 (128-bit)"
+      },
+      {
+        "id": "time",
+        "title": "UUID v1 & v6 (Gregorian)",
+        "description": "Both use a 60-bit 100-nanosecond Gregorian epoch timestamp and random multicast node ID; v6 reorders fields MSB-first for database index locality.",
+        "rangeLabel": "Epoch:",
+        "rangeValue": "Oct 15, 1582 UTC"
+      },
+      {
+        "id": "name",
+        "title": "UUID v3 & v5 (Deterministic)",
+        "description": "Hashes a standard Namespace UUID (DNS, URL, OID, X.500) with any Name string using MD5 (v3) or SHA-1 (v5) to produce reproducible IDs.",
+        "rangeLabel": "Hashing:",
+        "rangeValue": "MD5 (v3) / SHA-1 (v5)"
+      }
+    ]
+  },
+  "faq": {
+    "badge": "FAQ",
+    "title": "Frequently Asked Questions",
+    "subtitle": "Direct answers about UUID versions, RFC 9562, randomness, and privacy.",
+    "items": [
+      {
+        "id": "v4-vs-v7",
+        "question": "Should I choose UUID v4 or UUID v7?",
+        "answer": "Choose UUID v7 for database primary keys and distributed logs because its 48-bit Unix timestamp prefix keeps inserts sequential and index-friendly, and choose UUID v4 when you want zero time metadata."
+      },
+      {
+        "id": "v3-vs-v5",
+        "question": "What is the difference between UUID v3 and UUID v5?",
+        "answer": "Both generate deterministic UUIDs from a Namespace and Name, but UUID v3 uses MD5 while UUID v5 uses SHA-1; RFC 9562 recommends v5 over v3 for new systems."
+      },
+      {
+        "id": "offline",
+        "question": "Are generated UUIDs stored or transmitted anywhere?",
+        "answer": "No. All UUID generation, bulk creation, and inspection run 100% locally in your browser memory using the Web Crypto API with zero server requests."
+      }
+    ]
+  }
+}

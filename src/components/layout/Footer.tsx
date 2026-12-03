@@ -4,6 +4,7 @@ import Calendar from 'lucide-react/icons/calendar';
 import Palette from 'lucide-react/icons/palette';
 import Lock from 'lucide-react/icons/lock';
 import Replace from 'lucide-react/icons/replace';
+import KeyRound from 'lucide-react/icons/key-round';
 import ShieldCheck from 'lucide-react/icons/shield-check';
 import ArrowUpRight from 'lucide-react/icons/arrow-up-right';
 import ExternalLink from 'lucide-react/icons/external-link';
@@ -56,7 +57,9 @@ const FooterComponent: React.FC<FooterProps> = ({
                                         ? Palette
                                         : service.id === 'encode'
                                           ? Lock
-                                          : Replace;
+                                          : service.id === 'replace'
+                                            ? Replace
+                                            : KeyRound;
                             const accentClasses =
                                 service.id === 'files'
                                     ? 'bg-cyan-100 text-cyan-700 dark:bg-cyan-950/70 dark:text-cyan-400'
@@ -66,7 +69,9 @@ const FooterComponent: React.FC<FooterProps> = ({
                                         ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-400'
                                         : service.id === 'encode'
                                           ? 'bg-amber-100 text-amber-700 dark:bg-amber-950/70 dark:text-amber-400'
-                                          : 'bg-pink-100 text-pink-700 dark:bg-pink-950/70 dark:text-pink-400';
+                                          : service.id === 'replace'
+                                            ? 'bg-pink-100 text-pink-700 dark:bg-pink-950/70 dark:text-pink-400'
+                                            : 'bg-teal-100 text-teal-700 dark:bg-teal-950/70 dark:text-teal-400';
 
                             return (
                                 <a

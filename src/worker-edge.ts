@@ -40,6 +40,8 @@ const ALLOWED_EXACT_PATHS = new Set([
   '/replace/',
   '/uuid',
   '/uuid/',
+  '/ai-image-analyzer',
+  '/ai-image-analyzer/',
   '/robots.txt',
   '/sitemap.xml',
   '/llms.txt',
@@ -77,6 +79,10 @@ const workerEdgeHandler = {
     } else if (url.pathname === '/uuid' || url.pathname === '/uuid/') {
       const assetUrl = new URL(request.url);
       assetUrl.pathname = '/uuid.html';
+      assetRequest = new Request(assetUrl.toString(), request);
+    } else if (url.pathname === '/ai-image-analyzer' || url.pathname === '/ai-image-analyzer/') {
+      const assetUrl = new URL(request.url);
+      assetUrl.pathname = '/ai-image-analyzer.html';
       assetRequest = new Request(assetUrl.toString(), request);
     }
 

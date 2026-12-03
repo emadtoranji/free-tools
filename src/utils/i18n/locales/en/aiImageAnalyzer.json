@@ -1,0 +1,112 @@
+{
+  "title": "AI Image Analyzer",
+  "subtitle": "Inspect images 100% offline in your browser using C2PA/EXIF metadata forensics, PNG chunk parsing, and pixel-level frequency & noise analysis.",
+  "dropzone": {
+    "title": "Drop an image here, or click to upload",
+    "subtitle": "Supports PNG, JPG, WebP, AVIF, GIF, and BMP. You can also paste an image from your clipboard (Ctrl+V).",
+    "privacy": "100% Client-Side • Zero Server Uploads",
+    "sampleSynthetic": "Test Synthetic AI-Like Sample",
+    "sampleCamera": "Test Camera-Like Noise Sample"
+  },
+  "actions": {
+    "analyzeAnother": "Analyze Another Image",
+    "viewOriginal": "Original",
+    "viewNoise": "Noise Residual",
+    "viewVariance": "Variance Map"
+  },
+  "results": {
+    "aiLikelihood": "Estimated AI Probability",
+    "humanLikelihood": "Authentic Photo Likelihood",
+    "confidenceLabel": "Confidence",
+    "verdictLikelyAi": "Likely AI-Generated",
+    "verdictUncertain": "Uncertain / Mixed Signals",
+    "verdictLikelyReal": "Likely Authentic / Real",
+    "confidenceHigh": "High",
+    "confidenceMedium": "Medium",
+    "confidenceLow": "Low",
+    "strippedNotice": "No camera EXIF or explicit AI metadata was found (common after social media compression or screenshots). Score relies on pixel forensics and should be treated as probabilistic rather than definitive.",
+    "signalsTitle": "Forensic Signal Breakdown",
+    "metadataTitle": "Extracted Metadata & Signatures",
+    "noMetadata": "No EXIF camera tags, C2PA manifests, or AI prompt chunks detected in this file.",
+    "formatLabel": "Format",
+    "dimensionsLabel": "Dimensions",
+    "fileSizeLabel": "File Size",
+    "c2paLabel": "C2PA Manifest",
+    "yes": "Detected",
+    "no": "Not Found"
+  },
+  "overview": {
+    "rotator": [
+      "100% Offline Pixel & Metadata Forensics",
+      "C2PA, PNG Chunk & EXIF Signature Scan",
+      "Zero Uploads & Browser-Native DSP"
+    ],
+    "headingPrefix": "AI Image Detector",
+    "headingAccent": "Free & Client-Side",
+    "description": "Free Tools AI Image Analyzer inspects binary metadata, Content Credentials (C2PA), Stable Diffusion/ComfyUI chunks, and pixel-level noise residuals directly in browser memory—zero cloud uploads, zero tracking."
+  },
+  "capabilities": [
+    {
+      "title": "100% Private & Offline",
+      "description": "Every byte of your image stays in local browser RAM. Nothing is ever uploaded to an external server or stored in the cloud."
+    },
+    {
+      "title": "Metadata & C2PA Forensics",
+      "description": "Parses PNG tEXt/iTXt/zTXt chunks, JPEG/WebP EXIF/XMP tags, and C2PA trainedAlgorithmicMedia manifests alongside camera hardware markers."
+    },
+    {
+      "title": "Pixel & Frequency DSP",
+      "description": "Computes Laplacian noise floors, 2x2/4x4 upsampling grid periodicity, chroma-luma coupling, and spatial patch variance with live visual maps."
+    }
+  ],
+  "matrix": {
+    "heading": "Forensic Signals & Supported Formats",
+    "items": [
+      {
+        "dot": "cyan",
+        "title": "Metadata & C2PA Inspection",
+        "description": "Detects AUTOMATIC1111 parameters, ComfyUI workflows, InvokeAI tags, C2PA Content Credentials, and authentic camera EXIF.",
+        "metaLeftLabel": "Formats:",
+        "metaLeftValue": "PNG, JPEG, WebP, AVIF, GIF, BMP",
+        "metaRightLabel": "Confidence:",
+        "metaRightValue": "High when metadata intact"
+      },
+      {
+        "dot": "indigo",
+        "title": "Noise & Upsampling Grid DSP",
+        "description": "Measures flat-region Laplacian noise residuals and 2px/4px decoder checkerboard periodicity across luminance channels.",
+        "metaLeftLabel": "Analysis:",
+        "metaLeftValue": "Up to 512x512 sampled grid",
+        "metaRightLabel": "Visuals:",
+        "metaRightValue": "Noise & Variance Canvas"
+      },
+      {
+        "dot": "emerald",
+        "title": "Color & Patch Variance",
+        "description": "Evaluates Cb/Cr-Y residual correlation, high-saturation ratios, and 8x8 tile variance uniformity across the frame.",
+        "metaLeftLabel": "Runtime:",
+        "metaLeftValue": "100% Browser Memory",
+        "metaRightLabel": "Privacy:",
+        "metaRightValue": "Zero Network Requests"
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "question": "Can this tool detect AI-generated images 100% offline?",
+      "answer": "Yes, all metadata inspection and pixel-level forensic checks run 100% offline inside your browser. When C2PA credentials, Stable Diffusion PNG chunks, or camera EXIF tags are intact, confidence is very high; when metadata has been stripped, pixel forensics provide a probabilistic estimate rather than absolute certainty."
+    },
+    {
+      "question": "Why does social media compression lower detection confidence?",
+      "answer": "Platforms like Instagram, WhatsApp, X, and Telegram strip EXIF/PNG metadata and re-encode pixels with lossy compression. Re-encoding erases original generator tags and alters high-frequency sensor or diffusion noise, so the tool automatically marks confidence as Medium or Low when metadata is absent."
+    },
+    {
+      "question": "Are my images uploaded to any server for AI analysis?",
+      "answer": "No, never. Your image is validated via magic bytes, decoded on a local canvas, and analyzed entirely in browser memory with zero network requests."
+    },
+    {
+      "question": "What do the Noise Residual and Variance Map views show?",
+      "answer": "The Noise Residual view amplifies high-frequency Laplacian differences to reveal unnaturally smooth regions, edge halos, or periodic grid patterns. The Variance Map highlights local texture energy across the frame."
+    }
+  ]
+}

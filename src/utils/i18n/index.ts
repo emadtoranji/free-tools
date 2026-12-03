@@ -14,6 +14,7 @@ import color from './locales/en/color.json' with { type: 'json' };
 import encode from './locales/en/encode.json' with { type: 'json' };
 import replace from './locales/en/replace.json' with { type: 'json' };
 import uuid from './locales/en/uuid.json' with { type: 'json' };
+import aiImageAnalyzer from './locales/en/aiImageAnalyzer.json' with { type: 'json' };
 
 export const enDictionary = {
   meta,
@@ -32,6 +33,7 @@ export const enDictionary = {
   encode,
   replace,
   uuid,
+  aiImageAnalyzer,
 } as const;
 
 export const defaultLocale = 'en' as const;
@@ -115,6 +117,7 @@ export interface TypedTranslator {
   encode: typeof encode;
   replace: typeof replace;
   uuid: typeof uuid;
+  aiImageAnalyzer: typeof aiImageAnalyzer;
 }
 
 export const t: TypedTranslator = Object.assign(translate, enDictionary);

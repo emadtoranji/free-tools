@@ -20,6 +20,8 @@ function rewriteRouteRequest(
     req.url = `/replace.html${query}`;
   } else if (path === '/uuid' || path === '/uuid/') {
     req.url = `/uuid.html${query}`;
+  } else if (path === '/ai-image-analyzer' || path === '/ai-image-analyzer/') {
+    req.url = `/ai-image-analyzer.html${query}`;
   }
   next();
 }
@@ -60,6 +62,7 @@ export default defineConfig({
         encode: fileURLToPath(new URL('./encode.html', import.meta.url)),
         replace: fileURLToPath(new URL('./replace.html', import.meta.url)),
         uuid: fileURLToPath(new URL('./uuid.html', import.meta.url)),
+        aiImageAnalyzer: fileURLToPath(new URL('./ai-image-analyzer.html', import.meta.url)),
       },
     },
   },

@@ -40,6 +40,12 @@
       "href": "/uuid",
       "title": "UUID Generator & Inspector",
       "description": "Generate RFC 9562 UUID v1, v3, v4, v5, v6, and v7 offline with bulk export and inspection."
+    },
+    {
+      "id": "ai-image-analyzer",
+      "href": "/ai-image-analyzer",
+      "title": "AI Image Analyzer",
+      "description": "Estimate AI-generated image probability offline using C2PA/EXIF metadata and pixel forensics."
     }
   ],
   "resourcesTitle": "Resources",

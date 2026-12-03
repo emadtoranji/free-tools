@@ -29,6 +29,12 @@ const UuidPage = lazy(() =>
     })),
 );
 
+const AiImageAnalyzerPage = lazy(() =>
+    import('./pages/AiImageAnalyzerPage').then((module) => ({
+        default: module.AiImageAnalyzerPage,
+    })),
+);
+
 function normalizePath(pathname: string): string {
     const trimmed = pathname.trim();
     if (trimmed.length > 1 && trimmed.endsWith('/')) {
@@ -137,6 +143,23 @@ export function RootRouter(): React.ReactElement {
                 }
             >
                 <UuidPage />
+            </Suspense>
+        );
+    }
+
+    if (currentPath === '/ai-image-analyzer') {
+        return (
+            <Suspense
+                fallback={
+                    <div
+                        className='flex min-h-screen items-center justify-center bg-zinc-50 dark:bg-zinc-950'
+                        aria-hidden='true'
+                    >
+                        <div className='h-8 w-8 animate-spin rounded-full border-2 border-zinc-300 border-t-cyan-500 dark:border-zinc-800 dark:border-t-cyan-400' />
+                    </div>
+                }
+            >
+                <AiImageAnalyzerPage />
             </Suspense>
         );
     }

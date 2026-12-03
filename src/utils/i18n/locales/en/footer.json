@@ -45,7 +45,7 @@
       "id": "qrcode",
       "href": "/qrcode",
       "title": "QR Code Generator",
-      "description": "Offline text-to-QR with colors, quiet zone, border, resolution, error correction, and a compressed center logo."
+      "description": "Offline QR create and decode. Customize colors, margin, border, and a center logo, or drop images into a local decode queue."
     },
     {
       "id": "ai-image-analyzer",

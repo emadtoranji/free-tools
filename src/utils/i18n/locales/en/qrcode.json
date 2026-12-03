@@ -38,6 +38,8 @@
     "logoPick": "Choose image",
     "logoReplace": "Replace image",
     "logoType": "Drop a PNG, JPEG, WebP, GIF, BMP, or AVIF image.",
+    "createTab": "Create QR Code",
+    "decodeTab": "Decode QR Code",
     "logoRemove": "Remove",
     "logoScale": "Logo size",
     "logoScaleValue": "{count}%",
@@ -60,6 +62,7 @@
     "exportQualityValue": "{count}%",
     "fileSize": "File size {size}",
     "fileSizePending": "Measuring file size…",
+    "decodeSubtitle": "Read QR codes from images entirely in your browser. Drop or paste as many as you want; each file is decoded locally and never uploaded.",
     "download": "Download",
     "copy": "Copy image",
     "copied": "Copied",
@@ -94,6 +97,25 @@
       "description": "An optional image is scaled down and compressed to WebP or JPEG before it is placed on a plate, keeping the downloaded QR file compact."
     }
   ],
+  "decode": {
+    "dropTitle": "Drag QR images here, or click to browse",
+    "dropActive": "Release to add the images",
+    "dropHint": "PNG, JPEG, WebP, GIF, BMP, or AVIF. Every image stays on this device and is decoded offline, one after another.",
+    "queueTitle": "Queue",
+    "statusQueued": "Queued",
+    "statusDecoding": "Decoding",
+    "statusDone": "Decoded",
+    "statusFailed": "Failed",
+    "notFound": "No QR code was found in this image.",
+    "notImage": "This file is not an image.",
+    "tooBig": "Images must be 20 MB or smaller.",
+    "unreadable": "This image could not be read.",
+    "copy": "Copy text",
+    "copyAll": "Copy all",
+    "copied": "Copied",
+    "clear": "Clear",
+    "remove": "Remove"
+  },
   "faq": {
     "badge": "FAQ",
     "title": "Frequently Asked Questions",
@@ -113,6 +135,11 @@
         "id": "size",
         "question": "Why is the logo compressed?",
         "answer": "The original photo is decoded locally, scaled to the max-edge setting, and re-encoded as WebP or JPEG. Only that smaller bitmap is embedded, so PNG, WebP, and SVG exports stay light."
+      },
+      {
+        "id": "decode",
+        "question": "Can QR images be decoded offline?",
+        "answer": "Yes. The Decode QR Code tab reads PNG, JPEG, WebP, GIF, BMP, and AVIF files in a local queue. The decoder is bundled in the page, so images and extracted text never leave the browser."
       }
     ]
   }

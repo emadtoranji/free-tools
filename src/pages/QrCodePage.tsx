@@ -25,6 +25,7 @@ import {
   setThemeCookie,
   type ThemeMode,
 } from '../utils/theme';
+import { QrDecodeQueue } from '../components/qr/QrDecodeQueue';
 import { t } from '../utils/i18n';
 import {
   QR_ERROR_LEVELS,
@@ -169,6 +170,7 @@ const QrCodePageComponent: React.FC = (): React.ReactElement => {
   const [isDark, setIsDark] = useState<boolean>(
     () => getOrInitEffectiveTheme() === 'dark',
   );
+  const [mode, setMode] = useState<'create' | 'decode'>('create');
   const [text, setText] = useState<string>('https://tools.apidevelopers.ir');
   const [foreground, setForeground] = useState('#09090b');
   const [background, setBackground] = useState('#ffffff');
@@ -278,7 +280,7 @@ const QrCodePageComponent: React.FC = (): React.ReactElement => {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || !encoded.matrix || !layout) {
+    if (mode !== 'create' || !canvas || !encoded.matrix || !layout) {
       return;
     }
     canvas.width = layout.pixelSize;
@@ -288,7 +290,7 @@ const QrCodePageComponent: React.FC = (): React.ReactElement => {
       return;
     }
     paintQr(ctx, encoded.matrix, layout, logo?.bitmap ?? null);
-  }, [encoded.matrix, layout, logo]);
+  }, [mode, encoded.matrix, layout, logo]);
 
   const compressSource = useCallback(async () => {
     const file = sourceFileRef.current;
@@ -347,8 +349,10 @@ const QrCodePageComponent: React.FC = (): React.ReactElement => {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || !encoded.matrix || !layout) {
-      setOutputBytes(null);
+    if (mode !== 'create' || !canvas || !encoded.matrix || !layout) {
+      if (mode === 'create') {
+        setOutputBytes(null);
+      }
       return;
     }
     let cancelled = false;
@@ -370,7 +374,7 @@ const QrCodePageComponent: React.FC = (): React.ReactElement => {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [encoded.matrix, layout, logo, exportFormat, exportQuality]);
+  }, [mode, encoded.matrix, layout, logo, exportFormat, exportQuality]);
 
   const handleLogoFile = useCallback(
     (file: File | undefined) => {
@@ -535,10 +539,40 @@ const QrCodePageComponent: React.FC = (): React.ReactElement => {
               </h1>
             </div>
             <p className='text-justify text-pretty text-xs leading-relaxed text-zinc-600 sm:text-sm dark:text-zinc-400'>
-              {copy.subtitle}
+              {mode === 'create' ? copy.subtitle : copy.workspace.decodeSubtitle}
             </p>
           </div>
 
+          <div role='tablist' aria-label={copy.title} className='flex flex-wrap gap-2'>
+            {(
+              [
+                ['create', copy.workspace.createTab],
+                ['decode', copy.workspace.decodeTab],
+              ] as const
+            ).map(([id, label]) => {
+              const selected = mode === id;
+              return (
+                <button
+                  key={id}
+                  type='button'
+                  role='tab'
+                  aria-selected={selected}
+                  onClick={() => setMode(id)}
+                  className={`cursor-pointer rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                    selected
+                      ? 'border-cyan-600 bg-cyan-600 text-white dark:border-cyan-500 dark:bg-cyan-500 dark:text-zinc-950'
+                      : 'border-zinc-200 bg-white text-zinc-800 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800'
+                  }`}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+
+          {mode === 'decode' ? (
+            <QrDecodeQueue />
+          ) : (
           <div className='grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_340px]'>
             <div className='space-y-4'>
               <div className='space-y-2'>
@@ -925,6 +959,7 @@ const QrCodePageComponent: React.FC = (): React.ReactElement => {
               </div>
             </div>
           </div>
+          )}
         </section>
 
         <section aria-label='QR Code Generator Overview' className='space-y-4 text-center'>

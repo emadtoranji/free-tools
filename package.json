@@ -18,6 +18,7 @@
     "@webtoon/psd": "^0.4.0",
     "clsx": "^2.1.1",
     "fflate": "^0.8.3",
+    "jsqr": "^1.4.0",
     "lucide-react": "^1.86.0",
     "pdf-lib": "^1.17.1",
     "postcss": "^8.5.34",

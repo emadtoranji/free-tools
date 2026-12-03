@@ -11,7 +11,7 @@
 - **Advanced Text & Regex Replacer (`/replace`)**: 100% offline multi-rule find-and-replace pipeline with Plain Text, Escape-Aware (`\n`, `\r\n`, `\t`, `\u200C`), and Regex (flags & capture groups) modes, 1-click special character chips (Newline, Tab, Persian ZWNJ half-space, NBSP, ZWSP), invisible character visualizer, match highlighting, and instant cleanup presets (extra spaces, empty lines, Persian/Arabic normalization, line dedupe/sort).
 - **UUID Generator & Inspector (`/uuid`)**: 100% offline RFC 9562 / RFC 4122 UUID generator for versions v1, v3 (MD5), v4 (Random), v5 (SHA-1), v6, and v7 (Unix time-ordered) with instant regenerate, bulk generation, formatting toggles (uppercase, hyphens, braces, URN), and embedded timestamp inspection.
 - **AI Image Analyzer (`/ai-image-analyzer`)**: 100% offline client-side AI image forensic analyzer that inspects C2PA Content Credentials, PNG tEXt/iTXt/zTXt chunks (Stable Diffusion, ComfyUI, InvokeAI), camera EXIF markers, and pixel-level noise & upsampling grid signals with live Noise Residual and Variance Map canvas views.
-- **QR Code Generator (`/qrcode`)**: 100% offline text and URL QR encoder with foreground, background, border, quiet-zone, resolution, and Reed–Solomon error correction controls, plus an optional center logo that is resized and re-encoded in the browser before it is drawn.
+- **QR Code Generator (`/qrcode`)**: 100% offline text and URL QR encoder with foreground, background, border, quiet-zone, resolution, and Reed–Solomon error correction controls, plus an optional center logo that is resized and re-encoded in the browser before it is drawn. The Decode QR Code tab reads a drag-and-drop image queue locally with a bundled QR decoder and no upload.
 
 ## Direct answers
 
@@ -30,6 +30,6 @@
 - [Text & Regex Replacer](https://tools.apidevelopers.ir/replace): Multi-rule offline find & replace for newlines, ZWNJ half-space, regex, and text cleanup.
 - [UUID Generator & Inspector](https://tools.apidevelopers.ir/uuid): Generate RFC 9562 UUID v1, v3, v4, v5, v6, and v7 offline with bulk export and timestamp inspection.
 - [AI Image Analyzer](https://tools.apidevelopers.ir/ai-image-analyzer): Estimate AI-generated image probability offline using C2PA/EXIF metadata and pixel forensics.
-- [QR Code Generator](https://tools.apidevelopers.ir/qrcode): Encode text into a customizable QR code offline, with an optional compressed center logo.
+- [QR Code Generator](https://tools.apidevelopers.ir/qrcode): Create a customizable QR code offline, or decode a queue of QR images locally.
 - [XML Sitemap](https://tools.apidevelopers.ir/sitemap.xml): Full list of indexed pages.
 - [Source repository](https://github.com/emadtoranji/free-tools): Browse the open-source codebase.

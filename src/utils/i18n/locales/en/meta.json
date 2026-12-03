@@ -1,8 +1,8 @@
 {
-  "title": "Universal Convertor - Free Client-Side Image, Document, PDF and Date Converter",
+  "title": "Free Tools - Client-Side Image, Document, PDF, Date, Color & Crypto Utilities",
   "description": "Free private converter for images, documents, PDF, and calendars. Files and dates stay in the browser and nothing is uploaded.",
   "keywords": [
-    "universal convertor",
+    "free tools",
     "free image converter",
     "client-side converter",
     "data converter",
@@ -21,23 +21,23 @@
     "ico generator",
     "offline file converter"
   ],
-  "applicationName": "Universal Convertor",
+  "applicationName": "Free Tools",
   "openGraph": {
-    "title": "Universal Convertor - 100% Free Client-Side Converter",
+    "title": "Free Tools - 100% Free Client-Side Utilities",
     "description": "Transform images and tabular data directly in your browser. 100% free, private, and secure with zero cloud uploads.",
     "type": "website",
-    "siteName": "Universal Convertor",
+    "siteName": "Free Tools",
     "locale": "en_US"
   },
   "twitter": {
     "card": "summary_large_image",
-    "title": "Universal Convertor - 100% Free Converter",
+    "title": "Free Tools - 100% Free Client-Side Utilities",
     "description": "100% Free, private, client-side batch converter for images and structured data with zero uploads."
   },
   "schema": {
     "context": "https://schema.org",
     "type": "WebApplication",
-    "name": "Universal Convertor",
+    "name": "Free Tools",
     "description": "100% Free, client-side universal file converter for images and tabular data running entirely within browser memory with zero server uploads.",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Any",

@@ -1,5 +1,5 @@
 {
-    "title": "Universal Color Converter",
+    "title": "Free Color Converter",
     "subtitle": "Instant bidirectional conversion across HEX, RGB, RGBA, HSL, and CMYK with live preview and WCAG contrast.",
     "randomButton": "Random",
     "resetButton": "Reset",
@@ -80,7 +80,7 @@
             "Real-Time 5-Way Color Sync",
             "WCAG 2.1 Contrast & Live Preview"
         ],
-        "heroTitle": "Universal Color Converter",
+        "heroTitle": "Free Color Converter",
         "heroTitleAccent": "Free & Client-Side",
         "heroSubtitle": "Convert colors instantaneously between HEX, RGB, RGBA, HSL, and CMYK with real-time visual preview, alpha transparency support, and WCAG contrast checking. Every calculation runs locally inside your browser with zero tracking."
     },

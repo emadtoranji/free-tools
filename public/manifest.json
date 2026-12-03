@@ -1,6 +1,6 @@
 {
-    "name": "Universal Convertor",
-    "short_name": "Universal Convertor",
+    "name": "Free Tools",
+    "short_name": "Free Tools",
     "description": "Free client-side converter for images, documents, PDF, and Solar Hijri, Gregorian, and Lunar Hijri dates.",
     "start_url": "/",
     "display": "standalone",

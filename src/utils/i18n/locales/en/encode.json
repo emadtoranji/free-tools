@@ -1,5 +1,5 @@
 {
-    "title": "Universal Encoder, Decoder & Hash Generator",
+    "title": "Free Encoder, Decoder & Hash Generator",
     "subtitle": "Encode, auto-detect & decode Base64, URL, Hex, Binary, Base32, HTML, Unicode, JWT, and generate MD5/SHA hashes offline.",
     "sourceTabs": {
         "encode": "Encode",
@@ -90,7 +90,7 @@
             "Auto-Detect Decode & Hash Recognition",
             "Zero-Upload File Hashing & Base64"
         ],
-        "heroTitle": "Universal Encode, Decode & Hash",
+        "heroTitle": "Free Encode, Decode & Hash",
         "heroTitleAccent": "Free & Client-Side",
         "heroSubtitle": "Encode, decode, and hash text or files directly inside your browser using native Web Crypto APIs and deterministic TypeScript engines. Auto-detect Base64, URL, Hex, Binary, JWT, or identify non-reversible MD5/SHA hashes with zero server uploads."
     },

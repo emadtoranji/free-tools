@@ -8,8 +8,8 @@
   "items": [
     {
       "id": "free-pricing",
-      "question": "Is Universal Convertor really 100% free with no conversion limits?",
-      "answer": "Yes, Universal Convertor is completely free with no file size limits, daily caps, subscriptions, or hidden paywalls. Because all decoding, resizing, compression, and encoding run entirely within your device browser using native hardware acceleration and Web Workers, there are no cloud server costs or storage bills for us to pass on to you."
+      "question": "Is Free Tools really 100% free with no conversion limits?",
+      "answer": "Yes, Free Tools is completely free with no file size limits, daily caps, subscriptions, or hidden paywalls. Because all decoding, resizing, compression, and encoding run entirely within your device browser using native hardware acceleration and Web Workers, there are no cloud server costs or storage bills for us to pass on to you."
     },
     {
       "id": "compression-size-reduction",
@@ -24,7 +24,7 @@
     {
       "id": "supported-formats",
       "question": "Which image and document formats are supported?",
-      "answer": "Universal Convertor supports high-fidelity conversions for standard images and document files. You can convert PNG, JPG, JPEG, JFIF, WebP, AVIF, HEIC/HEIF (in browsers with native decoding support), SVG, BMP, ICO, TIFF, PSD, and GIF images, as well as Markdown (.md), HTML, Plain Text (.txt), XML, CSV, TSV, and JSON documents and data."
+      "answer": "Free Tools supports high-fidelity conversions for standard images and document files. You can convert PNG, JPG, JPEG, JFIF, WebP, AVIF, HEIC/HEIF (in browsers with native decoding support), SVG, BMP, ICO, TIFF, PSD, and GIF images, as well as Markdown (.md), HTML, Plain Text (.txt), XML, CSV, TSV, and JSON documents and data."
     },
     {
       "id": "unsupported-formats-policy",
@@ -33,7 +33,7 @@
     },
     {
       "id": "offline-usage",
-      "question": "Can I use Universal Convertor offline without an internet connection?",
+      "question": "Can I use Free Tools offline without an internet connection?",
       "answer": "Yes, once the web application is loaded in your browser, all conversion tools work fully offline without an active internet connection. The Web Workers, OffscreenCanvas, and local algorithms run in your local browser sandbox independently of network availability."
     },
     {

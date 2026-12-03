@@ -1,6 +1,6 @@
 # Security policy
 
-Universal Convertor is a static site. Files you convert and dates you enter stay in your browser. The app has no accounts and does not store uploaded files on a server.
+Free Tools is a static site. Files you convert and dates you enter stay in your browser. The app has no accounts and does not store uploaded files on a server.
 
 ## Reporting a vulnerability
 

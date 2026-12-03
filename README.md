@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="public/images/logo/logo.webp" alt="Universal Convertor Logo" width="84" height="84" />
+<img src="public/images/logo/logo.webp" alt="Free Tools Logo" width="84" height="84" />
 
-# Universal Convertor
+# Free Tools
 
 **100% Free, Client-Side Suite for Files, Images, PDFs, Dates, Colors & Cryptography.**  
 Everything executes locally in your browser memory — **zero server uploads, zero tracking, complete offline capability.**

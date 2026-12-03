@@ -1,5 +1,5 @@
 {
-    "title": "Universal Date & Calendar Converter",
+    "title": "Free Date & Calendar Converter",
     "subtitle": "Instant three-way synchronization across Solar Hijri, Gregorian, and Lunar Hijri calendars.",
     "todayButton": "Today",
     "labels": {
@@ -76,7 +76,7 @@
             "3-Way Instant Calendar Sync",
             "Astronomical Precision Leap Rules"
         ],
-        "heroTitle": "Universal Date Converter",
+        "heroTitle": "Free Date Converter",
         "heroTitleAccent": "Free & Client-Side",
         "heroSubtitle": "Convert dates instantaneously between Solar Hijri (Jalali), Gregorian, and Lunar Hijri calendars with 100% mathematical precision. All calculations execute locally inside your browser memory with zero tracking, zero server queries, and complete offline capability.",
         "cards": [

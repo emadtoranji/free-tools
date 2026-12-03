@@ -12,7 +12,7 @@ Everything executes locally in your browser memory — **zero server uploads, ze
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_v4-38BDF8?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Privacy: no uploads](https://img.shields.io/badge/Privacy-Zero_Uploads-10b981.svg?style=for-the-badge)](https://github.com/emadtoranji/universal-convertor)
+[![Privacy: no uploads](https://img.shields.io/badge/Privacy-Zero_Uploads-10b981.svg?style=for-the-badge)](https://github.com/emadtoranji/free-tools)
 
 [Files & Images](https://utils.apidevelopers.ir/) ·
 [Date Converter](https://utils.apidevelopers.ir/date) ·
@@ -66,8 +66,8 @@ Everything executes locally in your browser memory — **zero server uploads, ze
 Requirements: **Node.js 24+** and **npm**.
 
 ```bash
-git clone https://github.com/emadtoranji/universal-convertor.git
-cd universal-convertor
+git clone https://github.com/emadtoranji/free-tools.git
+cd free-tools
 npm install
 npm run dev
 ```

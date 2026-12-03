@@ -11,7 +11,7 @@ All other rules in `.agents/rules/` (`security.md`, `seo.md`, `performance.md`, 
 ---
 
 ## 1. Project Identity & Architecture
-**Universal Convertor** is a high-performance, 100% client-side, zero-upload universal image and document converter web application.
+**Free Tools** is a high-performance, 100% client-side, zero-upload universal image and document converter web application.
 - **Framework & Runtime:** React 19 + TypeScript 5.x/7.x (Strict Mode) + Next.js 15+ App Router (Google AI Studio development & preview) + Vite 6+ build target for Cloudflare Workers Static Assets.
 - **Edge & Cloud Deployment:** Cloudflare Workers Static Assets (`wrangler.json`, `src/worker-edge.ts`) + Google AI Studio containerized preview.
 - **Local Conversion Engine:** 

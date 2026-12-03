@@ -88,7 +88,7 @@ const workerEdgeHandler = {
     );
     headers.set(
       'Content-Security-Policy',
-      "default-src 'self'; script-src 'self' 'sha256-Zacu7kAZv4D0BiAI2HkmRKLAqsVFhXM3Cr7RwMcPRh8=' 'sha256-BujahvrTXgUvW1t0QPLTEORzB4c59d19a2x0xKNjAxE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'; trusted-types universal-convertor-worker; require-trusted-types-for 'script';"
+      "default-src 'self'; script-src 'self' 'sha256-Zacu7kAZv4D0BiAI2HkmRKLAqsVFhXM3Cr7RwMcPRh8=' 'sha256-BujahvrTXgUvW1t0QPLTEORzB4c59d19a2x0xKNjAxE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'; trusted-types free-tools-worker; require-trusted-types-for 'script';"
     );
 
     return new Response(response.body, {

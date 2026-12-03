@@ -4,7 +4,7 @@ Free Tools is a static site. Files you convert and dates you enter stay in your 
 
 ## Reporting a vulnerability
 
-Please report privately through [GitHub Security Advisories](https://github.com/emadtoranji/universal-convertor/security/advisories/new).
+Please report privately through [GitHub Security Advisories](https://github.com/emadtoranji/free-tools/security/advisories/new).
 
 Include what you did, what you expected, and the browser you used. Give the project a reasonable time to respond before you publish details.
 

@@ -8,7 +8,7 @@ describe('zipArchiver - Unit Test Suite', () => {
   it('creates a valid ZIP archive containing multiple files', async () => {
     const file1: ArchiveFileEntry = {
       fileName: 'first.txt',
-      buffer: new TextEncoder().encode('Hello Universal Convertor').buffer,
+      buffer: new TextEncoder().encode('Hello Free Tools').buffer,
     };
     const file2: ArchiveFileEntry = {
       fileName: 'second.json',
@@ -26,7 +26,7 @@ describe('zipArchiver - Unit Test Suite', () => {
     assert.ok(unzipped['second.json'] !== undefined);
 
     const firstContent = new TextDecoder().decode(unzipped['first.txt']);
-    assert.equal(firstContent, 'Hello Universal Convertor');
+    assert.equal(firstContent, 'Hello Free Tools');
   });
 
   it('deduplicates duplicate file names with index suffixes', async () => {

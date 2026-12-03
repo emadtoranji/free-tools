@@ -51,7 +51,7 @@ const HeaderComponent: React.FC<HeaderProps> = ({
                     </a>
 
                     <a
-                        href='https://github.com/emadtoranji/universal-convertor'
+                        href='https://github.com/emadtoranji/free-tools'
                         target='_blank'
                         rel='noopener noreferrer'
                         aria-label={t.header.github.ariaLabel}

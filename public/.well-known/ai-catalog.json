@@ -1,7 +1,7 @@
 {
   "specVersion": "1.0",
   "host": {
-    "displayName": "Universal Convertor",
+    "displayName": "Free Tools",
     "identifier": "did:web:utils.apidevelopers.ir",
     "documentationUrl": "https://utils.apidevelopers.ir/"
   },

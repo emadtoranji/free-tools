@@ -143,7 +143,7 @@ describe('validateMagicBytes - Unit Test Suite', () => {
     assert.equal(svgResult.isValid, true);
     if (svgResult.isValid) assert.equal(svgResult.format, 'svg');
 
-    const jsonBytes = stringToArrayBuffer('{"name": "universal-convertor"}');
+    const jsonBytes = stringToArrayBuffer('{"name": "free-tools"}');
     const jsonResult = validateMagicBytes(jsonBytes, 'data.json');
     assert.equal(jsonResult.isValid, true);
     if (jsonResult.isValid) assert.equal(jsonResult.format, 'json');

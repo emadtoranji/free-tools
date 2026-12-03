@@ -127,7 +127,7 @@ const FooterComponent: React.FC<FooterProps> = ({
 
                     <div className='flex flex-wrap items-center gap-4 text-[11px] font-medium'>
                         <a
-                            href='https://github.com/emadtoranji/universal-convertor'
+                            href='https://github.com/emadtoranji/free-tools'
                             target='_blank'
                             rel='noopener noreferrer'
                             className='inline-flex items-center gap-1 transition-colors hover:text-zinc-900 dark:hover:text-zinc-100'

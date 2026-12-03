@@ -1,6 +1,6 @@
 {
     "$schema": "node_modules/wrangler/config-schema.json",
-    "name": "universal-convertor",
+    "name": "free-tools",
     "main": "src/worker-edge.ts",
     "compatibility_date": "2026-11-02",
     "compatibility_flags": ["nodejs_compat"],

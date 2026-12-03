@@ -87,11 +87,11 @@ export function EncodePage(): React.ReactElement {
         () => getOrInitEffectiveTheme() === 'dark',
     );
     const [activeTab, setActiveTab] = useState<WorkspaceTab>('encode');
-    const [textInput, setTextInput] = useState<string>('Universal Convertor');
+    const [textInput, setTextInput] = useState<string>('Free Tools');
     const [textHashes, setTextHashes] = useState<HashBundle>(EMPTY_HASHES);
 
     const [saltInput, setSaltInput] = useState<string>(
-        'universal-convertor-salt',
+        'free-tools-salt',
     );
     const [roundsInput, setRoundsInput] = useState<number>(
         DEFAULT_CRYPTO_ROUNDS,

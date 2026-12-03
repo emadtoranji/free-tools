@@ -5,8 +5,8 @@ Thanks for taking a look. This app converts files and dates in the browser. Pull
 ## Set up
 
 ```bash
-git clone https://github.com/emadtoranji/universal-convertor.git
-cd universal-convertor
+git clone https://github.com/emadtoranji/free-tools.git
+cd free-tools
 npm install
 npm run dev
 ```

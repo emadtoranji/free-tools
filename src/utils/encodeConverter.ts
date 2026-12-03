@@ -977,7 +977,7 @@ async function deriveAesKey(
     salt: string,
     rounds: number = DEFAULT_CRYPTO_ROUNDS,
 ): Promise<CryptoKey> {
-    const rawPass = textEncoder.encode(salt || 'universal-convertor-default');
+    const rawPass = textEncoder.encode(salt || 'free-tools-default');
     const passCopy = new Uint8Array(rawPass.byteLength);
     passCopy.set(rawPass);
 

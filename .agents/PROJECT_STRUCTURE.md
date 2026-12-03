@@ -1,4 +1,4 @@
-# Universal Convertor — Project Structure Index
+# Free Tools — Project Structure Index
 
 Use this file as the primary search index before running directory scans or grep queries.
 

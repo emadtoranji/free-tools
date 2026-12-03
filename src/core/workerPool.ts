@@ -43,7 +43,7 @@ const getTrustedWorkerUrl = (url: URL): string | URL => {
   const trustedTypes = window.trustedTypes;
   if (!trustedTypes) return url;
 
-  trustedWorkerPolicy ??= trustedTypes.createPolicy('universal-convertor-worker', {
+  trustedWorkerPolicy ??= trustedTypes.createPolicy('free-tools-worker', {
     createScriptURL: (value) => {
       const parsedUrl = new URL(value, window.location.href);
       if (parsedUrl.origin !== window.location.origin) {

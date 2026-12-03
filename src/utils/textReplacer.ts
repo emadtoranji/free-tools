@@ -115,7 +115,7 @@ export const SPECIAL_TOKENS: readonly SpecialToken[] = [
   },
   {
     id: 'zwnj',
-    label: 'ZWNJ (نیم‌فاصله)',
+    label: 'ZWNJ (Half-Space)',
     token: '\u200C',
     escapeSeq: '\\u200C',
     description: 'Zero-width non-joiner (U+200C)',

@@ -14,10 +14,10 @@ Everything executes locally in your browser memory — **zero server uploads, ze
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_v4-38BDF8?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Privacy: no uploads](https://img.shields.io/badge/Privacy-Zero_Uploads-10b981.svg?style=for-the-badge)](https://github.com/emadtoranji/universal-convertor)
 
-[Files & Images](https://convertor.apidevelopers.ir/) ·
-[Date Converter](https://convertor.apidevelopers.ir/date) ·
-[Color Converter](https://convertor.apidevelopers.ir/color) ·
-[Encode & Crypto](https://convertor.apidevelopers.ir/encode) ·
+[Files & Images](https://utils.apidevelopers.ir/) ·
+[Date Converter](https://utils.apidevelopers.ir/date) ·
+[Color Converter](https://utils.apidevelopers.ir/color) ·
+[Encode & Crypto](https://utils.apidevelopers.ir/encode) ·
 [Quick Start](#quick-start) ·
 [Formats](#supported-formats)
 

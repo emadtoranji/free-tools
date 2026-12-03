@@ -42,6 +42,12 @@
       "description": "Generate RFC 9562 UUID v1, v3, v4, v5, v6, and v7 offline with bulk export and inspection."
     },
     {
+      "id": "qrcode",
+      "href": "/qrcode",
+      "title": "QR Code Generator",
+      "description": "Offline text-to-QR with colors, quiet zone, border, resolution, error correction, and a compressed center logo."
+    },
+    {
       "id": "ai-image-analyzer",
       "href": "/ai-image-analyzer",
       "title": "AI Image Analyzer",

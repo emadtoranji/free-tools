@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <style>#root > main { display: none; }</style>
+    <noscript><style>#root > main { display: block; }</style></noscript>
+    <script>
+      (function() {
+        try {
+          var match = document.cookie.match(/(?:^|;\s*)theme=([^;]*)/);
+          var theme = match ? decodeURIComponent(match[1]).trim().toLowerCase() : null;
+          if (theme !== 'dark' && theme !== 'light') {
+            var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            theme = prefersDark ? 'dark' : 'light';
+            document.cookie = 'theme=' + encodeURIComponent(theme) + '; path=/; max-age=31536000; SameSite=Lax';
+          }
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+    <title>QR Code Generator - Free Tools</title>
+    <meta name="description" content="Create a QR code from text or a URL offline. Customize colors, quiet zone, border, resolution, and error correction, and place a compressed logo in the center." />
+    <meta name="keywords" content="qr code generator, offline qr code, qr code with logo, custom qr code colors, qr error correction, free qr generator" />
+    <link rel="canonical" href="https://tools.apidevelopers.ir/qrcode" />
+    <meta name="robots" content="index, follow" />
+    <meta name="application-name" content="Free Tools" />
+    <meta name="apple-mobile-web-app-title" content="Free Tools" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#06b6d4" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="describedby" href="/llms.txt" />
+    <link rel="icon" type="image/webp" href="/images/logo/logo.webp" />
+    <link rel="apple-touch-icon" href="/images/logo/logo.webp" />
+    <meta property="og:title" content="QR Code Generator - Free Tools" />
+    <meta property="og:description" content="100% client-side QR code generator with custom colors, margin, border, resolution, error correction, and a compressed center logo." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tools.apidevelopers.ir/qrcode" />
+    <meta property="og:site_name" content="Free Tools" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://tools.apidevelopers.ir/images/logo/logo.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="QR Code Generator - Free Tools" />
+    <meta name="twitter:description" content="Free offline QR code generator with colors, quiet zone, border, resolution, error correction, and a center logo." />
+    <meta name="twitter:image" content="https://tools.apidevelopers.ir/images/logo/logo.webp" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Free QR Code Generator",
+            "url": "https://tools.apidevelopers.ir/qrcode",
+            "image": "https://tools.apidevelopers.ir/images/logo/logo.webp",
+            "inLanguage": "en",
+            "operatingSystem": "Any",
+            "applicationCategory": "UtilitiesApplication",
+            "isPartOf": { "@type": "WebApplication", "name": "Free Tools", "url": "https://tools.apidevelopers.ir/" },
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "description": "Free offline QR code generator for text and URLs with customizable colors, quiet zone, border, resolution, error correction, and a compressed center logo."
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does this QR generator upload my text or logo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Encoding, color rendering, logo resize, and file export all run in your browser. Nothing is sent to a server."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Will a center logo still scan?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use error correction H (about 30% recovery) and keep the logo inside the size cap. The plate covers modules, and the remaining correction data reconstructs them."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased selection:bg-cyan-500/20 selection:text-cyan-600 dark:selection:text-cyan-300 min-h-screen transition-colors duration-200">
+    <div id="root">
+      <main>
+        <h1>QR Code Generator</h1>
+        <p>Free Tools encodes text and URLs into a QR code offline in your browser, with customizable colors, quiet zone, border, resolution, error correction, and an optional compressed center logo.</p>
+      </main>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

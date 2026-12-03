@@ -20,6 +20,12 @@
       "description": "Synchronizes Solar Hijri, Gregorian, and Lunar Hijri dates in the browser.",
       "privacy": "Date calculations stay on the device and are not sent to a server.",
       "calendars": ["solar-hijri", "gregorian", "lunar-hijri"]
+    },
+    {
+      "name": "QR code generator",
+      "url": "https://tools.apidevelopers.ir/qrcode",
+      "description": "Encodes text into a QR code in the browser, with color, margin, border, resolution, error correction, and an optional compressed center logo.",
+      "privacy": "Text and logo pixels stay on the device and are not uploaded."
     }
   ]
 }

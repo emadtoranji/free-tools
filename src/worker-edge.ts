@@ -42,6 +42,8 @@ const ALLOWED_EXACT_PATHS = new Set([
   '/uuid/',
   '/ai-image-analyzer',
   '/ai-image-analyzer/',
+  '/qrcode',
+  '/qrcode/',
   '/robots.txt',
   '/sitemap.xml',
   '/llms.txt',
@@ -83,6 +85,10 @@ const workerEdgeHandler = {
     } else if (url.pathname === '/ai-image-analyzer' || url.pathname === '/ai-image-analyzer/') {
       const assetUrl = new URL(request.url);
       assetUrl.pathname = '/ai-image-analyzer.html';
+      assetRequest = new Request(assetUrl.toString(), request);
+    } else if (url.pathname === '/qrcode' || url.pathname === '/qrcode/') {
+      const assetUrl = new URL(request.url);
+      assetUrl.pathname = '/qrcode.html';
       assetRequest = new Request(assetUrl.toString(), request);
     }
 

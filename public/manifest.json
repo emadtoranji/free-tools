@@ -1,7 +1,7 @@
 {
     "name": "Free Tools",
     "short_name": "Free Tools",
-    "description": "Free client-side browser utilities for images, documents, PDF, dates, colors, encoding, and text replacement.",
+    "description": "Free client-side browser utilities for images, documents, PDF, dates, colors, encoding, text replacement, and QR codes.",
     "start_url": "/",
     "display": "standalone",
     "background_color": "#09090b",

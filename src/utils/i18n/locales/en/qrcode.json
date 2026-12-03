@@ -1,0 +1,119 @@
+{
+  "title": "QR Code Generator",
+  "subtitle": "Turn any text or URL into a QR code entirely in your browser. Colors, quiet zone, border, resolution, error correction, and an optional center logo are rendered locally with no upload.",
+  "workspace": {
+    "textLabel": "Text or URL",
+    "textPlaceholder": "Paste a URL, Wi-Fi string, or any text…",
+    "stats": "QR version {version} · {modules}×{modules} modules · {pixels}px · {bytes} text bytes",
+    "empty": "Enter text to generate a QR code.",
+    "capacity": "This text is too long for a QR code at the selected error correction level. Shorten it or switch to a lower level.",
+    "failed": "Could not build a QR code from this text.",
+    "colorsTitle": "Colors",
+    "foreground": "Foreground",
+    "background": "Background",
+    "borderColor": "Border color",
+    "transparent": "Transparent background",
+    "transparentHint": "Quiet zone becomes transparent. Place the code on a contrasting background so scanners can still read it.",
+    "geometryTitle": "Size & margin",
+    "margin": "Quiet zone",
+    "marginValue": "{count} modules",
+    "border": "Border",
+    "borderValue": "{count}px",
+    "resolution": "Resolution",
+    "resolutionValue": "{count}px target",
+    "actualSize": "Output {count}px",
+    "accuracyTitle": "Error correction",
+    "levels": {
+      "L": "L · 7%",
+      "M": "M · 15%",
+      "Q": "Q · 25%",
+      "H": "H · 30%"
+    },
+    "accuracyHint": "Higher correction survives dirt and logos. H is the right choice when a center image covers part of the code.",
+    "logoTitle": "Center logo",
+    "logoHint": "The logo is resized and re-encoded in the browser before it is drawn, so the QR file stays small. A light plate keeps the mark readable.",
+    "logoBusy": "Compressing logo…",
+    "logoDrop": "Drag a logo here, or click to browse",
+    "logoDropActive": "Release to add the logo",
+    "logoPick": "Choose image",
+    "logoReplace": "Replace image",
+    "logoType": "Drop a PNG, JPEG, WebP, GIF, BMP, or AVIF image.",
+    "logoRemove": "Remove",
+    "logoScale": "Logo size",
+    "logoScaleValue": "{count}%",
+    "logoPadding": "Plate padding",
+    "logoRadius": "Corner radius",
+    "logoRadiusValue": "{count}%",
+    "logoBackdrop": "Plate color",
+    "logoMaxEdge": "Logo max edge",
+    "logoQuality": "Logo compression",
+    "logoBytes": "{original} → {compressed} ({width}×{height})",
+    "logoError": "This file could not be decoded as an image.",
+    "logoTooBig": "Logo files must be 8 MB or smaller.",
+    "logoLevelNote": "Logo size is capped at {count}% for level {level} so the code can still be scanned.",
+    "exportTitle": "Export",
+    "format": "Format",
+    "png": "PNG",
+    "webp": "WebP",
+    "svg": "SVG",
+    "exportQuality": "WebP quality",
+    "exportQualityValue": "{count}%",
+    "fileSize": "File size {size}",
+    "fileSizePending": "Measuring file size…",
+    "download": "Download",
+    "copy": "Copy image",
+    "copied": "Copied",
+    "copyFailed": "Clipboard image copy is not available in this browser.",
+    "lowContrast": "Foreground and background are the same color, so the code will not scan."
+  },
+  "overview": {
+    "badge": "100% Free Offline QR Code Generator",
+    "badgePhrases": [
+      "100% Private & Zero Server Uploads",
+      "Colors, margin, border & error correction",
+      "Compressed center logo, still scannable"
+    ],
+    "heroTitle": "Free QR Code Generator",
+    "heroTitleAccent": "Offline & Customizable",
+    "heroSubtitle": "Encode text and links into a QR symbol in browser memory. Tune colors, quiet zone, border, pixel size, and Reed–Solomon error correction, then drop a resized logo in the center without sending the image anywhere."
+  },
+  "cards": [
+    {
+      "id": "privacy",
+      "title": "Rendered on your device",
+      "description": "Text and logo pixels never leave the browser. The symbol is built with a local QR encoder and drawn on a canvas."
+    },
+    {
+      "id": "control",
+      "title": "Full symbol control",
+      "description": "Set foreground, background, border, quiet-zone modules, output resolution, and error correction from 7% (L) through 30% (H)."
+    },
+    {
+      "id": "logo",
+      "title": "Small center logo",
+      "description": "An optional image is scaled down and compressed to WebP or JPEG before it is placed on a plate, keeping the downloaded QR file compact."
+    }
+  ],
+  "faq": {
+    "badge": "FAQ",
+    "title": "Frequently Asked Questions",
+    "subtitle": "How offline QR rendering, error correction, and center logos work.",
+    "items": [
+      {
+        "id": "offline",
+        "question": "Does this QR generator upload my text or logo?",
+        "answer": "No. Encoding, color rendering, logo resize, and file export all run in your browser. Nothing is sent to a server."
+      },
+      {
+        "id": "logo-scan",
+        "question": "Will a center logo still scan?",
+        "answer": "Use error correction H (about 30% recovery) and keep the logo inside the size cap. The plate covers modules, and the remaining correction data reconstructs them."
+      },
+      {
+        "id": "size",
+        "question": "Why is the logo compressed?",
+        "answer": "The original photo is decoded locally, scaled to the max-edge setting, and re-encoded as WebP or JPEG. Only that smaller bitmap is embedded, so PNG, WebP, and SVG exports stay light."
+      }
+    ]
+  }
+}

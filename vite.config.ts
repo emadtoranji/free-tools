@@ -22,6 +22,8 @@ function rewriteRouteRequest(
     req.url = `/uuid.html${query}`;
   } else if (path === '/ai-image-analyzer' || path === '/ai-image-analyzer/') {
     req.url = `/ai-image-analyzer.html${query}`;
+  } else if (path === '/qrcode' || path === '/qrcode/') {
+    req.url = `/qrcode.html${query}`;
   }
   next();
 }
@@ -63,6 +65,7 @@ export default defineConfig({
         replace: fileURLToPath(new URL('./replace.html', import.meta.url)),
         uuid: fileURLToPath(new URL('./uuid.html', import.meta.url)),
         aiImageAnalyzer: fileURLToPath(new URL('./ai-image-analyzer.html', import.meta.url)),
+        qrcode: fileURLToPath(new URL('./qrcode.html', import.meta.url)),
       },
     },
   },

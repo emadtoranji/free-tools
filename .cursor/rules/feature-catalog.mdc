@@ -1,0 +1,29 @@
+---
+description: Keep README, llms.txt, sitemap, and the other public catalogs aligned when a tool or capability is added
+alwaysApply: true
+---
+
+# Public capability catalogs
+
+A new or changed public tool is not done until the catalogs name it. Follow `.agents/rules/catalog.md`.
+
+Every change bumps the app version in `package.json` and `package-lock.json` before the work is finished. `minor` for a new tool or capability, `patch` for docs, fixes, refactors, and chores, `major` for a breaking change. See `.agents/rules/git.md`.
+
+For a new route, update all of these in the same change:
+
+- `README.md` (links, Core Tools, capability table, local routes)
+- `public/llms.txt` (summary, Tools, Resources)
+- `public/sitemap.xml`
+- `public/.well-known/ai-catalog.json`
+- `public/manifest.json`
+- `src/utils/i18n/locales/en/footer.json`
+- `src/utils/i18n/locales/en/meta.json` and `index.html` feature list
+- `metadata.json` and `CONTRIBUTING.md`
+- `src/RootRouter.tsx`, `vite.config.ts`, `src/worker-edge.ts`, and the route `*.html`
+
+For a new ability on an existing route, update the README, `llms.txt`, AI catalog, route HTML description, and that page's locale copy. Do not add a sitemap row unless the URL is new.
+
+```markdown
+❌ Ship `/qrcode` and mention it only in the page component.
+✅ Add `/qrcode` to README, llms.txt, sitemap.xml, ai-catalog.json, footer.json, and the home feature list in the same change.
+```

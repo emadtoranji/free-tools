@@ -1,6 +1,6 @@
 {
-  "title": "Free Tools - Client-Side Image, Document, PDF, Date, Color & Crypto Utilities",
-  "description": "Free private converter for images, documents, PDF, and calendars. Files and dates stay in the browser and nothing is uploaded.",
+  "title": "Free Tools - Client-Side Image, PDF, Date, Color, Crypto, Text, UUID & QR Utilities",
+  "description": "Free private browser tools for images, PDF, dates, colors, encoding, text replace, UUIDs, QR codes, and AI-image checks. Nothing is uploaded.",
   "keywords": [
     "free tools",
     "free image converter",
@@ -19,12 +19,17 @@
     "images to pdf",
     "merge pdf",
     "ico generator",
-    "offline file converter"
+    "offline file converter",
+    "text replacer",
+    "uuid generator",
+    "qr code generator",
+    "qr decoder",
+    "ai image analyzer"
   ],
   "applicationName": "Free Tools",
   "openGraph": {
     "title": "Free Tools - 100% Free Client-Side Utilities",
-    "description": "Transform images and tabular data directly in your browser. 100% free, private, and secure with zero cloud uploads.",
+    "description": "Convert files, dates, and colors, encode text, replace text, generate UUIDs, and create or decode QR codes in the browser. Nothing is uploaded.",
     "type": "website",
     "siteName": "Free Tools",
     "locale": "en_US"
@@ -32,13 +37,13 @@
   "twitter": {
     "card": "summary_large_image",
     "title": "Free Tools - 100% Free Client-Side Utilities",
-    "description": "100% Free, private, client-side batch converter for images and structured data with zero uploads."
+    "description": "Private browser tools for images, PDF, dates, colors, encoding, text, UUIDs, QR codes, and AI-image checks."
   },
   "schema": {
     "context": "https://schema.org",
     "type": "WebApplication",
     "name": "Free Tools",
-    "description": "100% Free, client-side universal file converter for images and tabular data running entirely within browser memory with zero server uploads.",
+    "description": "Free client-side utilities for images, documents, PDF, calendars, colors, encoding, text replacement, UUIDs, QR codes, and AI-image forensics. Processing stays in the browser.",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Any",
     "browserRequirements": "Requires a modern web browser supporting Web Workers and OffscreenCanvas",
@@ -55,7 +60,13 @@
       "Lossless & High-Efficiency WebP/AVIF Encoding",
       "RFC-4180 CSV/TSV/JSON Serialization",
       "Instant Client-Side Multi-Page PDF Generation",
-      "Multi-Threaded In-Memory ZIP Packaging"
+      "Multi-Threaded In-Memory ZIP Packaging",
+      "HEX, RGB, HSL, and CMYK Conversion with WCAG Contrast",
+      "Offline Encoding, Hashing, and AES-256-GCM",
+      "Multi-Rule Text and Regex Replacement",
+      "RFC 9562 UUID v1, v3, v4, v5, v6, and v7 Generation",
+      "Offline QR Creation, Center Logo, and QR Image Decoding",
+      "Offline AI-Image Forensics from C2PA, EXIF, and Pixel Noise"
     ]
   }
 }

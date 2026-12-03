@@ -73,6 +73,7 @@ Before completing ANY task that touches layout, metadata, content, or SEO:
 - [ ] Schema.org JSON-LD (`WebApplication` and `FAQPage`) present and valid
 - [ ] Single `<h1>` tag with proper heading hierarchy (`h1` -> `h2` -> `h3`)
 - [ ] `/llms.txt` maintained and synchronized with current capabilities
+- [ ] `README.md`, `public/sitemap.xml`, `public/manifest.json`, `public/.well-known/ai-catalog.json`, and `src/utils/i18n/locales/en/footer.json` list the same public tools — see `catalog.md`
 - [ ] Direct-answer format applied to all Q&A / FAQ items
 - [ ] OpenGraph and Twitter card meta tags present
 - [ ] `npm run typecheck` passes with zero errors

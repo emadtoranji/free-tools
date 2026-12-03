@@ -9,15 +9,21 @@ Use this file as the primary search index before running directory scans or grep
 - `package.json`: NPM package metadata, scripts (`dev`, `build`, `start`, `typecheck`, `lint`), and dependencies.
 - `tsconfig.json`: TypeScript 5.x/7.x strict compiler configuration.
 - `metadata.json`: AI Studio application metadata and capabilities.
-- `index.html`: Vite SPA HTML entrypoint.
-- `vite.config.ts`: Vite 6 build configuration for Cloudflare Workers Static Assets.
+- `index.html`: Vite SPA HTML entrypoint for `/`.
+- `date.html`, `color.html`, `encode.html`, `replace.html`, `uuid.html`, `qrcode.html`, `ai-image-analyzer.html`: Route entry documents for the matching public tools.
+- `vite.config.ts`: Vite build configuration and multi-page route rewrites.
+- `README.md`: Public capability list. Update it in the same change as any new tool.
+- `public/llms.txt`, `public/sitemap.xml`, `public/manifest.json`, `public/.well-known/ai-catalog.json`: Public catalogs. Keep them aligned with `README.md`.
 
 ## Application Entry & Layout
 - `app/layout.tsx`: Root HTML shell, responsive viewport, metadata, Schema.org JSON-LD structured data, Dark/Light theme class.
 - `app/page.tsx`: Next.js App Router root page mounting `src/App.tsx`.
 - `app/globals.css`: Tailwind CSS v4 root stylesheet (`@import "tailwindcss";`).
 - `src/main.tsx`: Client-side React 19 mount entrypoint.
-- `src/App.tsx`: Central application workspace, top-of-page Dropzone, ConversionToolbar, FileQueueItem list, Before/After PreviewModal, SEO descriptions, feature cards, format matrix, and FAQ accordion.
+- `src/App.tsx`: File, image, and PDF workspace at `/`.
+- `src/RootRouter.tsx`: Lazy route switch for `/date`, `/color`, `/encode`, `/replace`, `/uuid`, `/qrcode`, and `/ai-image-analyzer`.
+- `src/pages/DatePage.tsx`, `ColorPage.tsx`, `EncodePage.tsx`, `ReplacePage.tsx`, `UuidPage.tsx`, `QrCodePage.tsx`, `AiImageAnalyzerPage.tsx`: One page component per public tool.
+- `src/components/qr/QrDecodeQueue.tsx`: Offline QR image queue used by `/qrcode`.
 - `src/worker-edge.ts`: Cloudflare Workers edge handler serving static assets with 30-day immutable caching headers and security policies.
 
 ## UI Components (`src/components/`)
@@ -42,6 +48,11 @@ Use this file as the primary search index before running directory scans or grep
 ## Utilities & Security (`src/utils/`)
 - `src/utils/magicBytes.ts`: Binary header signature validator inspecting the first 16-64 bytes to prevent MIME spoofing.
 - `src/utils/svgSanitizer.ts`: DOMParser-based SVG sanitizer removing scripts, event handlers, malicious URI schemes, and dangerous XML tags.
+- `src/utils/textReplacer.ts`: Offline multi-rule plain, escape-aware, and regex replacement.
+- `src/utils/uuidGenerator.ts`: RFC 9562 UUID v1–v7 generation and inspection.
+- `src/utils/qrCodeGenerator.ts`: Offline QR layout, canvas/SVG render, and logo compression.
+- `src/utils/qrDecoder.ts`: Offline QR image decoding through bundled `jsqr`.
+- `src/utils/aiImageAnalyzer.ts`: Offline C2PA, EXIF, PNG-text, and pixel forensic analysis.
 
 ## Type Definitions (`src/types/`)
 - `src/types/converter.ts`: Strict TypeScript types for input formats, output formats, queue items, worker payloads, conversion options, and format compatibility matrix.
@@ -52,6 +63,7 @@ Use this file as the primary search index before running directory scans or grep
 - `.agents/rules/core.md`: Core platform architecture, token preservation, zero code comments rule, verification loop.
 - `.agents/rules/security.md`: Zero cloud uploads, SVG sanitization, magic bytes, memory cleanup.
 - `.agents/rules/seo.md`: Technical SEO, GEO (Generative Engine Optimization), AEO (Answer Engine Optimization), Schema.org JSON-LD, `/llms.txt`.
+- `.agents/rules/catalog.md`: Required public catalogs to update whenever a tool or capability is added.
 - `.agents/rules/performance.md`: Concurrency, Web Workers, Transferables, component memoization, zero CLS.
 - `.agents/rules/cache.md`: 30-day browser & edge caching mandate (`max-age=2592000, immutable`).
 - `.agents/rules/ui.md`: UI/UX Pro Max design system, top-of-page operations mandate, responsive layout, Dark/Light theme.

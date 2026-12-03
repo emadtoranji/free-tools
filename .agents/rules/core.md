@@ -6,7 +6,7 @@ trigger: always_on
 
 ## Core Mandate — ALWAYS ON
 This rule is ALWAYS ACTIVE for every task, every file, every code change — no exceptions.
-All other rules in `.agents/rules/` (`security.md`, `seo.md`, `performance.md`, `cache.md`, `ui.md`, `components.md`, `test.md`, `git.md`) are ALWAYS ACTIVE and MUST be obeyed simultaneously.
+All other rules in `.agents/rules/` (`security.md`, `seo.md`, `catalog.md`, `performance.md`, `cache.md`, `ui.md`, `components.md`, `test.md`, `git.md`) are ALWAYS ACTIVE and MUST be obeyed simultaneously.
 
 ---
 

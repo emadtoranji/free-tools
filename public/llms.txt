@@ -1,6 +1,6 @@
 # Free Tools
 
-> Free Tools is a 100% free, private, client-side suite of browser utilities for files, images, PDFs, dates, colors, and cryptographic encodings. All processing runs locally in browser memory with zero server uploads.
+> Free Tools is a 100% free, private, client-side suite of browser utilities for files, images, PDFs, dates, colors, cryptographic encodings, text replacement, UUIDs, QR codes, and AI-image forensics. All processing runs locally in browser memory with zero server uploads.
 
 ## Tools
 

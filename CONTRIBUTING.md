@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-The file converter is at [http://localhost:3000](http://localhost:3000). The date converter is at [http://localhost:3000/date](http://localhost:3000/date).
+Local routes: [http://localhost:3000](http://localhost:3000) (files and images), [/date](http://localhost:3000/date), [/color](http://localhost:3000/color), [/encode](http://localhost:3000/encode), [/replace](http://localhost:3000/replace), [/uuid](http://localhost:3000/uuid), [/qrcode](http://localhost:3000/qrcode), and [/ai-image-analyzer](http://localhost:3000/ai-image-analyzer).
 
 ## Before you open a pull request
 

@@ -4,7 +4,7 @@
 
 # Free Tools
 
-**100% Free, Client-Side Suite for Files, Images, PDFs, Dates, Colors & Cryptography.**  
+**100% Free, Client-Side Suite for Files, Images, PDFs, Dates, Colors, Cryptography, Text, UUIDs, QR Codes & Image Forensics.**  
 Everything executes locally in your browser memory — **zero server uploads, zero tracking, complete offline capability.**
 
 [![License: Unlicense](https://img.shields.io/badge/license-Unlicense-blue.svg?style=for-the-badge)](https://unlicense.org/)
@@ -18,6 +18,10 @@ Everything executes locally in your browser memory — **zero server uploads, ze
 [Date Converter](https://tools.apidevelopers.ir/date) ·
 [Color Converter](https://tools.apidevelopers.ir/color) ·
 [Encode & Crypto](https://tools.apidevelopers.ir/encode) ·
+[Text Replacer](https://tools.apidevelopers.ir/replace) ·
+[UUID Generator](https://tools.apidevelopers.ir/uuid) ·
+[QR Code](https://tools.apidevelopers.ir/qrcode) ·
+[AI Image Analyzer](https://tools.apidevelopers.ir/ai-image-analyzer) ·
 [Quick Start](#quick-start) ·
 [Formats](#supported-formats)
 
@@ -47,6 +51,24 @@ Everything executes locally in your browser memory — **zero server uploads, ze
 - **Offline File & Text Hashing:** Compute **MD5 (Message-Digest Algorithm 5)**, **SHA-1**, **SHA-256**, **SHA-384**, **SHA-512**, and **CRC32** checksums, plus file-to-Base64 / Data URI locally.
 - **Salted Cryptography (`AES-256-GCM`):** Encrypt and decrypt text offline via `PBKDF2-SHA256` + `AES-256-GCM` with configurable **Salt** and **Rounds (`4–18`, default `12`)**, alongside live **Salted SHA-256** and **HMAC-SHA256**.
 
+### 5. Text & Regex Replacer (`/replace`)
+- **Multi-Rule Pipeline:** Chain plain-text, escape-aware (`\n`, `\r\n`, `\t`, `\u200C`), and regex replacements with flags and capture groups.
+- **Special Characters:** Insert newline, tab, Persian ZWNJ, NBSP, ZWSP, and other invisible marks, then highlight them in the live visualizer.
+- **Cleanup Presets:** Collapse spaces, drop empty lines, normalize Persian/Arabic characters, and dedupe or sort lines without leaving the browser.
+
+### 6. UUID Generator & Inspector (`/uuid`)
+- **RFC 9562 Versions:** Generate UUID v1, v3 (MD5), v4, v5 (SHA-1), v6, and v7 locally with the Web Crypto API.
+- **Bulk Export & Inspection:** Regenerate instantly, export a batch, and read version, variant, and embedded timestamps from an existing UUID.
+
+### 7. QR Code Generator & Decoder (`/qrcode`)
+- **Create:** Encode any text or URL offline. Set foreground, background, border, quiet zone, resolution, and error correction (`L` / `M` / `Q` / `H`), then export PNG, WebP, or SVG.
+- **Center Logo:** Drop or pick a logo. The image is resized and re-encoded in the browser before it is drawn, so the QR file stays small.
+- **Decode Queue:** Drop, paste, or select as many QR images as needed. Each file is decoded locally, in order, with per-item and copy-all text export.
+
+### 8. AI Image Analyzer (`/ai-image-analyzer`)
+- **Metadata Forensics:** Inspect C2PA Content Credentials, PNG text chunks from common generators, and camera EXIF markers entirely on-device.
+- **Pixel Views:** Score noise and resampling signals and show a noise residual plus a variance map. A multi-file queue accepts drag-and-drop and paste.
+
 ---
 
 ## Supported Formats
@@ -58,6 +80,10 @@ Everything executes locally in your browser memory — **zero server uploads, ze
 | **Dates** | Solar Hijri (Jalali), Gregorian, Lunar Hijri | 3-way sync + ISO 8601, Unix (s/ms), RFC 2822, Localized FA/AR, Week & JDN |
 | **Colors** | HEX, HEX8, RGB, RGBA, HSL, HSLA, CMYK, CSS strings | All 5 color models + Tailwind arbitrary class & WCAG 2.1 contrast |
 | **Encode & Crypto** | Plain text, Encoded strings, JWT, Any local file | Base64/URL/32, Hex, Binary, HTML, Unicode, ROT13, MD5, SHA-1/256/384/512, CRC32, AES-256-GCM |
+| **Text Replace** | Plain text | Multi-rule plain, escape-aware, and regex replace; ZWNJ/newline chips; cleanup presets |
+| **UUID** | None, or an existing UUID to inspect | RFC 9562 v1, v3, v4, v5, v6, v7; bulk export; timestamp inspection |
+| **QR Code** | Text, URL, or QR images (PNG, JPEG, WebP, GIF, BMP, AVIF) | Styled QR as PNG, WebP, or SVG, with optional compressed center logo; offline decode queue |
+| **AI Image Analyzer** | PNG, JPEG, WebP, AVIF, GIF, BMP | C2PA/EXIF/PNG-text inspection, noise residual, variance map, AI-likelihood verdict |
 
 ---
 
@@ -77,6 +103,10 @@ Local routes:
 - Date Converter: `http://localhost:3000/date`
 - Color Converter: `http://localhost:3000/color`
 - Encode & Crypto: `http://localhost:3000/encode`
+- Text Replacer: `http://localhost:3000/replace`
+- UUID Generator: `http://localhost:3000/uuid`
+- QR Code: `http://localhost:3000/qrcode`
+- AI Image Analyzer: `http://localhost:3000/ai-image-analyzer`
 
 Verification & Build commands:
 

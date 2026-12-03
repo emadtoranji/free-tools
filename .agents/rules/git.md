@@ -54,9 +54,11 @@ Whenever any workspace changes are made during a task:
 
 ### Step 1: Pre-Commit Hygiene, Version Bump & Verification
 
-1. **Mandatory SemVer Version Bump:** Before committing ANY workspace change,
-   increment `"version"` in `package.json` (and `package-lock.json` root/packages)
-   according to Semantic Versioning based on the change type:
+1. **Mandatory SemVer Version Bump:** Before finishing ANY workspace change,
+   increment `"version"` in `package.json` and the two `free-tools` version fields
+   in `package-lock.json` (the file root and `packages[""]`). Do not change a
+   dependency's own version just because the number matches. Apply Semantic
+   Versioning from the change type:
    - `major` (`X.0.0`): Breaking architectural or API changes.
    - `minor` (`x.Y.0`): New features, new tool pages, or significant capabilities (`feat`).
    - `patch` (`x.y.Z`): Bug fixes, UI refinements, refactors, copy/docs, tests, or chores (`fix`, `refactor`, `style`, `docs`, `test`, `chore`).

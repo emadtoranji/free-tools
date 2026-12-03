@@ -22,4 +22,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://utils.apidevelopers.ir/sitemap.xml
+Sitemap: https://tools.apidevelopers.ir/sitemap.xml

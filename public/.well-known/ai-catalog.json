@@ -2,13 +2,13 @@
   "specVersion": "1.0",
   "host": {
     "displayName": "Free Tools",
-    "identifier": "did:web:utils.apidevelopers.ir",
-    "documentationUrl": "https://utils.apidevelopers.ir/"
+    "identifier": "did:web:tools.apidevelopers.ir",
+    "documentationUrl": "https://tools.apidevelopers.ir/"
   },
   "entries": [
     {
       "name": "Image and document converter",
-      "url": "https://utils.apidevelopers.ir/",
+      "url": "https://tools.apidevelopers.ir/",
       "description": "Converts images and structured documents entirely in the browser. Files are not uploaded.",
       "privacy": "Processing stays on the device. There is no account and no server-side file storage.",
       "inputs": ["png", "jpeg", "webp", "avif", "heic", "svg", "bmp", "ico", "gif", "tiff", "psd", "json", "csv", "tsv", "md", "html", "txt", "xml"],
@@ -16,7 +16,7 @@
     },
     {
       "name": "Date converter",
-      "url": "https://utils.apidevelopers.ir/date",
+      "url": "https://tools.apidevelopers.ir/date",
       "description": "Synchronizes Solar Hijri, Gregorian, and Lunar Hijri dates in the browser.",
       "privacy": "Date calculations stay on the device and are not sent to a server.",
       "calendars": ["solar-hijri", "gregorian", "lunar-hijri"]

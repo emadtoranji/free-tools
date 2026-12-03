@@ -41,8 +41,8 @@ describe('uuidGenerator - normal inputs', () => {
     assert.equal(v3a, v3b);
     assert.equal(inspectUuid(v3a).version, 3);
 
-    const v5a = await generateUuidV5(UUID_NAMESPACES.url, 'https://utils.apidevelopers.ir');
-    const v5b = await generateUuidV5(UUID_NAMESPACES.url, 'https://utils.apidevelopers.ir');
+    const v5a = await generateUuidV5(UUID_NAMESPACES.url, 'https://tools.apidevelopers.ir');
+    const v5b = await generateUuidV5(UUID_NAMESPACES.url, 'https://tools.apidevelopers.ir');
     assert.equal(v5a, v5b);
     assert.equal(inspectUuid(v5a).version, 5);
   });

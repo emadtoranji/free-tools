@@ -22,12 +22,12 @@
 
 ## Resources
 
-- [Files, Images & PDF Converter](https://utils.apidevelopers.ir/): Batch convert images, documents, and PDFs in the browser.
-- [Date & Calendar Converter](https://utils.apidevelopers.ir/date): Synchronize Solar Hijri (Jalali), Gregorian, and Lunar Hijri dates.
-- [Color Space Converter](https://utils.apidevelopers.ir/color): Convert HEX, RGB, RGBA, HSL, and CMYK colors with live preview and WCAG contrast.
-- [Encode, Decode & Hash](https://utils.apidevelopers.ir/encode): Live Base64, URL, Hex, JWT, MD5/SHA hashing, and salted AES-256-GCM crypto.
-- [Text & Regex Replacer](https://utils.apidevelopers.ir/replace): Multi-rule offline find & replace for newlines, ZWNJ half-space, regex, and text cleanup.
-- [UUID Generator & Inspector](https://utils.apidevelopers.ir/uuid): Generate RFC 9562 UUID v1, v3, v4, v5, v6, and v7 offline with bulk export and timestamp inspection.
-- [AI Image Analyzer](https://utils.apidevelopers.ir/ai-image-analyzer): Estimate AI-generated image probability offline using C2PA/EXIF metadata and pixel forensics.
-- [XML Sitemap](https://utils.apidevelopers.ir/sitemap.xml): Full list of indexed pages.
+- [Files, Images & PDF Converter](https://tools.apidevelopers.ir/): Batch convert images, documents, and PDFs in the browser.
+- [Date & Calendar Converter](https://tools.apidevelopers.ir/date): Synchronize Solar Hijri (Jalali), Gregorian, and Lunar Hijri dates.
+- [Color Space Converter](https://tools.apidevelopers.ir/color): Convert HEX, RGB, RGBA, HSL, and CMYK colors with live preview and WCAG contrast.
+- [Encode, Decode & Hash](https://tools.apidevelopers.ir/encode): Live Base64, URL, Hex, JWT, MD5/SHA hashing, and salted AES-256-GCM crypto.
+- [Text & Regex Replacer](https://tools.apidevelopers.ir/replace): Multi-rule offline find & replace for newlines, ZWNJ half-space, regex, and text cleanup.
+- [UUID Generator & Inspector](https://tools.apidevelopers.ir/uuid): Generate RFC 9562 UUID v1, v3, v4, v5, v6, and v7 offline with bulk export and timestamp inspection.
+- [AI Image Analyzer](https://tools.apidevelopers.ir/ai-image-analyzer): Estimate AI-generated image probability offline using C2PA/EXIF metadata and pixel forensics.
+- [XML Sitemap](https://tools.apidevelopers.ir/sitemap.xml): Full list of indexed pages.
 - [Source repository](https://github.com/emadtoranji/free-tools): Browse the open-source codebase.

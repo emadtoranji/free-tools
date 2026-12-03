@@ -3,7 +3,7 @@ import React, {
   useEffect,
   useCallback,
   useRef,
-  DragEvent,
+  useMemo,
   ChangeEvent,
 } from 'react';
 import SearchCheck from 'lucide-react/icons/search-check';
@@ -15,6 +15,7 @@ import FileCheck from 'lucide-react/icons/file-check';
 import RotateCcw from 'lucide-react/icons/rotate-ccw';
 import Eye from 'lucide-react/icons/eye';
 import FileImage from 'lucide-react/icons/file-image';
+import Trash2 from 'lucide-react/icons/trash-2';
 import { Header } from '../components/layout/Header';
 import { Footer } from '../components/layout/Footer';
 import { FaqSection } from '../components/shared/FaqSection';
@@ -24,6 +25,7 @@ import {
   type AiAnalysisResult,
   type ForensicSignal,
 } from '../utils/aiImageAnalyzer';
+import { validateMagicBytes } from '../utils/magicBytes';
 import {
   applyThemeToDocument,
   getOrInitEffectiveTheme,
@@ -35,6 +37,24 @@ import { t } from '../utils/i18n';
 const copy = t.aiImageAnalyzer;
 
 type VisualMode = 'original' | 'noise' | 'variance';
+type QueueItemStatus = 'queued' | 'analyzing' | 'done' | 'invalid';
+
+interface SampledFrame {
+  rgba: Uint8ClampedArray;
+  width: number;
+  height: number;
+}
+
+interface AnalyzerQueueItem {
+  id: string;
+  file: File;
+  fileName: string;
+  status: QueueItemStatus;
+  previewUrl: string | null;
+  analysis: AiAnalysisResult | null;
+  sampledFrame: SampledFrame | null;
+  error: string | null;
+}
 
 interface SignalRowProps {
   signal: ForensicSignal;
@@ -79,6 +99,93 @@ const SignalRow = React.memo<SignalRowProps>(({ signal }): React.ReactElement =>
     </div>
   );
 });
+
+interface QueueRowProps {
+  item: AnalyzerQueueItem;
+  isSelected: boolean;
+  onSelect: (id: string) => void;
+  onRemove: (id: string) => void;
+}
+
+const QueueRow = React.memo<QueueRowProps>(
+  ({ item, isSelected, onSelect, onRemove }): React.ReactElement => {
+    const statusBadge =
+      item.status === 'queued'
+        ? 'border-zinc-300 bg-zinc-100 text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300'
+        : item.status === 'analyzing'
+          ? 'border-cyan-500/30 bg-cyan-50 text-cyan-800 dark:border-cyan-500/30 dark:bg-cyan-950/50 dark:text-cyan-300'
+          : item.status === 'invalid'
+            ? 'border-rose-500/30 bg-rose-50 text-rose-800 dark:border-rose-500/30 dark:bg-rose-950/50 dark:text-rose-300'
+            : item.analysis?.verdict === 'likely-ai'
+              ? 'border-amber-500/30 bg-amber-50 text-amber-800 dark:border-amber-500/30 dark:bg-amber-950/50 dark:text-amber-300'
+              : item.analysis?.verdict === 'likely-real'
+                ? 'border-emerald-500/30 bg-emerald-50 text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-950/50 dark:text-emerald-300'
+                : 'border-cyan-500/30 bg-cyan-50 text-cyan-800 dark:border-cyan-500/30 dark:bg-cyan-950/50 dark:text-cyan-300';
+
+    const statusText =
+      item.status === 'queued'
+        ? copy.queue.statusQueued
+        : item.status === 'analyzing'
+          ? copy.queue.statusAnalyzing
+          : item.status === 'invalid'
+            ? copy.queue.statusInvalid
+            : `${item.analysis?.aiProbability ?? 0}% AI`;
+
+    return (
+      <div
+        onClick={() => {
+          if (item.status === 'done') {
+            onSelect(item.id);
+          }
+        }}
+        className={`flex items-center justify-between gap-3 rounded-xl border px-3 py-2 text-xs transition-colors ${
+          item.status === 'done' ? 'cursor-pointer' : ''
+        } ${
+          isSelected
+            ? 'border-cyan-500 bg-cyan-500/10 dark:border-cyan-500/70 dark:bg-cyan-950/30'
+            : 'border-zinc-200 bg-zinc-50/70 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-950/50 dark:hover:border-zinc-700'
+        }`}
+      >
+        <div className='flex min-w-0 items-center gap-2.5'>
+          {item.previewUrl ? (
+            <img
+              src={item.previewUrl}
+              alt={item.fileName}
+              className='h-8 w-8 shrink-0 rounded-lg border border-zinc-200 object-cover dark:border-zinc-700'
+            />
+          ) : (
+            <div className='flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-100 text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900'>
+              <FileImage className='h-4 w-4' />
+            </div>
+          )}
+          <span className='truncate font-mono text-[11px] font-medium text-zinc-800 dark:text-zinc-200'>
+            {item.fileName}
+          </span>
+        </div>
+
+        <div className='flex shrink-0 items-center gap-2'>
+          <span
+            className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold ${statusBadge}`}
+          >
+            {statusText}
+          </span>
+          <button
+            type='button'
+            aria-label={copy.actions.removeItem}
+            title={copy.actions.removeItem}
+            onClick={(e) => {
+              e.stopPropagation();
+              onRemove(item.id);
+            }}
+            className='inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg text-zinc-500 transition-colors hover:bg-zinc-200 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100'
+          >
+            <Trash2 className='h-3.5 w-3.5' />
+          </button>
+        </div>
+      </div>
+    );
+  }
+);
 
 const formatBytes = (bytes: number): string => {
   if (bytes < 1024) return `${bytes} B`;
@@ -226,21 +333,18 @@ const createSampleFile = async (kind: 'synthetic' | 'camera'): Promise<File> => 
 const AiImageAnalyzerPageComponent: React.FC = (): React.ReactElement => {
   const [theme, setTheme] = useState<ThemeMode>(() => getOrInitEffectiveTheme());
   const [isDragOver, setIsDragOver] = useState(false);
-  const [isAnalyzing, setIsAnalyzing] = useState(false);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [fileName, setFileName] = useState<string>('');
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-  const [analysis, setAnalysis] = useState<AiAnalysisResult | null>(null);
+  const [queue, setQueue] = useState<AnalyzerQueueItem[]>([]);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [visualMode, setVisualMode] = useState<VisualMode>('original');
-  const [sampledFrame, setSampledFrame] = useState<{
-    rgba: Uint8ClampedArray;
-    width: number;
-    height: number;
-  } | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const visualCanvasRef = useRef<HTMLCanvasElement>(null);
-  const previewUrlRef = useRef<string | null>(null);
+  const isProcessingRef = useRef(false);
+  const queueRef = useRef<AnalyzerQueueItem[]>([]);
+
+  useEffect(() => {
+    queueRef.current = queue;
+  }, [queue]);
 
   useEffect(() => {
     applyThemeToDocument(theme);
@@ -248,27 +352,37 @@ const AiImageAnalyzerPageComponent: React.FC = (): React.ReactElement => {
 
   useEffect(() => {
     return () => {
-      if (previewUrlRef.current) {
-        URL.revokeObjectURL(previewUrlRef.current);
+      for (const item of queueRef.current) {
+        if (item.previewUrl) {
+          URL.revokeObjectURL(item.previewUrl);
+        }
       }
     };
   }, []);
 
+  const selectedItem = useMemo(() => {
+    if (selectedId) {
+      const found = queue.find((item) => item.id === selectedId && item.status === 'done');
+      if (found) return found;
+    }
+    return queue.find((item) => item.status === 'done') ?? null;
+  }, [queue, selectedId]);
+
   useEffect(() => {
     if (
       visualMode !== 'original' &&
-      sampledFrame &&
+      selectedItem?.sampledFrame &&
       visualCanvasRef.current
     ) {
       renderForensicVisual(
         visualCanvasRef.current,
-        sampledFrame.rgba,
-        sampledFrame.width,
-        sampledFrame.height,
+        selectedItem.sampledFrame.rgba,
+        selectedItem.sampledFrame.width,
+        selectedItem.sampledFrame.height,
         visualMode
       );
     }
-  }, [visualMode, sampledFrame]);
+  }, [visualMode, selectedItem]);
 
   const handleToggleTheme = useCallback((): void => {
     setTheme((prev) => {
@@ -279,151 +393,244 @@ const AiImageAnalyzerPageComponent: React.FC = (): React.ReactElement => {
     });
   }, []);
 
-  const analyzeFile = useCallback(async (file: File): Promise<void> => {
-    setIsAnalyzing(true);
-    setErrorMessage(null);
-    setVisualMode('original');
-
-    try {
-      const buffer = await file.arrayBuffer();
-      const blob = new Blob([buffer], { type: file.type || 'image/png' });
-      const bitmap = await createImageBitmap(blob);
-
-      const origWidth = bitmap.width;
-      const origHeight = bitmap.height;
-      const maxSampleSide = 512;
-      const scale = Math.min(1, maxSampleSide / Math.max(origWidth, origHeight));
-      const sampleWidth = Math.max(1, Math.round(origWidth * scale));
-      const sampleHeight = Math.max(1, Math.round(origHeight * scale));
-
-      const canvas = document.createElement('canvas');
-      canvas.width = sampleWidth;
-      canvas.height = sampleHeight;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) {
-        bitmap.close();
-        setErrorMessage('Canvas 2D context is unavailable in this browser.');
-        setIsAnalyzing(false);
-        return;
-      }
-
-      ctx.drawImage(bitmap, 0, 0, sampleWidth, sampleHeight);
-      const imageData = ctx.getImageData(0, 0, sampleWidth, sampleHeight);
-      bitmap.close();
-
-      const result = analyzeImageForAi(
-        buffer,
-        file.name,
-        imageData.data,
-        origWidth,
-        origHeight
-      );
-
-      if ('error' in result) {
-        setErrorMessage(result.error);
-        setIsAnalyzing(false);
-        return;
-      }
-
-      if (previewUrlRef.current) {
-        URL.revokeObjectURL(previewUrlRef.current);
-      }
-      const nextUrl = URL.createObjectURL(blob);
-      previewUrlRef.current = nextUrl;
-
-      setPreviewUrl(nextUrl);
-      setFileName(file.name);
-      setSampledFrame({
-        rgba: imageData.data,
-        width: sampleWidth,
-        height: sampleHeight,
-      });
-      setAnalysis(result);
-    } catch {
-      setErrorMessage('Unable to decode this file as a supported raster image.');
-    } finally {
-      setIsAnalyzing(false);
-    }
+  const enqueueFiles = useCallback((files: File[]): void => {
+    if (files.length === 0) return;
+    const newItems: AnalyzerQueueItem[] = files.map((file, idx) => ({
+      id: `${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 8)}`,
+      file,
+      fileName: file.name || 'image',
+      status: 'queued',
+      previewUrl: null,
+      analysis: null,
+      sampledFrame: null,
+      error: null,
+    }));
+    setQueue((prev) => [...prev, ...newItems]);
   }, []);
 
   useEffect(() => {
+    const nextQueued = queue.find((item) => item.status === 'queued');
+    if (!nextQueued || isProcessingRef.current) return;
+
+    isProcessingRef.current = true;
+    const targetId = nextQueued.id;
+    const targetFile = nextQueued.file;
+    const targetName = nextQueued.fileName;
+
+    setQueue((prev) =>
+      prev.map((item) => (item.id === targetId ? { ...item, status: 'analyzing' } : item))
+    );
+
+    const processItem = async (): Promise<void> => {
+      try {
+        const buffer = await targetFile.arrayBuffer();
+        const validation = validateMagicBytes(buffer, targetName);
+        if (!validation.isValid || validation.category !== 'image') {
+          setQueue((prev) =>
+            prev.map((item) =>
+              item.id === targetId
+                ? { ...item, status: 'invalid', error: copy.queue.statusInvalid }
+                : item
+            )
+          );
+          return;
+        }
+
+        const blob = new Blob([buffer], { type: validation.mimeType });
+        const bitmap = await createImageBitmap(blob);
+
+        const origWidth = bitmap.width;
+        const origHeight = bitmap.height;
+        const maxSampleSide = 512;
+        const scale = Math.min(1, maxSampleSide / Math.max(origWidth, origHeight));
+        const sampleWidth = Math.max(1, Math.round(origWidth * scale));
+        const sampleHeight = Math.max(1, Math.round(origHeight * scale));
+
+        const canvas = document.createElement('canvas');
+        canvas.width = sampleWidth;
+        canvas.height = sampleHeight;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          bitmap.close();
+          setQueue((prev) =>
+            prev.map((item) =>
+              item.id === targetId
+                ? { ...item, status: 'invalid', error: copy.queue.statusInvalid }
+                : item
+            )
+          );
+          return;
+        }
+
+        ctx.drawImage(bitmap, 0, 0, sampleWidth, sampleHeight);
+        const imageData = ctx.getImageData(0, 0, sampleWidth, sampleHeight);
+        bitmap.close();
+
+        const result = analyzeImageForAi(
+          buffer,
+          targetName,
+          imageData.data,
+          origWidth,
+          origHeight
+        );
+
+        if ('error' in result) {
+          setQueue((prev) =>
+            prev.map((item) =>
+              item.id === targetId
+                ? { ...item, status: 'invalid', error: copy.queue.statusInvalid }
+                : item
+            )
+          );
+          return;
+        }
+
+        const previewUrl = URL.createObjectURL(blob);
+        setQueue((prev) =>
+          prev.map((item) =>
+            item.id === targetId
+              ? {
+                  ...item,
+                  status: 'done',
+                  previewUrl,
+                  analysis: result,
+                  sampledFrame: {
+                    rgba: imageData.data,
+                    width: sampleWidth,
+                    height: sampleHeight,
+                  },
+                }
+              : item
+          )
+        );
+        setSelectedId((prev) => prev ?? targetId);
+      } catch {
+        setQueue((prev) =>
+          prev.map((item) =>
+            item.id === targetId
+              ? { ...item, status: 'invalid', error: copy.queue.statusInvalid }
+              : item
+          )
+        );
+      } finally {
+        isProcessingRef.current = false;
+      }
+    };
+
+    void processItem();
+  }, [queue]);
+
+  useEffect(() => {
+    let dragCounter = 0;
+
+    const handleWindowDragEnter = (e: globalThis.DragEvent): void => {
+      e.preventDefault();
+      dragCounter++;
+      setIsDragOver(true);
+    };
+
+    const handleWindowDragOver = (e: globalThis.DragEvent): void => {
+      e.preventDefault();
+    };
+
+    const handleWindowDragLeave = (e: globalThis.DragEvent): void => {
+      e.preventDefault();
+      dragCounter = Math.max(0, dragCounter - 1);
+      if (dragCounter === 0) {
+        setIsDragOver(false);
+      }
+    };
+
+    const handleWindowDrop = (e: globalThis.DragEvent): void => {
+      e.preventDefault();
+      dragCounter = 0;
+      setIsDragOver(false);
+      const files = e.dataTransfer?.files ? Array.from(e.dataTransfer.files) : [];
+      if (files.length > 0) {
+        enqueueFiles(files);
+      }
+    };
+
     const handlePaste = (event: ClipboardEvent): void => {
       const items = event.clipboardData?.items;
       if (!items) return;
+      const pastedFiles: File[] = [];
       for (let i = 0; i < items.length; i++) {
         const item = items[i];
         if (item.kind === 'file') {
           const pasted = item.getAsFile();
-          if (pasted) {
-            void analyzeFile(pasted);
-            break;
-          }
+          if (pasted) pastedFiles.push(pasted);
         }
       }
+      if (pastedFiles.length > 0) {
+        enqueueFiles(pastedFiles);
+      }
     };
 
+    window.addEventListener('dragenter', handleWindowDragEnter);
+    window.addEventListener('dragover', handleWindowDragOver);
+    window.addEventListener('dragleave', handleWindowDragLeave);
+    window.addEventListener('drop', handleWindowDrop);
     window.addEventListener('paste', handlePaste);
+
     return () => {
+      window.removeEventListener('dragenter', handleWindowDragEnter);
+      window.removeEventListener('dragover', handleWindowDragOver);
+      window.removeEventListener('dragleave', handleWindowDragLeave);
+      window.removeEventListener('drop', handleWindowDrop);
       window.removeEventListener('paste', handlePaste);
     };
-  }, [analyzeFile]);
-
-  const handleDragOver = useCallback((e: DragEvent<HTMLDivElement>): void => {
-    e.preventDefault();
-    e.stopPropagation();
-    setIsDragOver(true);
-  }, []);
-
-  const handleDragLeave = useCallback((e: DragEvent<HTMLDivElement>): void => {
-    e.preventDefault();
-    e.stopPropagation();
-    setIsDragOver(false);
-  }, []);
-
-  const handleDrop = useCallback(
-    (e: DragEvent<HTMLDivElement>): void => {
-      e.preventDefault();
-      e.stopPropagation();
-      setIsDragOver(false);
-      const files = Array.from(e.dataTransfer.files);
-      if (files.length > 0) {
-        void analyzeFile(files[0]);
-      }
-    },
-    [analyzeFile]
-  );
+  }, [enqueueFiles]);
 
   const handleFileChange = useCallback(
     (e: ChangeEvent<HTMLInputElement>): void => {
       const files = e.target.files ? Array.from(e.target.files) : [];
       if (files.length > 0) {
-        void analyzeFile(files[0]);
+        enqueueFiles(files);
         e.target.value = '';
       }
     },
-    [analyzeFile]
+    [enqueueFiles]
   );
 
+  const handleSelectItem = useCallback((id: string): void => {
+    setSelectedId(id);
+    setVisualMode('original');
+  }, []);
+
+  const handleRemoveItem = useCallback((id: string): void => {
+    setQueue((prev) => {
+      const target = prev.find((item) => item.id === id);
+      if (target?.previewUrl) {
+        URL.revokeObjectURL(target.previewUrl);
+      }
+      return prev.filter((item) => item.id !== id);
+    });
+    setSelectedId((prev) => (prev === id ? null : prev));
+  }, []);
+
   const handleReset = useCallback((): void => {
-    if (previewUrlRef.current) {
-      URL.revokeObjectURL(previewUrlRef.current);
-      previewUrlRef.current = null;
-    }
-    setPreviewUrl(null);
-    setAnalysis(null);
-    setSampledFrame(null);
-    setErrorMessage(null);
-    setFileName('');
+    setQueue((prev) => {
+      for (const item of prev) {
+        if (item.previewUrl) {
+          URL.revokeObjectURL(item.previewUrl);
+        }
+      }
+      return [];
+    });
+    setSelectedId(null);
     setVisualMode('original');
   }, []);
 
   const handleRunSample = useCallback(
     async (kind: 'synthetic' | 'camera'): Promise<void> => {
       const sample = await createSampleFile(kind);
-      await analyzeFile(sample);
+      enqueueFiles([sample]);
     },
-    [analyzeFile]
+    [enqueueFiles]
   );
+
+  const analysis = selectedItem?.analysis ?? null;
 
   const verdictLabel =
     analysis?.verdict === 'likely-ai'
@@ -478,7 +685,7 @@ const AiImageAnalyzerPageComponent: React.FC = (): React.ReactElement => {
               </div>
             </div>
 
-            {analysis && (
+            {queue.length > 0 && (
               <button
                 type='button'
                 onClick={handleReset}
@@ -490,85 +697,98 @@ const AiImageAnalyzerPageComponent: React.FC = (): React.ReactElement => {
             )}
           </div>
 
-          {errorMessage && (
-            <div className='rounded-xl border border-rose-500/30 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800 dark:border-rose-500/30 dark:bg-rose-950/40 dark:text-rose-200'>
-              {errorMessage}
+          <div className='space-y-3'>
+            <div
+              role='button'
+              tabIndex={0}
+              onClick={() => fileInputRef.current?.click()}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  fileInputRef.current?.click();
+                }
+              }}
+              className={`group relative cursor-pointer rounded-2xl border-2 border-dashed text-center transition-all duration-200 ${
+                queue.length > 0 ? 'p-4 sm:p-5' : 'p-7 sm:p-11'
+              } ${
+                isDragOver
+                  ? 'scale-[1.005] border-cyan-500 bg-cyan-500/10 ring-2 ring-cyan-500/30'
+                  : 'border-zinc-300 bg-zinc-50/70 hover:border-cyan-500 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-950/50 dark:hover:border-cyan-500/70 dark:hover:bg-zinc-900/60'
+              }`}
+            >
+              <input
+                ref={fileInputRef}
+                type='file'
+                multiple
+                accept='image/png,image/jpeg,image/webp,image/avif,image/gif,image/bmp'
+                onChange={handleFileChange}
+                className='hidden'
+              />
+              <div className='mx-auto flex max-w-md flex-col items-center gap-2'>
+                <div className='flex h-11 w-11 items-center justify-center rounded-2xl border border-cyan-500/20 bg-cyan-500/10 text-cyan-600 transition-transform group-hover:scale-105 dark:text-cyan-400'>
+                  <UploadCloud className='h-6 w-6' />
+                </div>
+                <div className='space-y-0.5'>
+                  <p className='text-sm font-bold text-zinc-900 dark:text-zinc-100'>
+                    {copy.dropzone.title}
+                  </p>
+                  <p className='text-xs text-zinc-600 dark:text-zinc-400'>
+                    {copy.dropzone.subtitle}
+                  </p>
+                </div>
+                <span className='inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-50 px-3 py-0.5 text-[11px] font-semibold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-950/50 dark:text-emerald-300'>
+                  <ShieldCheck className='h-3.5 w-3.5' />
+                  {copy.dropzone.privacy}
+                </span>
+              </div>
+            </div>
+
+            <div className='flex flex-wrap items-center justify-center gap-2.5'>
+              <button
+                type='button'
+                onClick={() => void handleRunSample('synthetic')}
+                className='inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-xl border border-zinc-200 bg-zinc-50 px-3 text-xs font-medium text-zinc-800 transition-colors hover:border-cyan-500/50 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:bg-zinc-900'
+              >
+                <FileImage className='h-3.5 w-3.5 text-cyan-600 dark:text-cyan-400' />
+                {copy.dropzone.sampleSynthetic}
+              </button>
+              <button
+                type='button'
+                onClick={() => void handleRunSample('camera')}
+                className='inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-xl border border-zinc-200 bg-zinc-50 px-3 text-xs font-medium text-zinc-800 transition-colors hover:border-cyan-500/50 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:bg-zinc-900'
+              >
+                <FileImage className='h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400' />
+                {copy.dropzone.sampleCamera}
+              </button>
+            </div>
+          </div>
+
+          {queue.length > 0 && (
+            <div className='space-y-2'>
+              <h2 className='text-xs font-bold tracking-wide text-zinc-600 uppercase dark:text-zinc-400'>
+                {copy.queue.title} ({queue.length})
+              </h2>
+              <div className='grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3'>
+                {queue.map((item) => (
+                  <QueueRow
+                    key={item.id}
+                    item={item}
+                    isSelected={selectedItem?.id === item.id}
+                    onSelect={handleSelectItem}
+                    onRemove={handleRemoveItem}
+                  />
+                ))}
+              </div>
             </div>
           )}
 
-          {!analysis ? (
-            <div className='space-y-4'>
-              <div
-                role='button'
-                tabIndex={0}
-                onDragOver={handleDragOver}
-                onDragLeave={handleDragLeave}
-                onDrop={handleDrop}
-                onClick={() => fileInputRef.current?.click()}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    fileInputRef.current?.click();
-                  }
-                }}
-                className={`group relative cursor-pointer rounded-2xl border-2 border-dashed p-7 text-center transition-all duration-200 sm:p-12 ${
-                  isDragOver
-                    ? 'scale-[1.005] border-cyan-500 bg-cyan-500/10 ring-2 ring-cyan-500/30'
-                    : 'border-zinc-300 bg-zinc-50/70 hover:border-cyan-500 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-950/50 dark:hover:border-cyan-500/70 dark:hover:bg-zinc-900/60'
-                }`}
-              >
-                <input
-                  ref={fileInputRef}
-                  type='file'
-                  accept='image/png,image/jpeg,image/webp,image/avif,image/gif,image/bmp'
-                  onChange={handleFileChange}
-                  className='hidden'
-                />
-                <div className='mx-auto flex max-w-md flex-col items-center gap-3'>
-                  <div className='flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-500/20 bg-cyan-500/10 text-cyan-600 transition-transform group-hover:scale-105 dark:text-cyan-400'>
-                    <UploadCloud className='h-7 w-7' />
-                  </div>
-                  <div className='space-y-1'>
-                    <p className='text-sm font-bold text-zinc-900 sm:text-base dark:text-zinc-100'>
-                      {isAnalyzing ? 'Analyzing image locally...' : copy.dropzone.title}
-                    </p>
-                    <p className='text-xs text-zinc-600 dark:text-zinc-400'>
-                      {copy.dropzone.subtitle}
-                    </p>
-                  </div>
-                  <span className='inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-950/50 dark:text-emerald-300'>
-                    <ShieldCheck className='h-3.5 w-3.5' />
-                    {copy.dropzone.privacy}
-                  </span>
-                </div>
-              </div>
-
-              <div className='flex flex-wrap items-center justify-center gap-2.5'>
-                <button
-                  type='button'
-                  onClick={() => void handleRunSample('synthetic')}
-                  className='inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 text-xs font-medium text-zinc-800 transition-colors hover:border-cyan-500/50 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:bg-zinc-900'
-                >
-                  <FileImage className='h-3.5 w-3.5 text-cyan-600 dark:text-cyan-400' />
-                  {copy.dropzone.sampleSynthetic}
-                </button>
-                <button
-                  type='button'
-                  onClick={() => void handleRunSample('camera')}
-                  className='inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 text-xs font-medium text-zinc-800 transition-colors hover:border-cyan-500/50 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:bg-zinc-900'
-                >
-                  <FileImage className='h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400' />
-                  {copy.dropzone.sampleCamera}
-                </button>
-              </div>
-            </div>
-          ) : (
-            <div className='grid grid-cols-1 gap-6 lg:grid-cols-12'>
+          {analysis && selectedItem && (
+            <div className='grid grid-cols-1 gap-6 border-t border-zinc-200 pt-5 lg:grid-cols-12 dark:border-zinc-800'>
               <div className='space-y-4 lg:col-span-5'>
                 <div className='overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-950'>
                   <div className='flex items-center justify-between border-b border-zinc-200 bg-white/80 px-3 py-2 dark:border-zinc-800 dark:bg-zinc-900/80'>
                     <span className='truncate font-mono text-[11px] font-medium text-zinc-700 dark:text-zinc-300'>
-                      {fileName}
+                      {selectedItem.fileName}
                     </span>
                     <div className='flex items-center gap-1'>
                       {(
@@ -596,10 +816,10 @@ const AiImageAnalyzerPageComponent: React.FC = (): React.ReactElement => {
                   </div>
 
                   <div className='flex aspect-square max-h-96 w-full items-center justify-center p-3'>
-                    {visualMode === 'original' && previewUrl ? (
+                    {visualMode === 'original' && selectedItem.previewUrl ? (
                       <img
-                        src={previewUrl}
-                        alt={fileName}
+                        src={selectedItem.previewUrl}
+                        alt={selectedItem.fileName}
                         className='max-h-full max-w-full rounded-lg object-contain'
                       />
                     ) : (

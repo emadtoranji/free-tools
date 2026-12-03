@@ -9,10 +9,18 @@
     "sampleCamera": "Test Camera-Like Noise Sample"
   },
   "actions": {
-    "analyzeAnother": "Analyze Another Image",
+    "analyzeAnother": "Clear Queue",
+    "removeItem": "Remove",
     "viewOriginal": "Original",
     "viewNoise": "Noise Residual",
     "viewVariance": "Variance Map"
+  },
+  "queue": {
+    "title": "Analysis Queue",
+    "statusQueued": "In queue for analysis",
+    "statusAnalyzing": "Analyzing...",
+    "statusInvalid": "Invalid Format",
+    "statusDone": "Analyzed"
   },
   "results": {
     "aiLikelihood": "Estimated AI Probability",

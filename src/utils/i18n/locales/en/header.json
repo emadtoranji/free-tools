@@ -1,7 +1,7 @@
 {
   "brand": {
     "name": "Free Tools",
-    "tagline": "100% Free Client-Side Multi-Media & Document Converter",
+    "tagline": "100% Free Client-Side Browser Utilities",
     "badge": "100% Free",
     "homeAria": "Free Tools Home"
   },
@@ -12,8 +12,8 @@
   },
   "services": {
     "label": "Services",
-    "ariaLabel": "Jump to all converter services",
-    "title": "View all converter services"
+    "ariaLabel": "Jump to all services",
+    "title": "View all services"
   },
   "themeToggle": {
     "ariaLabel": "Toggle color theme",

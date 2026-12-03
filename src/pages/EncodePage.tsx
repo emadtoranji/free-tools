@@ -1130,7 +1130,7 @@ export function EncodePage(): React.ReactElement {
                 </section>
 
                 <section
-                    aria-label='Encoding Converter Overview'
+                    aria-label='Encode, Decode & Hash Overview'
                     className='space-y-4 text-center'
                 >
                     <div className='inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-800 dark:border-teal-900/60 dark:bg-teal-950/60 dark:text-teal-300'>

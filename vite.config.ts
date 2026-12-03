@@ -16,6 +16,8 @@ function rewriteRouteRequest(
     req.url = `/color.html${query}`;
   } else if (path === '/encode' || path === '/encode/') {
     req.url = `/encode.html${query}`;
+  } else if (path === '/replace' || path === '/replace/') {
+    req.url = `/replace.html${query}`;
   }
   next();
 }
@@ -54,6 +56,7 @@ export default defineConfig({
         date: fileURLToPath(new URL('./date.html', import.meta.url)),
         color: fileURLToPath(new URL('./color.html', import.meta.url)),
         encode: fileURLToPath(new URL('./encode.html', import.meta.url)),
+        replace: fileURLToPath(new URL('./replace.html', import.meta.url)),
       },
     },
   },

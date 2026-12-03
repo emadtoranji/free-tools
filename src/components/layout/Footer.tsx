@@ -3,6 +3,7 @@ import Files from 'lucide-react/icons/files';
 import Calendar from 'lucide-react/icons/calendar';
 import Palette from 'lucide-react/icons/palette';
 import Lock from 'lucide-react/icons/lock';
+import Replace from 'lucide-react/icons/replace';
 import ShieldCheck from 'lucide-react/icons/shield-check';
 import ArrowUpRight from 'lucide-react/icons/arrow-up-right';
 import ExternalLink from 'lucide-react/icons/external-link';
@@ -43,7 +44,7 @@ const FooterComponent: React.FC<FooterProps> = ({
                         </span>
                     </div>
 
-                    <div className='grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4'>
+                    <div className='grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5'>
                         {t.footer.services.map((service) => {
                             const isActive = normalizedPath === service.href;
                             const Icon =
@@ -53,7 +54,9 @@ const FooterComponent: React.FC<FooterProps> = ({
                                       ? Calendar
                                       : service.id === 'color'
                                         ? Palette
-                                        : Lock;
+                                        : service.id === 'encode'
+                                          ? Lock
+                                          : Replace;
                             const accentClasses =
                                 service.id === 'files'
                                     ? 'bg-cyan-100 text-cyan-700 dark:bg-cyan-950/70 dark:text-cyan-400'
@@ -61,7 +64,9 @@ const FooterComponent: React.FC<FooterProps> = ({
                                       ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-400'
                                       : service.id === 'color'
                                         ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-400'
-                                        : 'bg-amber-100 text-amber-700 dark:bg-amber-950/70 dark:text-amber-400';
+                                        : service.id === 'encode'
+                                          ? 'bg-amber-100 text-amber-700 dark:bg-amber-950/70 dark:text-amber-400'
+                                          : 'bg-pink-100 text-pink-700 dark:bg-pink-950/70 dark:text-pink-400';
 
                             return (
                                 <a

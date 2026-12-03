@@ -36,6 +36,8 @@ const ALLOWED_EXACT_PATHS = new Set([
   '/color/',
   '/encode',
   '/encode/',
+  '/replace',
+  '/replace/',
   '/robots.txt',
   '/sitemap.xml',
   '/llms.txt',
@@ -65,6 +67,10 @@ const workerEdgeHandler = {
     } else if (url.pathname === '/encode' || url.pathname === '/encode/') {
       const assetUrl = new URL(request.url);
       assetUrl.pathname = '/encode.html';
+      assetRequest = new Request(assetUrl.toString(), request);
+    } else if (url.pathname === '/replace' || url.pathname === '/replace/') {
+      const assetUrl = new URL(request.url);
+      assetUrl.pathname = '/replace.html';
       assetRequest = new Request(assetUrl.toString(), request);
     }
 

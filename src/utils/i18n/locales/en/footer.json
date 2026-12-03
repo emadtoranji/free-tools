@@ -28,6 +28,12 @@
       "href": "/encode",
       "title": "Encode, Decode & Hash",
       "description": "Offline Base64, URL, Hex, Binary, JWT auto-decode, plus MD5 and SHA-256 hashing."
+    },
+    {
+      "id": "replace",
+      "href": "/replace",
+      "title": "Text & Regex Replacer",
+      "description": "Multi-rule offline find & replace for newlines, ZWNJ half-space, regex, and text cleanup."
     }
   ],
   "resourcesTitle": "Resources",

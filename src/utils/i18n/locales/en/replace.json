@@ -1,0 +1,129 @@
+{
+  "hero": {
+    "title": "Advanced Offline Text & Regex Replacer",
+    "subtitle": "Chain multiple find-and-replace rules, replace newlines (\\n), tabs (\\t), and Persian ZWNJ half-spaces (\\u200C), visualize hidden characters, and clean messy text 100% locally in your browser."
+  },
+  "workspace": {
+    "badge": "100% Client-Side • Zero Uploads",
+    "addRule": "Add Rule",
+    "runNow": "Apply Rules",
+    "autoApply": "Live Auto-Apply",
+    "showInvisibles": "Show Invisibles",
+    "highlightMatches": "Highlight Matches",
+    "loadSample": "Load Sample",
+    "clearAll": "Clear",
+    "swapToInput": "Use Output as Input",
+    "copyOutput": "Copy Output",
+    "copied": "Copied",
+    "downloadOutput": "Download .txt",
+    "uploadFile": "Open Local File",
+    "inputLabel": "Source Text",
+    "outputLabel": "Replaced Output",
+    "inputPlaceholder": "Paste or drop your text here (.txt, .md, .csv, .json, .log)...",
+    "outputPlaceholder": "Transformed output will appear here...",
+    "findLabel": "Find",
+    "replaceLabel": "Replace with",
+    "findPlaceholderEscape": "e.g. \\n or \\u200C or word...",
+    "findPlaceholderRegex": "e.g. (\\w+)=(\\d+)",
+    "findPlaceholderPlain": "Exact text to find...",
+    "replacePlaceholder": "Replacement (supports \\n, \\t, $1 in regex)...",
+    "specialTokensHint": "Quick insert into active field:",
+    "ruleLabel": "Rule",
+    "matchesLabel": "matches",
+    "matchSingleLabel": "match",
+    "caseSensitive": "Match Case",
+    "wholeWord": "Whole Word",
+    "modes": {
+      "escape": "Escape (\\n, \\t, \\u200C)",
+      "plain": "Plain Text",
+      "regex": "Regex"
+    }
+  },
+  "presets": {
+    "title": "1-Click Smart Cleanup & Normalization",
+    "groups": {
+      "whitespace": "Whitespace & Lines",
+      "invisible": "Invisible & Unicode",
+      "persian": "Persian / Arabic",
+      "lines": "Developer & Lines"
+    },
+    "items": {
+      "collapse-spaces": "Collapse Extra Spaces",
+      "trim-lines": "Trim Each Line",
+      "remove-empty-lines": "Remove Empty Lines",
+      "normalize-crlf": "CRLF → LF (\\n)",
+      "join-lines-space": "Join Lines (Space)",
+      "join-lines-comma": "Join Lines (Comma)",
+      "strip-zwnj": "ZWNJ (نیم‌فاصله) → Space",
+      "strip-zero-width": "Strip All Zero-Width",
+      "nbsp-to-space": "NBSP → Space",
+      "strip-bom": "Strip UTF-8 BOM",
+      "arabic-to-persian-chars": "Normalize ي / ك → ی / ک",
+      "persian-digits-to-en": "Persian/Arabic Digits → 0-9",
+      "en-digits-to-persian": "0-9 → Persian Digits",
+      "dedupe-lines": "Deduplicate Lines",
+      "sort-lines-asc": "Sort Lines A → Z",
+      "sort-lines-desc": "Sort Lines Z → A"
+    }
+  },
+  "stats": {
+    "chars": "Chars",
+    "words": "Words",
+    "lines": "Lines",
+    "bytes": "Bytes",
+    "zwnj": "ZWNJ",
+    "replaced": "Total Replaced"
+  },
+  "features": {
+    "title": "Why Use Free Tools Text Replacer?",
+    "items": [
+      {
+        "id": "escape-tokens",
+        "title": "Escape-Aware & Special Tokens",
+        "description": "Replace \\n newlines, \\r\\n CRLF, \\t tabs, \\u200C Persian ZWNJ half-spaces, and non-breaking spaces without writing complex regex."
+      },
+      {
+        "id": "multi-rule",
+        "title": "Chained Multi-Rule Pipeline",
+        "description": "Stack multiple find-and-replace rules in sequence, toggle individual steps, reorder them, and see exact match counts per rule."
+      },
+      {
+        "id": "invisible-viz",
+        "title": "Invisible Character Inspector",
+        "description": "Reveal hidden spaces, tabs, line breaks, NBSP, and zero-width characters inline so nothing hides in your text."
+      },
+      {
+        "id": "offline-privacy",
+        "title": "100% Offline & Private",
+        "description": "Every regex, replacement, and local file read happens strictly inside browser memory with zero server uploads."
+      }
+    ]
+  },
+  "faq": {
+    "badge": "FAQ",
+    "title": "Frequently Asked Questions",
+    "subtitle": "Direct answers about offline find-and-replace, special tokens, regex, and privacy.",
+    "items": [
+      {
+        "id": "newline-zwnj",
+        "question": "How do I replace newlines (\\n) or Persian half-space (ZWNJ)?",
+        "answer": "Select Escape mode on any rule and type \\n for newlines, \\t for tabs, or \\u200C for ZWNJ. You can also click the 1-click chips above the inputs to insert them directly into the Find or Replace box."
+      },
+      {
+        "id": "regex-groups",
+        "question": "Does Regex mode support capture groups and flags?",
+        "answer": "Yes. Switch any rule to Regex mode to use JavaScript regular expressions with g, i, m, s, and u flags, as well as $1, $2, and named capture group backreferences in the replacement field."
+      },
+      {
+        "id": "extra-spaces",
+        "question": "How can I remove extra spaces or blank lines in one click?",
+        "answer": "Use the 1-Click Smart Cleanup bar above the editor. Click Collapse Extra Spaces, Trim Each Line, or Remove Empty Lines to normalize your text immediately."
+      },
+      {
+        "id": "privacy",
+        "question": "Is my text or uploaded file sent to a server?",
+        "answer": "No. All processing, regex execution, and local file reading happen 100% client-side in your browser memory with zero network transmission."
+      }
+    ]
+  }
+}

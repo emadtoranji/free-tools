@@ -8,6 +8,7 @@
 - **Date & Calendar Converter (`/date`)**: Synchronizes Solar Hijri (Jalali 33-year leap cycle, including historical pre-475 dates), Gregorian, and Lunar Hijri (Umm al-Qura) calendars locally. Provides 12 copyable formats ordered by utility: ISO 8601, Jalali ISO, Hijri ISO, Unix Timestamp (seconds & milliseconds), ISO 8601 UTC, RFC 2822 / HTTP, Jalali Slash, localized Persian and Arabic strings, Day of Year & ISO Week, and Julian Day Number (JDN).
 - **Color Space Converter (`/color`)**: Bidirectional conversion between HEX, HEX8, RGB, RGBA, HSL, HSLA, and CMYK with live alpha checkerboard preview, smart CSS color string parsing, native color picker, presets, and WCAG 2.1 contrast ratio checking against white and black text.
 - **Encode, Decode & Hash (`/encode`)**: Live multi-format text encoding (Base64, Base64URL, URL percent-encoding, Hexadecimal, 8-bit Binary, Base32, HTML Entities, Unicode Escape, ROT13), filtered auto-detection decoding (including JWT inspection and Data URIs) with one-way hash recognition, offline file-to-Base64/Data URI, and cryptographic hashing (MD5 / Message-Digest Algorithm 5, SHA-1, SHA-256, SHA-384, SHA-512, CRC32). Also includes configurable-salt AES-256-GCM encryption/decryption (PBKDF2-SHA256) and Salted SHA-256 / HMAC-SHA256 via the native Web Crypto API.
+- **Advanced Text & Regex Replacer (`/replace`)**: 100% offline multi-rule find-and-replace pipeline with Plain Text, Escape-Aware (`\n`, `\r\n`, `\t`, `\u200C`), and Regex (flags & capture groups) modes, 1-click special character chips (Newline, Tab, Persian ZWNJ half-space, NBSP, ZWSP), invisible character visualizer, match highlighting, and instant cleanup presets (extra spaces, empty lines, Persian/Arabic normalization, line dedupe/sort).
 
 ## Direct answers
 
@@ -23,5 +24,6 @@
 - [Date & Calendar Converter](https://utils.apidevelopers.ir/date): Synchronize Solar Hijri (Jalali), Gregorian, and Lunar Hijri dates.
 - [Color Space Converter](https://utils.apidevelopers.ir/color): Convert HEX, RGB, RGBA, HSL, and CMYK colors with live preview and WCAG contrast.
 - [Encode, Decode & Hash](https://utils.apidevelopers.ir/encode): Live Base64, URL, Hex, JWT, MD5/SHA hashing, and salted AES-256-GCM crypto.
+- [Text & Regex Replacer](https://utils.apidevelopers.ir/replace): Multi-rule offline find & replace for newlines, ZWNJ half-space, regex, and text cleanup.
 - [XML Sitemap](https://utils.apidevelopers.ir/sitemap.xml): Full list of indexed pages.
 - [Source repository](https://github.com/emadtoranji/free-tools): Browse the open-source codebase.

@@ -10,7 +10,6 @@ import Check from 'lucide-react/icons/check';
 import Download from 'lucide-react/icons/download';
 import UploadCloud from 'lucide-react/icons/upload-cloud';
 import Eye from 'lucide-react/icons/eye';
-import ShieldCheck from 'lucide-react/icons/shield-check';
 import AlertTriangle from 'lucide-react/icons/triangle-alert';
 import Wand2 from 'lucide-react/icons/wand-2';
 import Power from 'lucide-react/icons/power';
@@ -596,46 +595,18 @@ const ReplacePageComponent: React.FC = (): React.ReactElement => {
           aria-label='Text & Regex Replacer Workspace'
           className='space-y-5 rounded-2xl border border-zinc-200 bg-white p-4 shadow-xs sm:rounded-3xl sm:p-7 dark:border-zinc-800/90 dark:bg-zinc-900/40'
         >
-          <div className='flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between'>
-            <div className='space-y-1'>
-              <div className='flex items-center gap-2.5'>
-                <div className='rounded-xl bg-cyan-100 p-2 text-cyan-700 dark:bg-cyan-950/70 dark:text-cyan-400'>
-                  <Replace className='h-5 w-5' />
-                </div>
-                <h1 className='text-lg font-bold tracking-tight text-zinc-900 sm:text-2xl dark:text-zinc-100'>
-                  {replaceCopy.hero.title}
-                </h1>
+          <div className='space-y-1'>
+            <div className='flex items-center gap-2.5'>
+              <div className='rounded-xl bg-cyan-100 p-2 text-cyan-700 dark:bg-cyan-950/70 dark:text-cyan-400'>
+                <Replace className='h-5 w-5' />
               </div>
-              <p className='text-justify text-pretty text-xs leading-relaxed text-zinc-600 sm:text-sm dark:text-zinc-400'>
-                {replaceCopy.hero.subtitle}
-              </p>
+              <h1 className='text-lg font-bold tracking-tight text-zinc-900 sm:text-2xl dark:text-zinc-100'>
+                {replaceCopy.hero.title}
+              </h1>
             </div>
-
-            <div className='flex flex-wrap items-center gap-2'>
-              <span className='inline-flex h-8 items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 text-xs font-semibold text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300'>
-                <ShieldCheck className='h-3.5 w-3.5' />
-                <span>{replaceCopy.workspace.badge}</span>
-              </span>
-
-              <span className='inline-flex h-8 items-center gap-1.5 rounded-xl border border-zinc-200 bg-zinc-100 px-3 font-mono text-xs font-semibold text-zinc-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200'>
-                <span>
-                  {pipelineResult.totalMatches} {replaceCopy.stats.replaced}
-                </span>
-              </span>
-
-              <button
-                type='button'
-                onClick={() => setShowInvisibles((prev) => !prev)}
-                className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-colors ${
-                  showInvisibles
-                    ? 'border-cyan-600 bg-cyan-600 text-white hover:bg-cyan-500 dark:border-cyan-500 dark:bg-cyan-500 dark:text-zinc-950'
-                    : 'border-zinc-200 bg-zinc-100 text-zinc-800 hover:bg-zinc-200 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800'
-                }`}
-              >
-                <Eye className='h-3.5 w-3.5' />
-                <span>{replaceCopy.workspace.showInvisibles}</span>
-              </button>
-            </div>
+            <p className='text-justify text-pretty text-xs leading-relaxed text-zinc-600 sm:text-sm dark:text-zinc-400'>
+              {replaceCopy.hero.subtitle}
+            </p>
           </div>
 
           <div className='space-y-2.5'>
@@ -682,16 +653,33 @@ const ReplacePageComponent: React.FC = (): React.ReactElement => {
             </div>
 
             <div className='flex flex-wrap items-center justify-between gap-2'>
-              <button
-                type='button'
-                onClick={handleAddRule}
-                className='inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-xl border border-cyan-600 bg-cyan-600 px-3 text-xs font-semibold text-white transition-colors hover:bg-cyan-500 dark:border-cyan-500 dark:bg-cyan-500 dark:text-zinc-950 dark:hover:bg-cyan-400'
-              >
-                <Plus className='h-3.5 w-3.5' />
-                <span>{replaceCopy.workspace.addRule}</span>
-              </button>
+              <div className='flex flex-wrap items-center gap-2'>
+                <button
+                  type='button'
+                  onClick={handleAddRule}
+                  className='inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-xl border border-cyan-600 bg-cyan-600 px-3 text-xs font-semibold text-white transition-colors hover:bg-cyan-500 dark:border-cyan-500 dark:bg-cyan-500 dark:text-zinc-950 dark:hover:bg-cyan-400'
+                >
+                  <Plus className='h-3.5 w-3.5' />
+                  <span>{replaceCopy.workspace.addRule}</span>
+                </button>
+                <span className='inline-flex h-8 items-center rounded-xl border border-zinc-200 bg-zinc-100 px-3 font-mono text-xs font-semibold text-zinc-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200'>
+                  {pipelineResult.totalMatches} {replaceCopy.stats.replaced}
+                </span>
+              </div>
 
               <div className='flex flex-wrap items-center gap-2'>
+                <button
+                  type='button'
+                  onClick={() => setShowInvisibles((prev) => !prev)}
+                  className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-xl border px-3 text-xs font-medium transition-colors ${
+                    showInvisibles
+                      ? 'border-cyan-600 bg-cyan-600 text-white hover:bg-cyan-500 dark:border-cyan-500 dark:bg-cyan-500 dark:text-zinc-950'
+                      : 'border-zinc-200 bg-zinc-100 text-zinc-800 hover:bg-zinc-200 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800'
+                  }`}
+                >
+                  <Eye className='h-3.5 w-3.5' />
+                  <span>{replaceCopy.workspace.showInvisibles}</span>
+                </button>
                 <input
                   ref={fileInputRef}
                   type='file'
